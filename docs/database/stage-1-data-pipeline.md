@@ -21,7 +21,7 @@ such as `geometry_source`, `verification_status`, and `confidence`.
    `docker compose -f infra/docker/docker-compose.yml up -d`.
 3. Install API dependencies from `services/api`:
    `python -m pip install -e '.[dev]'`.
-4. Apply the migration:
+4. Apply the latest migration:
    `cd services/api && DATABASE_URL=... python -m alembic upgrade head`.
 5. Validate the source without a database:
    `python services/api/scripts/import_gis.py --validate-only`.

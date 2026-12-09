@@ -23,6 +23,7 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_GIS_ROOT = REPOSITORY_ROOT / "gis"
 CAMPUS_ID = uuid5(NAMESPACE_URL, "limkokwing-campus:freetown")
 MAP_VERSION_ID = uuid5(NAMESPACE_URL, "limkokwing-campus:freetown:draft:v1")
+CURRENT_SCHEMA_REVISION = "0002_graph_sessions"
 EXPECTED_LAYER_COUNTS = {
     "campus_boundary": 1,
     "buildings": 14,
@@ -766,9 +767,9 @@ def import_source(gis_root: Path, database_url: str) -> None:
                 raise RuntimeError(
                     "Database migration is not applied. Run `alembic upgrade head` first."
                 ) from error
-            if current_revision != "0001_local_metres":
+            if current_revision != CURRENT_SCHEMA_REVISION:
                 raise RuntimeError(
-                    f"Expected migration 0001_local_metres, found {current_revision!r}"
+                    f"Expected migration {CURRENT_SCHEMA_REVISION}, found {current_revision!r}"
                 )
 
             _import_core_records(connection, records)
