@@ -1,195 +1,157 @@
-# HCI-project-
-CampusWay – Accessible Smart Campus Navigation System
+# Limkokwing Smart Campus Navigation & Movement Platform
 
-1. Project Overview
+A development vertical slice for the Limkokwing University Regent Road
+Campus in Freetown. The repository contains the GIS import pipeline,
+FastAPI backend, shared TypeScript locating engine, Expo mobile app, and
+React admin dashboard.
 
-CampusWay is an accessible campus navigation website designed for Limkokwing University of Creative Technology, Sierra Leone.
+> **Development-data warning:** campus geometry is the supplied GIS
+> starter's local drawing metres. It is not georeferenced or field
+> verified. The current graph has 7 nodes and 6 edges, no mapped
+> entrances, and proposed, uninstalled QR checkpoints. Draft directions
+> are not safety guidance. GPS remains unavailable until surveyed control
+> points and an approved local-to-WGS84 transform exist.
 
-The project aims to help students, lecturers, staff members and visitors easily find important locations around the university campus.
+The supplied CampusWay pages are a UI/accessibility reference only. The
+mobile map draws source vectors over the source image; campus locations
+and geometry come only from `gis/`. It does not adopt static image
+markers, invent paths or buildings, or assign geographic coordinates.
 
-Users can explore the campus map, search for destinations and access information about different university facilities. The system also includes accessibility features to make campus navigation easier for people with different needs.
+## Repository
 
-CampusWay is developed as a Human-Computer Interaction (HCI) academic project, with a focus on usability, accessibility and user-friendly interface design.
+| Path | Purpose |
+|---|---|
+| `apps/mobile/` | Expo/React Native client, local SQLite cache and event queue |
+| `apps/admin/` | Minimal React/TypeScript data administration dashboard |
+| `services/api/` | FastAPI modular monolith, SQLAlchemy models and Alembic migrations |
+| `packages/locating-engine/` | Shared TypeScript graph routing, locating and step-counter logic |
+| `gis/` | Authoritative source map, vectors, network, inventories and validation |
+| `infra/` | Local infrastructure configuration |
+| `docs/` | Architecture decisions, stage notes, open items and verification report |
 
-2. Project Objectives
+## Requirements
 
-The main objectives of CampusWay are to:
+- Python `>=3.12,<3.15`
+- Node.js compatible with the installed Expo SDK (Node 24 was used here)
+- PostgreSQL with PostGIS for a live GIS import and persistent API
+- Android SDK/emulator or Xcode/iOS simulator for native app builds
 
-* Make it easier for students and visitors to locate buildings and facilities.
-* Provide a simple and interactive campus map.
-* Improve the accessibility of campus information.
-* Reduce the difficulty of finding classrooms, laboratories and other university facilities.
-* Provide a user-friendly navigation experience.
-* Apply Human-Computer Interaction principles in a practical software project.
+## API and GIS data
 
-3. Main Features
+1. Copy `.env.example` to `.env`. Configure `DATABASE_URL` for a
+   developer-controlled PostGIS database. Keep
+   `AUTH_PROVIDER=development` and `DEV_ALLOW_UNVERIFIED_MAP_DATA=true`
+   for local development only.
+2. Install API dependencies:
 
-Interactive Campus Map
+   ```sh
+   cd services/api
+   python3 -m pip install -e '.[dev]'
+   ```
 
-* Displays the university campus layout.
-* Provides a visual representation of campus locations.
-* Allows users to select destinations.
-* Shows location markers and navigation information.
-* Provides map zoom and navigation controls.
+3. If using the supplied Compose service, start it with:
 
-Destination Search
+   ```sh
+   cd ../..
+   docker compose -f infra/docker/docker-compose.yml up -d
+   ```
 
-* Allows users to search for campus destinations.
-* Helps users identify important buildings and facilities.
-* Displays available destinations in a list.
+4. Validate the authoritative GIS source, migrate, and import:
 
-Campus Locations
+   ```sh
+   python3 services/api/scripts/import_gis.py --validate-only
+   cd services/api
+   python3 -m alembic upgrade head
+   cd ../..
+   python3 services/api/scripts/import_gis.py
+   ```
 
-CampusWay is designed to help users locate facilities such as:
+   The importer is idempotent and stops on validation count mismatches.
+   The documented storage CRS is PostGIS SRID 0 with coordinate space
+   `LOCAL_DRAWING_METRES`; it is not EPSG:4326 or EPSG:32628.
+5. Start the API:
 
-* Main Entrance
-* Library Block
-* Classroom Blocks A and B
-* IT Support Block
-* A&Q Block
-* Innovation Hub
-* Gallery Block
-* Amphitheatres 1 and 2
-* Computer Laboratories
-* Studio Rooms
-* Banking Hall
-* Finance Room
-* Canteen Block
-* Printing Cafe
-* Staff Room
-* Hardware Room
+   ```sh
+   cd services/api
+   python3 -m uvicorn app.main:app --reload
+   ```
 
-Accessibility Features
+   Open `http://localhost:8000/docs`. The development auth stub reads
+   `X-User-Id`, `X-User-Roles`, and `X-Campus-Ids`; these headers are not
+   authentication and must not be used in a deployed environment.
 
-The system includes accessibility settings designed to improve the user experience:
+## Mobile app
 
-* Text Size Adjustment: Allows users to increase or decrease text size.
-* High Contrast Mode: Improves visual contrast.
-* Voice Assistance: Uses browser speech synthesis to read text aloud.
-* Dyslexia-Friendly Reading: Provides a reading-friendly display mode.
-* Reading Guide: Helps users follow content while reading.
-* Colour Filters: Provides normal, grayscale and sepia display options.
-* Reduced Motion: Reduces unnecessary animations and transitions.
-* Enhanced Keyboard Focus: Improves visibility of keyboard navigation focus.
-* Saved Preferences: Stores accessibility settings in the browser’s local storage.
-* Reset Settings: Allows users to restore accessibility settings to their defaults.
+```sh
+cp apps/mobile/.env.example apps/mobile/.env
+# Set EXPO_PUBLIC_API_URL to the reachable API URL for your device.
+npm --workspace @lku/mobile run typecheck
+npm --workspace @lku/mobile run start
+```
 
-4. Technologies Used
+For native camera and step-sensor support, create/use an Expo development
+build rather than relying on Expo Go:
 
-The project uses the following technologies:
+```sh
+cd apps/mobile
+npx expo prebuild
+npx expo run:android
+# or, on macOS with Xcode:
+npx expo run:ios
+```
 
-Technology	Purpose
-HTML5	Website structure
-CSS3	Styling and responsive design
-JavaScript	Interactive functionality
-Leaflet.js	Interactive map functionality
-Local Storage	Saving accessibility preferences
-Browser Speech Synthesis	Voice assistance
+Navigation can run without step permission. Step capture uses Expo Sensors
+Pedometer with Android `TYPE_STEP_COUNTER` and iOS `CMPedometer` support;
+availability and permission are checked at runtime. Pedometer updates stop
+in the background. Camera and sensor behavior still need physical-device
+verification.
 
-5. Project Folder Structure
+## Admin dashboard
 
-CampusWay/
-│
-├── index.html
-├── map.html
-├── locations.html
-├── accessibility.html
-├── README.md
-│
-├── css/
-│   └── style.css
-│
-├── js/
-│   ├── app.js
-│   ├── map.js
-│   ├── locations.js
-│   └── accessibility.js
-│
-└── assets/
-    ├── image/
-    │   └── campus-layout.jpg
-    │
-    └── icons/
+```sh
+cp apps/admin/.env.example apps/admin/.env
+# Configure a development user UUID and roles accepted by the API stub.
+npm --workspace @lku/admin run dev
+```
 
-6. How to Run the Project
+The API CORS allow-list defaults to localhost port 5173 and is configurable
+with `CORS_ALLOWED_ORIGINS`. The dashboard exposes data issues, graph
+connectivity, checkpoint proposals/activation/revocation, printable
+checkpoint-ID QR codes, map review/publishing gates, and audit records.
+Publishing is refused while graph nodes or edges are unapproved.
 
-Follow these steps to run CampusWay on your computer.
+## Tests and builds
 
-1. Download or clone the project repository.
-2. Open the CampusWay folder in Visual Studio Code.
-3. Make sure all project files and folders are present.
-4. Check that the campus map image is located at assets/image/campus-layout.jpg.
-5. Install the Live Server extension in Visual Studio Code if it is not already installed.
-6. Right-click index.html.
-7. Select Open with Live Server.
-8. The CampusWay website will open in your default browser.
+From the repository root:
 
-Note: An internet connection is required to load the Leaflet library from its external CDN.
+```sh
+python3 -m pytest services/api/tests -q
+npm run typecheck:locating
+npm run test:locating
+npm run typecheck:admin
+npm run test:admin
+npm run build:admin
+npm --workspace @lku/mobile run typecheck
+npx expo install --check
+```
 
-7. How to Use CampusWay
+See [the test and verification report](./docs/testing/test-report.md) for
+the recorded output and what was not testable in this environment.
 
-1. Open the CampusWay homepage.
-2. Navigate to the Campus Map page.
-3. Explore the campus layout.
-4. Search for a destination using the search field.
-5. Select a destination to view its location and navigation information.
-6. Visit the Locations page to explore campus facilities.
-7. Open the Accessibility page to customize the display and reading settings.
+## Open items
 
-8. Accessibility and Usability Considerations
+- Survey GIS control points; fit, review, and configure the local-to-WGS84
+  transform before enabling GPS.
+- Field-survey and approve the walking network, then map accessible
+  entrances and their graph links.
+- Obtain floor plans and approval before adding indoor rooms or routing.
+- Identify unlabelled buildings `BLD-U01..BLD-U07`; do not infer names.
+- Resolve the missing Lecture Room 5 and Reprography legend discrepancies
+  against authoritative campus records.
+- Install and verify physical QR checkpoints.
+- Obtain institutional approval for the relevant Appendix B privacy,
+  consent, and retention policies before collecting real movement data.
+- Select and integrate the institution's production identity provider;
+  define retention and deletion policies without silently deleting data.
 
-CampusWay applies Human-Computer Interaction principles by considering the different needs of its users.
-
-The system focuses on:
-
-* Simple and understandable navigation.
-* Consistent page layouts.
-* Readable text and clear interface elements.
-* Accessible visual presentation.
-* Keyboard navigation support.
-* Voice assistance.
-* Responsive design for different screen sizes.
-* Easy access to important campus information.
-
-These considerations aim to make the system easier to learn, understand and use.
-
-9. Current Project Limitations
-
-CampusWay is an academic prototype and has some limitations:
-
-* The campus map uses a static campus layout image rather than a live GPS map.
-* Navigation routes and marker positions require verification against the actual campus walking paths.
-* Voice assistance depends on browser and device support.
-* Accessibility settings are stored locally in the user’s browser.
-* The system does not currently provide live indoor positioning or real-time location tracking.
-* Some accessibility features may behave differently across browsers and devices.
-
-10. Future Improvements
-
-Possible future improvements include:
-
-* More accurate campus routes and building coordinates.
-* GPS-based outdoor navigation.
-* Indoor navigation support.
-* Additional accessibility options.
-* Improved mobile experience.
-* Detailed information about individual campus facilities.
-* Integration with university services.
-
-11. Project Information
-
-Project Name: CampusWay – Accessible Smart Campus Navigation System
-
-Institution: Limkokwing University of Creative Technology, Sierra Leone
-
-Course: Human-Computer Interaction (HCI)
-
-Project Type: Academic Web Development Project
-
-Development Tools: Visual Studio Code, HTML, CSS and JavaScript
-
-12. Conclusion
-
-CampusWay aims to improve how students, staff and visitors find their way around Limkokwing University Sierra Leone.
-
-By combining an interactive campus map, destination search and accessibility features, the project demonstrates how Human-Computer Interaction principles can be applied to develop a useful and user-friendly campus navigation system.
+See [the full handover checklist](./docs/handover/open-items.md).
