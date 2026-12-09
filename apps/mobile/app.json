@@ -1,0 +1,49 @@
+{
+  "expo": {
+    "name": "Limkokwing Smart Campus",
+    "slug": "limkokwing-smart-campus",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSCameraUsageDescription": "Scan campus checkpoint QR codes to confirm your mapped position.",
+        "NSMotionUsageDescription": "Count steps during navigation only after you opt in."
+      }
+    },
+    "android": {
+      "permissions": [
+        "android.permission.ACTIVITY_RECOGNITION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.anonymous.limkokwingsmartcampus"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan campus checkpoint QR codes to confirm your mapped position.",
+          "microphonePermission": null,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Count steps during navigation only after you opt in."
+        }
+      ]
+    ]
+  }
+}

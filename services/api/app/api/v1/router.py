@@ -488,8 +488,39 @@ def create_navigation_session(
         step_free_only=request.preferences.step_free_only,
         avoid_stairs=request.preferences.avoid_stairs,
     )
+    session_id = str(request.client_session_id or uuid4())
+    existing_session = db.get(NavigationSession, session_id)
+    if existing_session:
+        same_request = (
+            existing_session.profile_id == str(principal.user_id)
+            and existing_session.campus_id == str(request.campus_id)
+            and existing_session.origin_checkpoint_id == checkpoint["checkpoint_id"]
+            and existing_session.destination_node_id == request.destination_node_id
+            and existing_session.step_tracking_enabled == request.step_tracking_enabled
+            and existing_session.location_tracking_enabled
+            == request.location_tracking_enabled
+        )
+        if not same_request:
+            raise HTTPException(
+                status_code=409,
+                detail="Client session ID conflicts with an existing navigation session.",
+            )
+        return {
+            "id": existing_session.id,
+            "status": existing_session.status,
+            "duplicate": True,
+            "origin_checkpoint": checkpoint,
+            "destination": {
+                "id": request.destination_node_id,
+                "name": f"Network waypoint {request.destination_node_id}",
+                "building_destination": False,
+            },
+            "route": _route_payload(route, data),
+            "step_tracking_enabled": existing_session.step_tracking_enabled,
+            "location_tracking_enabled": existing_session.location_tracking_enabled,
+        }
     session = NavigationSession(
-        id=str(uuid4()),
+        id=session_id,
         profile_id=str(principal.user_id),
         campus_id=str(request.campus_id),
         map_version_id=str(MAP_VERSION_ID),
@@ -528,6 +559,7 @@ def create_navigation_session(
     return {
         "id": session.id,
         "status": session.status,
+        "duplicate": False,
         "origin_checkpoint": checkpoint,
         "destination": {
             "id": request.destination_node_id,
@@ -785,6 +817,25 @@ def start_activity_session(
     _campus_access(principal, request.campus_id)
     if request.campus_id != CAMPUS_ID:
         raise HTTPException(status_code=404, detail="Campus not found.")
+    session_id = str(request.client_session_id or uuid4())
+    existing_session = db.get(ActivitySession, session_id)
+    if existing_session:
+        if (
+            existing_session.profile_id != str(principal.user_id)
+            or existing_session.campus_id != str(request.campus_id)
+            or existing_session.consent_record_id != str(request.consent_record_id)
+        ):
+            raise HTTPException(
+                status_code=409,
+                detail="Client activity session ID conflicts with an existing session.",
+            )
+        return {
+            "id": existing_session.id,
+            "campus_id": existing_session.campus_id,
+            "status": existing_session.status,
+            "duplicate": True,
+            "started_at": existing_session.started_at.isoformat(),
+        }
     consent = db.get(ConsentRecord, str(request.consent_record_id))
     if (
         consent is None
@@ -798,6 +849,7 @@ def start_activity_session(
             detail="An active on-campus activity consent record is required.",
         )
     session = ActivitySession(
+        id=session_id,
         profile_id=str(principal.user_id),
         campus_id=str(request.campus_id),
         status="active",
@@ -812,6 +864,7 @@ def start_activity_session(
         "id": session.id,
         "campus_id": session.campus_id,
         "status": session.status,
+        "duplicate": False,
         "started_at": session.started_at.isoformat(),
     }
 
@@ -941,6 +994,14 @@ def finish_activity_session(
 ) -> dict:
     session = _activity_or_404(db, session_id, principal)
     _campus_access(principal, UUID(session.campus_id))
+    if session.status == "completed":
+        return {
+            "id": session.id,
+            "status": session.status,
+            "total_steps": session.total_steps,
+            "duplicate": True,
+            "ended_at": session.ended_at.isoformat() if session.ended_at else None,
+        }
     if session.status != "active":
         raise HTTPException(status_code=409, detail="Activity session is not active.")
     session.status = "completed"
@@ -950,6 +1011,7 @@ def finish_activity_session(
         "id": session.id,
         "status": session.status,
         "total_steps": session.total_steps,
+        "duplicate": False,
         "ended_at": session.ended_at.isoformat(),
     }
 

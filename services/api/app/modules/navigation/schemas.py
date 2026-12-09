@@ -31,6 +31,7 @@ class RouteRequest(BaseModel):
 
 
 class NavigationSessionCreate(BaseModel):
+    client_session_id: UUID | None = None
     campus_id: UUID
     origin_checkpoint_code: str = Field(min_length=1, max_length=80)
     destination_node_id: str = Field(min_length=1, max_length=80)
@@ -102,6 +103,7 @@ class ConsentCreate(BaseModel):
 
 
 class ActivitySessionCreate(BaseModel):
+    client_session_id: UUID | None = None
     campus_id: UUID
     consent_record_id: UUID
 

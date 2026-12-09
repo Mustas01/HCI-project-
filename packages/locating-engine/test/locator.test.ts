@@ -126,6 +126,19 @@ describe("campus locator with the supplied local-metre graph", () => {
     expect(result.route?.nodeIds.slice(0, 2)).toEqual(["N02", "N03"]);
   });
 
+  it("restores active edge progress and uncertainty from a persisted snapshot", () => {
+    const locator = new CampusLocator(nodes, edges, checkpoints, [], config);
+    locator.scanCheckpoint("LKU-CP-0004", "dev_unverified");
+    locator.setDestination("N01");
+    locator.moveSteps(4);
+    const snapshot = locator.snapshot();
+
+    const restored = new CampusLocator(nodes, edges, checkpoints, [], config);
+    restored.restore(snapshot);
+    expect(restored.currentPosition()).toEqual(locator.currentPosition());
+    expect(restored.moveSteps(2).position).toEqual(locator.moveSteps(2).position);
+  });
+
   it("does not enable GPS conversion before four surveyed control points", () => {
     expect(localToWgs84([1, 2], undefined)).toBeNull();
     expect(

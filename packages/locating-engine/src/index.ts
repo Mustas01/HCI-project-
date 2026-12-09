@@ -167,10 +167,26 @@ type Traversal = {
   startAtFromNode: boolean;
 };
 
-type Route = {
+export type Route = {
   nodeIds: string[];
   edgeIds: string[];
   distanceM: number;
+};
+
+export type LocatorSnapshot = {
+  anchorNodeId: string | null;
+  currentNodeId: string | null;
+  currentEdge: {
+    edgeId: string;
+    fromNodeId: string;
+    toNodeId: string;
+    startAtFromNode: boolean;
+    progressM: number;
+  } | null;
+  destinationNodeId: string | null;
+  plannedRoute: Route | null;
+  estimate: PositionEstimate | null;
+  paused: boolean;
 };
 
 type NearestEdge = {
@@ -653,6 +669,78 @@ export class CampusLocator {
 
   currentRoute(): Route | null {
     return this.plannedRoute;
+  }
+
+  snapshot(): LocatorSnapshot {
+    return {
+      anchorNodeId: this.anchorNodeId,
+      currentNodeId: this.currentNodeId,
+      currentEdge: this.currentEdge
+        ? {
+            edgeId: this.currentEdge.traversal.edge.feature.edge_id,
+            fromNodeId: this.currentEdge.traversal.fromNodeId,
+            toNodeId: this.currentEdge.traversal.toNodeId,
+            startAtFromNode: this.currentEdge.traversal.startAtFromNode,
+            progressM: this.currentEdge.progressM,
+          }
+        : null,
+      destinationNodeId: this.destinationNodeId,
+      plannedRoute: this.plannedRoute,
+      estimate: this.estimate,
+      paused: this.paused,
+    };
+  }
+
+  restore(snapshot: LocatorSnapshot): void {
+    if (
+      (snapshot.anchorNodeId !== null && !this.nodes.has(snapshot.anchorNodeId)) ||
+      (snapshot.currentNodeId !== null && !this.nodes.has(snapshot.currentNodeId)) ||
+      (snapshot.destinationNodeId !== null &&
+        !this.nodes.has(snapshot.destinationNodeId))
+    ) {
+      throw new Error("Locator snapshot references an unknown network node.");
+    }
+    let restoredEdge: CampusLocator["currentEdge"] = null;
+    if (snapshot.currentEdge) {
+      const edge = this.edges.get(snapshot.currentEdge.edgeId);
+      const traversal = edge
+        ? (this.adjacency.get(snapshot.currentEdge.fromNodeId) ?? []).find(
+            (candidate) =>
+              candidate.edge.feature.edge_id === snapshot.currentEdge!.edgeId &&
+              candidate.toNodeId === snapshot.currentEdge!.toNodeId &&
+              candidate.startAtFromNode ===
+                snapshot.currentEdge!.startAtFromNode,
+          )
+        : undefined;
+      if (
+        !edge ||
+        !traversal ||
+        !Number.isFinite(snapshot.currentEdge.progressM) ||
+        snapshot.currentEdge.progressM < 0 ||
+        snapshot.currentEdge.progressM > edge.feature.length_m_approx
+      ) {
+        throw new Error("Locator snapshot contains an invalid active graph edge.");
+      }
+      restoredEdge = {
+        traversal,
+        progressM: snapshot.currentEdge.progressM,
+      };
+    }
+    if (snapshot.plannedRoute) {
+      const hasUnknownRouteFeature = snapshot.plannedRoute.edgeIds.some(
+        (edgeId) => !this.edges.has(edgeId),
+      );
+      if (hasUnknownRouteFeature) {
+        throw new Error("Locator snapshot route references an unavailable edge.");
+      }
+    }
+    this.anchorNodeId = snapshot.anchorNodeId;
+    this.currentNodeId = snapshot.currentNodeId;
+    this.currentEdge = restoredEdge;
+    this.destinationNodeId = snapshot.destinationNodeId;
+    this.plannedRoute = snapshot.plannedRoute;
+    this.estimate = snapshot.estimate;
+    this.paused = snapshot.paused;
   }
 
   private addEdge(

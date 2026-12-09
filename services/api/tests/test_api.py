@@ -173,6 +173,71 @@ def test_scan_is_dev_only_and_idempotent(client) -> None:
     assert duplicate.json()["duplicate"] is True
 
 
+def test_navigation_session_create_is_idempotent_for_client_session_id(client) -> None:
+    payload = {
+        "client_session_id": str(uuid4()),
+        "campus_id": str(CAMPUS_ID),
+        "origin_checkpoint_code": "LKU-CP-0004",
+        "destination_node_id": "N07",
+    }
+
+    created = client.post(
+        "/api/v1/navigation/sessions", json=payload, headers=headers(roles="guest")
+    )
+    retried = client.post(
+        "/api/v1/navigation/sessions", json=payload, headers=headers(roles="guest")
+    )
+    conflict = client.post(
+        "/api/v1/navigation/sessions",
+        json={**payload, "destination_node_id": "N01"},
+        headers=headers(roles="guest"),
+    )
+
+    assert created.status_code == 201
+    assert retried.status_code == 201
+    assert retried.json()["id"] == payload["client_session_id"]
+    assert retried.json()["duplicate"] is True
+    assert conflict.status_code == 409
+
+
+def test_activity_session_create_and_finish_are_idempotent(client) -> None:
+    consent = client.post(
+        "/api/v1/consent",
+        json={
+            "scope": "on_campus_activity",
+            "consent_version": "test",
+            "granted": True,
+        },
+        headers=headers(roles="student"),
+    )
+    payload = {
+        "client_session_id": str(uuid4()),
+        "campus_id": str(CAMPUS_ID),
+        "consent_record_id": consent.json()["id"],
+    }
+
+    created = client.post(
+        "/api/v1/activity/sessions", json=payload, headers=headers(roles="student")
+    )
+    retried = client.post(
+        "/api/v1/activity/sessions", json=payload, headers=headers(roles="student")
+    )
+    finished = client.post(
+        f"/api/v1/activity/sessions/{payload['client_session_id']}/complete",
+        headers=headers(roles="student"),
+    )
+    retried_finish = client.post(
+        f"/api/v1/activity/sessions/{payload['client_session_id']}/complete",
+        headers=headers(roles="student"),
+    )
+
+    assert created.status_code == 201
+    assert retried.json()["id"] == payload["client_session_id"]
+    assert retried.json()["duplicate"] is True
+    assert finished.json()["duplicate"] is False
+    assert retried_finish.json()["duplicate"] is True
+
+
 def test_session_ownership_and_step_event_idempotency(client) -> None:
     consent = client.post(
         "/api/v1/consent",
