@@ -1,614 +1,1058 @@
-/* =========================================
-   CAMPUSWAY - CAMPUS MAP FUNCTIONALITY
-   Updated Campus Building Structure
-========================================= */
+/* =====================================================
+   CAMPUSWAY - INTERACTIVE LIMKOKWING CAMPUS MAP
+   Map source: Official Limkokwing University site plan
+===================================================== */
 
+document.addEventListener("DOMContentLoaded", function () {
 
-/* 1. CAMPUS DESTINATIONS */
+    const MAP_IMAGE = "assets/image/campus-layout.jpg";
 
-const mapLocations = [
+    const IMAGE_WIDTH = 1152;
+    const IMAGE_HEIGHT = 864;
 
-    // LIBRARY BLOCK
-    {
-        name: "Library Block",
-        category: "Library",
-        building: "Library Block",
-        description: "Main library facility."
-    },
-    {
-        name: "E-library",
-        category: "Library",
-        building: "Library Block",
-        description: "Electronic learning and research resources."
-    },
-    {
-        name: "Section Library",
-        category: "Library",
-        building: "Library Block",
-        description: "Library study and reading section."
-    },
+    const mapElement = document.getElementById("campus-map");
+    const destinationList = document.getElementById("destination-list");
+    const searchInput = document.getElementById("map-search");
+    const locationCount = document.getElementById("location-count");
+    const resetButton = document.getElementById("reset-map");
 
-    // BLOCK A AND B - CLASSROOMS
-    {
-        name: "Classroom Block 1",
-        category: "Classrooms",
-        building: "Block A and B",
-        description: "Classroom facility."
-    },
-    {
-        name: "Classroom Block 2",
-        category: "Classrooms",
-        building: "Block A and B",
-        description: "Classroom facility."
-    },
-
-    ...Array.from({ length: 12 }, function (_, index) {
-        return {
-            name: "Classroom " + (index + 1),
-            category: "Classrooms",
-            building: "Block A and B",
-            description: "Teaching and learning room."
-        };
-    }),
-
-    // IT SUPPORT AND A&Q
-    {
-        name: "IT Support Block",
-        category: "IT Services",
-        building: "IT Support and A&Q Block",
-        description: "IT support services."
-    },
-    {
-        name: "Q&A Block",
-        category: "University Department",
-        building: "IT Support and A&Q Block",
-        description: "A&Q department."
-    },
-    {
-        name: "A&Q",
-        category: "University Department",
-        building: "IT Support and A&Q Block",
-        description: "A&Q department."
-    },
-
-    // INNOVATION BLOCK
-    {
-        name: "Innovation Hub Block",
-        category: "Innovation",
-        building: "Innovation Block",
-        description: "Innovation and creative learning facility."
-    },
-    {
-        name: "Innovation Block",
-        category: "Innovation",
-        building: "Innovation Block",
-        description: "Innovation and creative learning facility."
-    },
-    {
-        name: "Studio 1",
-        category: "Studio",
-        building: "Studio 1",
-        description: "Studio facility."
-    },
-    {
-        name: "Studio 2",
-        category: "Studio",
-        building: "Innovation Block",
-        level: "Upstairs",
-        description: "Studio 2 is upstairs in Innovation Block."
-    },
-    {
-        name: "Studio 4",
-        category: "Studio",
-        building: "Innovation Block",
-        level: "Upstairs",
-        description: "Studio 4 is upstairs in Innovation Block."
-    },
-    {
-        name: "Studio 2 & 4",
-        category: "Studio",
-        building: "Innovation Block",
-        level: "Upstairs",
-        description: "Studio 2 and Studio 4 are upstairs."
-    },
-
-    // AMPHITHEATRE 2
-    {
-        name: "Amphitheater 2",
-        category: "Lecture Facility",
-        building: "Amphitheatre 2 Block",
-        description: "Amphitheatre and student facilities."
-    },
-    {
-        name: "Amphitheatre 2 Block",
-        category: "Lecture Facility",
-        building: "Amphitheatre 2 Block",
-        description: "Lecture and student-support facility."
-    },
-    {
-        name: "Staff Room 1",
-        category: "Staff Facility",
-        building: "Amphitheatre 2 Block",
-        description: "Staff Room 1."
-    },
-    {
-        name: "Hardware Room",
-        category: "IT Facility",
-        building: "Amphitheatre 2 Block",
-        description: "Hardware room."
-    },
-    {
-        name: "Lab 3",
-        category: "Laboratory",
-        building: "Amphitheatre 2 Block",
-        level: "Upstairs",
-        description: "Laboratory 3 is upstairs."
-    },
-    {
-        name: "Lab 4",
-        category: "Laboratory",
-        building: "Amphitheatre 2 Block",
-        level: "Upstairs",
-        description: "Laboratory 4 is upstairs."
-    },
-    {
-        name: "Lab 3 & 4",
-        category: "Laboratory",
-        building: "Amphitheatre 2 Block",
-        level: "Upstairs",
-        description: "Labs 3 and 4 are upstairs."
-    },
-
-    // AMPHITHEATRE 1
-    {
-        name: "Amphitheater 1",
-        category: "Lecture Facility",
-        building: "Amphitheatre 1 Block",
-        description: "Lecture and laboratory facility."
-    },
-    {
-        name: "Amphitheatre 1 Block",
-        category: "Lecture Facility",
-        building: "Amphitheatre 1 Block",
-        description: "Lecture and laboratory facility."
-    },
-    {
-        name: "Lab 1",
-        category: "Laboratory",
-        building: "Amphitheatre 1 Block",
-        description: "Laboratory 1."
-    },
-    {
-        name: "Lab 2",
-        category: "Laboratory",
-        building: "Amphitheatre 1 Block",
-        description: "Laboratory 2."
-    },
-    {
-        name: "Lab 1 & 2",
-        category: "Laboratory",
-        building: "Amphitheatre 1 Block",
-        description: "Labs 1 and 2."
-    },
-    {
-        name: "Lab 5",
-        category: "Laboratory",
-        building: "Amphitheatre 1 Block",
-        level: "Upstairs",
-        description: "Laboratory 5 is upstairs."
-    },
-
-    // OTHER CAMPUS FACILITIES
-    {
-        name: "Gallery Block",
-        category: "Gallery",
-        building: "Gallery Block",
-        description: "University gallery facility."
-    },
-    {
-        name: "Gallery",
-        category: "Gallery",
-        building: "Gallery Block",
-        description: "University gallery facility."
-    },
-    {
-        name: "Banking Hall",
-        category: "Financial Services",
-        building: "Banking Hall",
-        description: "Banking services. Located closer to Amphitheatre 2."
-    },
-    {
-        name: "Finance Room",
-        category: "Administration",
-        building: "Finance Room",
-        description: "Finance facility."
-    },
-    {
-        name: "Canteen Block",
-        category: "Food Facility",
-        building: "Café and Canteen Block",
-        description: "Food and refreshments."
-    },
-    {
-        name: "Café and Canteen Block",
-        category: "Food Facility",
-        building: "Café and Canteen Block",
-        description: "Food, drinks and student relaxation."
-    },
-    {
-        name: "Printing Cafe",
-        category: "Printing Services",
-        building: "Printing Cafe",
-        description: "Printing services."
-    },
-    {
-        name: "Toilet Block",
-        category: "Student Facilities",
-        building: "Toilet Block",
-        description: "Campus sanitation facilities."
-    },
-
-    // OTHER EXISTING UNIVERSITY BUILDING
-    {
-        name: "Limkokwing Building",
-        category: "University Building",
-        building: "Limkokwing Building",
-        description: "University building."
-    }
-
-];
-
-
-/* 2. GET HTML ELEMENTS */
-
-const destinationList = document.getElementById("destination-list");
-const mapSearch = document.getElementById("map-search");
-const locationCount = document.getElementById("location-count");
-const resetMapButton = document.getElementById("reset-map");
-
-
-/* 3. SELECTED DESTINATION */
-
-let selectedDestination = null;
-
-
-/* 4. DISPLAY DESTINATIONS */
-
-function displayDestinations(locations) {
-
-    if (!destinationList) return;
-
-    destinationList.innerHTML = "";
-
-    if (locations.length === 0) {
-
-        const emptyMessage = document.createElement("p");
-
-        emptyMessage.className = "destination-loading";
-        emptyMessage.textContent = "No matching locations found.";
-
-        destinationList.appendChild(emptyMessage);
-
-        if (locationCount) {
-            locationCount.textContent = "0 Locations";
-        }
-
+    if (!mapElement || !destinationList) {
+        console.error("CampusWay: Map elements could not be found.");
         return;
     }
 
+    if (typeof L === "undefined") {
+        mapElement.innerHTML =
+            "<p class='map-error'>The map library could not load. Check your internet connection.</p>";
+        return;
+    }
+
+    /* -------------------------------------------------
+       MAP STYLES
+    ------------------------------------------------- */
+
+    const mapStyles = document.createElement("style");
+
+    mapStyles.textContent = `
+        #campus-map {
+            width: 100%;
+            height: 650px;
+            min-height: 450px;
+            background: #eef2ed;
+            overflow: hidden;
+        }
+
+        #campus-map .leaflet-container {
+            background: #eef2ed;
+            font-family: Inter, sans-serif;
+        }
+
+        .campus-marker {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 32px;
+            height: 32px;
+            border: 3px solid white;
+            border-radius: 50%;
+            background: #167c55;
+            color: white;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(0,0,0,.3);
+        }
+
+        .campus-marker.entrance {
+            width: 42px;
+            height: 42px;
+            background: #c0392b;
+            font-size: 16px;
+        }
+
+        .campus-marker.selected {
+            background: #1769e0;
+            transform: scale(1.2);
+        }
+
+        .campus-marker.facility {
+            background: #7652a8;
+        }
+
+        .campus-popup h3 {
+            margin: 0 0 5px;
+            color: #163b2d;
+            font-size: 15px;
+        }
+
+        .campus-popup p {
+            margin: 0;
+            font-size: 12px;
+        }
+
+        .destination-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 7px;
+            border: 1px solid #e4e9e5;
+            border-radius: 9px;
+            background: white;
+            text-align: left;
+            cursor: pointer;
+            transition: .2s ease;
+            color: #24352d;
+        }
+
+        .destination-item:hover,
+        .destination-item.active {
+            border-color: #16845b;
+            background: #edf8f2;
+        }
+
+        .destination-item i {
+            color: #16845b;
+            width: 20px;
+            text-align: center;
+        }
+
+        .destination-item span {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .destination-item small {
+            display: block;
+            margin-top: 3px;
+            color: #68766e;
+            font-size: 11px;
+            font-weight: 400;
+        }
+
+        .map-error {
+            padding: 25px;
+            color: #a32222;
+        }
+
+        @media (max-width: 768px) {
+            #campus-map {
+                height: 500px;
+                min-height: 400px;
+            }
+        }
+    `;
+
+    document.head.appendChild(mapStyles);
+
+
+    /* -------------------------------------------------
+       CAMPUS LOCATIONS
+
+       Coordinates are image pixels:
+       x = horizontal position
+       y = vertical position
+
+       These are initial marker positions and must be
+       checked against the campus plan before final use.
+    ------------------------------------------------- */
+
+    const locations = [
+
+        {
+            id: "main-entrance",
+            name: "Main Entrance",
+            category: "Entrance",
+            description: "Middle entrance along Regent Road.",
+            x: 650,
+            y: 580,
+            type: "entrance",
+            aliases: ["entrance", "main gate", "gate"]
+        },
+
+        {
+            id: "block-a",
+            name: "Block A",
+            category: "Academic Block",
+            description: "Block A on the official campus layout.",
+            x: 915,
+            y: 405,
+            type: "building",
+            aliases: ["classroom", "classrooms", "lecture rooms"]
+        },
+
+        {
+            id: "block-b",
+            name: "Block B",
+            category: "Academic Block",
+            description: "Block B on the official campus layout.",
+            x: 825,
+            y: 415,
+            type: "building",
+            aliases: ["classroom", "classrooms", "lecture rooms"]
+        },
+
+        {
+            id: "block-c-central",
+            name: "Block C - Central",
+            category: "Academic Block",
+            description: "Central Block C shown on the campus plan.",
+            x: 710,
+            y: 420,
+            type: "building",
+            aliases: ["block c", "academic"]
+        },
+
+        {
+            id: "block-c-upper",
+            name: "Block C - Upper",
+            category: "University Building",
+            description: "Upper Block C shown on the campus plan.",
+            x: 755,
+            y: 205,
+            type: "building",
+            aliases: ["block c", "upper block c"]
+        },
+
+        {
+            id: "block-d",
+            name: "Block D",
+            category: "University Building",
+            description: "Block D on the official campus layout.",
+            x: 520,
+            y: 515,
+            type: "building",
+            aliases: ["block d"]
+        },
+
+        {
+            id: "block-e",
+            name: "Block E",
+            category: "University Building",
+            description: "Block E on the official campus layout.",
+            x: 480,
+            y: 430,
+            type: "building",
+            aliases: ["block e"]
+        },
+
+        {
+            id: "library",
+            name: "Library",
+            category: "Library",
+            description: "Library listed under the Academic Block facilities.",
+            x: 255,
+            y: 275,
+            type: "facility",
+            aliases: ["library block", "e-library", "section library", "sub-library"]
+        },
+
+        {
+            id: "faculty-admin",
+            name: "Faculty and Administration",
+            category: "Administration",
+            description: "Reception, Registry, Bursary and Finance facilities.",
+            x: 95,
+            y: 190,
+            type: "facility",
+            aliases: ["administration", "reception", "registry", "finance", "bursary"]
+        },
+
+        {
+            id: "student-services",
+            name: "Student Services",
+            category: "Student Services",
+            description: "Student Services facility.",
+            x: 95,
+            y: 320,
+            type: "facility",
+            aliases: ["student service"]
+        },
+
+        {
+            id: "multimedia-labs",
+            name: "Multimedia Labs",
+            category: "Laboratories",
+            description: "Multimedia laboratories listed on the campus plan.",
+            x: 95,
+            y: 440,
+            type: "facility",
+            aliases: [
+                "multimedia lab",
+                "lab 1",
+                "lab 2",
+                "lab 3",
+                "lab 4",
+                "lab 5",
+                "lab 6",
+                "laboratory"
+            ]
+        },
+
+        {
+            id: "site-facilities",
+            name: "Site Facilities",
+            category: "Campus Facilities",
+            description: "Printing shop, toilets, studios and other site facilities.",
+            x: 255,
+            y: 385,
+            type: "facility",
+            aliases: [
+                "printing shop",
+                "printing cafe",
+                "toilet",
+                "students toilet",
+                "staff toilet",
+                "generator house",
+                "volleyball court"
+            ]
+        },
+
+        {
+            id: "amphitheatre-1",
+            name: "Amphitheatre 1",
+            category: "Student Services",
+            description: "Amphitheatre 1 listed on the campus plan.",
+            x: 255,
+            y: 320,
+            type: "facility",
+            aliases: ["amphitheatre"]
+        },
+
+        {
+            id: "amphitheatre-2",
+            name: "Amphitheatre 2",
+            category: "Multimedia Facilities",
+            description: "Amphitheatre 2 listed on the campus plan.",
+            x: 255,
+            y: 455,
+            type: "facility",
+            aliases: []
+        },
+
+        {
+            id: "parking",
+            name: "Parking Area",
+            category: "Parking",
+            description: "Vehicle parking area.",
+            x: 165,
+            y: 610,
+            type: "facility",
+            aliases: ["car park", "parking"]
+        },
+
+        {
+            id: "guard-house",
+            name: "Guard House",
+            category: "Security",
+            description: "Guard house listed under site facilities.",
+            x: 90,
+            y: 570,
+            type: "facility",
+            aliases: ["security"]
+        },
+
+        {
+            id: "volleyball-court",
+            name: "Volleyball Court",
+            category: "Sports",
+            description: "Volleyball court shown on the campus plan.",
+            x: 575,
+            y: 300,
+            type: "facility",
+            aliases: ["sports court"]
+        },
+
+        {
+            id: "pairing-area",
+            name: "Pairing Area",
+            category: "Campus Facilities",
+            description: "Pairing area listed under site facilities.",
+            x: 840,
+            y: 275,
+            type: "facility",
+            aliases: []
+        }
+
+    ];
+
+
+    /* -------------------------------------------------
+       CREATE THE MAP
+    ------------------------------------------------- */
+
+    const bounds = [
+        [0, 0],
+        [IMAGE_HEIGHT, IMAGE_WIDTH]
+    ];
+
+    const campusMap = L.map("campus-map", {
+        crs: L.CRS.Simple,
+        minZoom: -1.5,
+        maxZoom: 2,
+        zoomSnap: 0.25,
+        zoomDelta: 0.25,
+        zoomControl: true,
+        attributionControl: false
+    });
+
+    L.imageOverlay(MAP_IMAGE, bounds).addTo(campusMap);
+
+    campusMap.fitBounds(bounds);
+
+    campusMap.setMaxBounds([
+        [-50, -50],
+        [IMAGE_HEIGHT + 50, IMAGE_WIDTH + 50]
+    ]);
+
+
+    /* -------------------------------------------------
+       IMAGE PIXEL TO LEAFLET POSITION
+    ------------------------------------------------- */
+
+    function imagePosition(x, y) {
+        return [
+            IMAGE_HEIGHT - y,
+            x
+        ];
+    }
+
+
+    /* -------------------------------------------------
+       CUSTOM MARKERS
+    ------------------------------------------------- */
+
+    function createMarkerIcon(location, selected = false) {
+
+        let markerClass = "campus-marker";
+
+        if (location.type === "entrance") {
+            markerClass += " entrance";
+        } else if (location.type === "facility") {
+            markerClass += " facility";
+        }
+
+        if (selected) {
+            markerClass += " selected";
+        }
+
+        const symbol = location.type === "entrance"
+            ? '<i class="fa-solid fa-person-walking"></i>'
+            : '<i class="fa-solid fa-location-dot"></i>';
+
+        return L.divIcon({
+            className: "",
+            html: `<div class="${markerClass}">${symbol}</div>`,
+            iconSize: location.type === "entrance" ? [42, 42] : [32, 32],
+            iconAnchor: location.type === "entrance" ? [21, 21] : [16, 16]
+        });
+    }
+
+
+    /* -------------------------------------------------
+       ADD BUILDING MARKERS
+    ------------------------------------------------- */
+
+    const markerObjects = {};
+
     locations.forEach(function (location) {
 
-        const button = document.createElement("button");
+        const marker = L.marker(
+            imagePosition(location.x, location.y),
+            {
+                icon: createMarkerIcon(location),
+                title: location.name,
+                keyboard: true
+            }
+        ).addTo(campusMap);
 
-        button.type = "button";
-        button.className = "destination-item";
+        marker.bindPopup(`
+            <div class="campus-popup">
+                <h3>${location.name}</h3>
+                <p>${location.description}</p>
+            </div>
+        `);
 
-        button.setAttribute(
-            "aria-pressed",
-            selectedDestination === location.name ? "true" : "false"
-        );
-
-        if (selectedDestination === location.name) {
-            button.classList.add("selected");
-        }
-
-        const icon = document.createElement("i");
-
-        icon.className = "fa-solid fa-location-dot";
-        icon.setAttribute("aria-hidden", "true");
-
-        const name = document.createElement("span");
-
-        name.textContent = location.name;
-
-        button.appendChild(icon);
-        button.appendChild(name);
-
-        button.addEventListener("click", function () {
-            selectDestination(location);
+        marker.on("click", function () {
+            selectDestination(location.id);
         });
 
-        destinationList.appendChild(button);
+        markerObjects[location.id] = marker;
 
     });
 
-    if (locationCount) {
-        locationCount.textContent = locations.length + " Locations";
-    }
 
-}
+    /* -------------------------------------------------
+       STARTING POINT
+    ------------------------------------------------- */
 
+    let startingPoint = locations.find(
+        location => location.id === "main-entrance"
+    );
 
-/* 5. SELECT DESTINATION */
+    let selectedDestination = null;
 
-function selectDestination(location) {
-
-    selectedDestination = location.name;
-
-    displayDestinations(getFilteredLocations());
-
-    const buildingName = location.building || location.name;
-
-    let message =
-        "Starting point: Main Entrance. " +
-        "Selected destination: " + location.name + ". " +
-        "Building: " + buildingName + ". ";
-
-    if (location.level) {
-        message += "Level: " + location.level + ". ";
-    }
-
-    message +=
-        "The exact building position and walking route must be verified " +
-        "before turn-by-turn directions can be displayed.";
-
-    showDestinationMessage(message);
-
-    updateNavigationInformation(location);
-
-}
+    let routeLine = null;
 
 
-/* 6. DISPLAY DESTINATION MESSAGE */
+    /* -------------------------------------------------
+       INITIAL ROUTE WAYPOINTS
 
-function showDestinationMessage(message) {
+       These are provisional paths based on the visible
+       campus plan. They must be checked against the
+       actual walkways before being treated as verified.
+    ------------------------------------------------- */
 
-    let messageBox = document.getElementById("destination-message");
+    const routeWaypoints = {
 
-    if (!messageBox) {
+        "block-a": [
+            [650, 560],
+            [680, 540],
+            [730, 515],
+            [780, 485],
+            [830, 455],
+            [875, 430],
+            [915, 405]
+        ],
 
-        messageBox = document.createElement("div");
+        "block-b": [
+            [650, 560],
+            [680, 540],
+            [720, 510],
+            [755, 475],
+            [790, 445],
+            [825, 415]
+        ],
 
-        messageBox.id = "destination-message";
-        messageBox.className = "destination-message";
+        "block-c-central": [
+            [650, 560],
+            [650, 535],
+            [665, 505],
+            [680, 475],
+            [700, 445],
+            [710, 420]
+        ],
 
-        const mapArea = document.querySelector(".map-main-area");
+        "block-c-upper": [
+            [650, 560],
+            [650, 530],
+            [670, 495],
+            [700, 460],
+            [735, 425],
+            [755, 380],
+            [755, 330],
+            [755, 270],
+            [755, 205]
+        ],
 
-        if (mapArea) {
-            mapArea.appendChild(messageBox);
+        "block-d": [
+            [650, 560],
+            [620, 550],
+            [590, 540],
+            [560, 530],
+            [520, 515]
+        ],
+
+        "block-e": [
+            [650, 560],
+            [620, 545],
+            [590, 520],
+            [555, 485],
+            [515, 455],
+            [480, 430]
+        ],
+
+        "library": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [475, 440],
+            [420, 390],
+            [350, 330],
+            [255, 275]
+        ],
+
+        "faculty-admin": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [475, 440],
+            [400, 390],
+            [320, 320],
+            [240, 260],
+            [160, 220],
+            [95, 190]
+        ],
+
+        "student-services": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [460, 430],
+            [390, 390],
+            [320, 350],
+            [255, 320]
+        ],
+
+        "multimedia-labs": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [460, 450],
+            [380, 445],
+            [300, 445],
+            [200, 445],
+            [95, 440]
+        ],
+
+        "site-facilities": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [450, 435],
+            [380, 410],
+            [320, 395],
+            [255, 385]
+        ],
+
+        "amphitheatre-1": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [450, 435],
+            [380, 390],
+            [320, 350],
+            [255, 320]
+        ],
+
+        "amphitheatre-2": [
+            [650, 560],
+            [620, 545],
+            [580, 510],
+            [530, 475],
+            [450, 460],
+            [380, 455],
+            [300, 455],
+            [255, 455]
+        ],
+
+        "parking": [
+            [650, 560],
+            [620, 575],
+            [560, 590],
+            [480, 600],
+            [400, 610],
+            [300, 615],
+            [220, 615],
+            [165, 610]
+        ],
+
+        "guard-house": [
+            [650, 560],
+            [600, 575],
+            [520, 590],
+            [430, 590],
+            [340, 580],
+            [250, 575],
+            [160, 570],
+            [90, 570]
+        ],
+
+        "volleyball-court": [
+            [650, 560],
+            [650, 530],
+            [630, 490],
+            [610, 445],
+            [595, 400],
+            [585, 350],
+            [575, 300]
+        ],
+
+        "pairing-area": [
+            [650, 560],
+            [680, 535],
+            [720, 490],
+            [760, 440],
+            [800, 390],
+            [820, 340],
+            [840, 275]
+        ]
+
+    };
+
+
+    /* -------------------------------------------------
+       DRAW ROUTE
+    ------------------------------------------------- */
+
+    function drawRoute(destination) {
+
+        if (routeLine) {
+            campusMap.removeLayer(routeLine);
+            routeLine = null;
         }
 
-    }
+        const waypoints = routeWaypoints[destination.id];
 
-    if (messageBox) {
+        if (!waypoints) {
+            return;
+        }
 
-        messageBox.textContent = message;
+        const routeCoordinates = [
+            ...waypoints.map(point => imagePosition(point[0], point[1]))
+        ];
 
-        messageBox.setAttribute("role", "status");
-        messageBox.setAttribute("aria-live", "polite");
+        routeLine = L.polyline(routeCoordinates, {
+            color: "#1769e0",
+            weight: 6,
+            opacity: 0.9,
+            lineCap: "round",
+            lineJoin: "round",
+            dashArray: "1, 10"
+        }).addTo(campusMap);
 
-    }
+        const routeBounds = L.latLngBounds(routeCoordinates);
 
-}
-
-
-/* 7. UPDATE NAVIGATION INFORMATION */
-
-function updateNavigationInformation(location) {
-
-    const navigationArea = document.querySelector(
-        ".navigation-information"
-    );
-
-    if (!navigationArea) return;
-
-    let heading = navigationArea.querySelector(
-        ".navigation-destination-heading"
-    );
-
-    let details = navigationArea.querySelector(
-        ".navigation-destination-details"
-    );
-
-    if (!heading) {
-
-        heading = document.createElement("h3");
-        heading.className = "navigation-destination-heading";
-
-        navigationArea.appendChild(heading);
+        campusMap.fitBounds(routeBounds, {
+            padding: [55, 55],
+            maxZoom: 0.5
+        });
 
     }
 
-    if (!details) {
 
-        details = document.createElement("p");
-        details.className = "navigation-destination-details";
+    /* -------------------------------------------------
+       SELECT DESTINATION
+    ------------------------------------------------- */
 
-        navigationArea.appendChild(details);
+    function selectDestination(locationId) {
 
-    }
-
-    heading.textContent = "Selected Destination: " + location.name;
-
-    let information =
-        "Starting point: Main Entrance. " +
-        "Building: " + (location.building || location.name) + ". ";
-
-    if (location.level) {
-        information += "Level: " + location.level + ". ";
-    }
-
-    if (location.description) {
-        information += location.description + " ";
-    }
-
-    information +=
-        "Walking directions will be available after the building " +
-        "position and route are verified.";
-
-    details.textContent = information;
-
-}
-
-
-/* 8. FILTER DESTINATIONS */
-
-function getFilteredLocations() {
-
-    if (!mapSearch) {
-        return mapLocations;
-    }
-
-    const searchValue = mapSearch.value.trim().toLowerCase();
-
-    return mapLocations.filter(function (location) {
-
-        return (
-            location.name.toLowerCase().includes(searchValue) ||
-            location.category.toLowerCase().includes(searchValue) ||
-            (location.building || "").toLowerCase().includes(searchValue) ||
-            (location.description || "").toLowerCase().includes(searchValue)
+        const destination = locations.find(
+            location => location.id === locationId
         );
 
-    });
+        if (!destination) {
+            return;
+        }
 
-}
+        selectedDestination = destination;
+
+        // Reset marker appearance.
+        locations.forEach(function (location) {
+
+            const marker = markerObjects[location.id];
+
+            marker.setIcon(
+                createMarkerIcon(location, false)
+            );
+
+        });
+
+        // Highlight selected destination.
+        markerObjects[destination.id].setIcon(
+            createMarkerIcon(destination, true)
+        );
+
+        // Draw route.
+        drawRoute(destination);
+
+        // Open destination popup.
+        markerObjects[destination.id].openPopup();
+
+        // Highlight selected destination in sidebar.
+        document.querySelectorAll(".destination-item").forEach(
+            function (item) {
+                item.classList.toggle(
+                    "active",
+                    item.dataset.locationId === destination.id
+                );
+            }
+        );
+
+        // Update navigation information.
+        updateNavigationInformation(destination);
+
+    }
 
 
-/* 9. SEARCH EVENT */
+    /* -------------------------------------------------
+       DESTINATION LIST
+    ------------------------------------------------- */
 
-if (mapSearch) {
+    function displayDestinations(items) {
 
-    mapSearch.addEventListener("input", function () {
+        destinationList.innerHTML = "";
 
-        displayDestinations(getFilteredLocations());
+        if (items.length === 0) {
 
-    });
+            destinationList.innerHTML = `
+                <p class="destination-loading">
+                    No matching campus locations found.
+                </p>
+            `;
 
-}
+            locationCount.textContent = "0 Locations";
+            return;
+        }
+
+        items.forEach(function (location) {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "destination-item";
+            button.dataset.locationId = location.id;
+
+            const icon = location.type === "entrance"
+                ? "fa-door-open"
+                : location.type === "facility"
+                    ? "fa-building"
+                    : "fa-location-dot";
+
+            button.innerHTML = `
+                <i class="fa-solid ${icon}"></i>
+                <div>
+                    <span>${location.name}</span>
+                    <small>${location.category}</small>
+                </div>
+            `;
+
+            button.addEventListener("click", function () {
+                selectDestination(location.id);
+            });
+
+            destinationList.appendChild(button);
+
+        });
+
+        locationCount.textContent =
+            `${items.length} Locations`;
+
+    }
 
 
-/* 10. RESET MAP INTERFACE */
+    /* -------------------------------------------------
+       SEARCH LOCATIONS
+    ------------------------------------------------- */
 
-if (resetMapButton) {
+    function searchLocations() {
 
-    resetMapButton.addEventListener("click", function () {
+        const query = searchInput.value
+            .trim()
+            .toLowerCase();
+
+        if (!query) {
+            displayDestinations(locations);
+            return;
+        }
+
+        const filteredLocations = locations.filter(
+            function (location) {
+
+                const searchableText = [
+                    location.name,
+                    location.category,
+                    location.description,
+                    ...location.aliases
+                ].join(" ").toLowerCase();
+
+                return searchableText.includes(query);
+            }
+        );
+
+        displayDestinations(filteredLocations);
+
+    }
+
+
+    /* -------------------------------------------------
+       NAVIGATION INFORMATION
+    ------------------------------------------------- */
+
+    function updateNavigationInformation(destination) {
+
+        const informationSection =
+            document.querySelector(".navigation-information");
+
+        if (!informationSection) {
+            return;
+        }
+
+        const infoCard = informationSection.querySelector(
+            ".navigation-info-card"
+        );
+
+        if (!infoCard) {
+            return;
+        }
+
+        infoCard.querySelector("h2").textContent =
+            `Directions to ${destination.name}`;
+
+        infoCard.querySelector("p").textContent =
+            `Starting point: ${startingPoint.name}. ` +
+            `Destination: ${destination.name}. ` +
+            `The highlighted route is a preliminary route based on the site plan. ` +
+            `It must be checked against the actual walking paths before use.`;
+
+    }
+
+
+    /* -------------------------------------------------
+       RESET MAP
+    ------------------------------------------------- */
+
+    function resetMap() {
+
+        if (routeLine) {
+            campusMap.removeLayer(routeLine);
+            routeLine = null;
+        }
 
         selectedDestination = null;
 
-        if (mapSearch) {
-            mapSearch.value = "";
-        }
+        locations.forEach(function (location) {
 
-        displayDestinations(mapLocations);
+            markerObjects[location.id].setIcon(
+                createMarkerIcon(location, false)
+            );
 
-        const messageBox = document.getElementById("destination-message");
+        });
 
-        if (messageBox) {
-            messageBox.textContent =
-                "Selection cleared. Starting point: Main Entrance.";
-        }
-
-        const heading = document.querySelector(
-            ".navigation-destination-heading"
+        document.querySelectorAll(".destination-item").forEach(
+            function (item) {
+                item.classList.remove("active");
+            }
         );
 
-        const details = document.querySelector(
-            ".navigation-destination-details"
-        );
+        campusMap.fitBounds(bounds);
 
-        if (heading) {
-            heading.textContent = "No Destination Selected";
+        const informationSection =
+            document.querySelector(".navigation-information");
+
+        if (informationSection) {
+
+            const heading = informationSection.querySelector("h2");
+            const paragraph = informationSection.querySelector("p");
+
+            if (heading) {
+                heading.textContent = "Campus Directions";
+            }
+
+            if (paragraph) {
+                paragraph.textContent =
+                    "Your starting point is the Main Entrance. " +
+                    "Search for a destination to view its location and route.";
+            }
+
         }
-
-        if (details) {
-            details.textContent =
-                "Choose a campus destination to view its information.";
-        }
-
-    });
-
-}
-
-
-/* 11. READ DESTINATION FROM LOCATIONS PAGE */
-
-function loadRequestedDestination() {
-
-    const urlParameters = new URLSearchParams(
-        window.location.search
-    );
-
-    const requestedPlace = urlParameters.get("place");
-    const requestedBuilding = urlParameters.get("destination");
-
-    if (!requestedPlace && !requestedBuilding) return;
-
-    const location = mapLocations.find(function (item) {
-
-        return item.name.toLowerCase() ===
-            (requestedPlace || "").toLowerCase();
-
-    }) || mapLocations.find(function (item) {
-
-        return item.name.toLowerCase() ===
-            (requestedBuilding || "").toLowerCase();
-
-    });
-
-    if (location) {
-
-        if (mapSearch) {
-            mapSearch.value = "";
-        }
-
-        selectDestination(location);
-
-    } else {
-
-        showDestinationMessage(
-            "The requested destination could not be found. " +
-            "Please select a location from the campus directory."
-        );
 
     }
 
-}
+
+    /* -------------------------------------------------
+       LOAD DESTINATION FROM LOCATIONS PAGE
+    ------------------------------------------------- */
+
+    function loadRequestedDestination() {
+
+        const parameters = new URLSearchParams(
+            window.location.search
+        );
+
+        const requestedName =
+            parameters.get("destination") ||
+            parameters.get("place");
+
+        if (!requestedName) {
+            return;
+        }
+
+        const query = requestedName.toLowerCase().trim();
+
+        const destination = locations.find(function (location) {
+
+            return location.name.toLowerCase() === query ||
+                location.aliases.some(
+                    alias => alias.toLowerCase() === query
+                );
+
+        });
+
+        if (destination) {
+            selectDestination(destination.id);
+        } else if (searchInput) {
+            searchInput.value = requestedName;
+            searchLocations();
+        }
+
+    }
 
 
-/* 12. COPYRIGHT YEAR */
+    /* -------------------------------------------------
+       EVENT LISTENERS
+    ------------------------------------------------- */
 
-const mapYear = document.getElementById("map-current-year");
+    if (searchInput) {
+        searchInput.addEventListener("input", searchLocations);
+    }
 
-if (mapYear) {
-    mapYear.textContent = new Date().getFullYear();
-}
-
-
-/* 13. INITIALISE MAP INTERFACE */
-
-displayDestinations(mapLocations);
-
-loadRequestedDestination();
+    if (resetButton) {
+        resetButton.addEventListener("click", resetMap);
+    }
 
 
-/* 14. DEVELOPMENT MESSAGE */
+    /* -------------------------------------------------
+       IMAGE LOADING CHECK
+    ------------------------------------------------- */
 
-console.log("CampusWay map interface loaded.");
+    const imageTest = new Image();
 
-console.log(
-    "Registered destinations:",
-    mapLocations.length
-);
+    imageTest.onload = function () {
 
-console.log("Starting point: Main Entrance.");
+        campusMap.invalidateSize();
+
+        displayDestinations(locations);
+
+        loadRequestedDestination();
+
+        console.log("CampusWay map loaded successfully.");
+
+    };
+
+    imageTest.onerror = function () {
+
+        mapElement.innerHTML = `
+            <div class="map-placeholder">
+                <h2>Campus Map Image Not Found</h2>
+                <p>
+                    Please check that the campus image is saved at:
+                    assets/images/campus-layout.jpg
+                </p>
+            </div>
+        `;
+
+        console.error("CampusWay: Campus layout image could not load.");
+
+    };
+
+    imageTest.src = MAP_IMAGE;
+
+
+    /* -------------------------------------------------
+       COPYRIGHT YEAR
+    ------------------------------------------------- */
+
+    const yearElement = document.getElementById("map-current-year");
+
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
+
+});

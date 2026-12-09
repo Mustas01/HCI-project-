@@ -1,6 +1,15 @@
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Accessibility controls
+    // ==========================================
+    // CAMPUSWAY ACCESSIBILITY SETTINGS
+    // ==========================================
+
+    const STORAGE_PREFIX = "campusway-";
+
+    // ==========================================
+    // HTML ELEMENTS
+    // ==========================================
+
     const increaseTextBtn = document.getElementById("increase-text");
     const decreaseTextBtn = document.getElementById("decrease-text");
     const resetTextBtn = document.getElementById("reset-text");
@@ -10,163 +19,60 @@ document.addEventListener("DOMContentLoaded", function () {
     const voiceToggle = document.getElementById("voice-toggle");
 
     const testVoiceBtn = document.getElementById("test-voice");
+    const pauseVoiceBtn = document.getElementById("pause-voice");
+    const resumeVoiceBtn = document.getElementById("resume-voice");
     const stopVoiceBtn = document.getElementById("stop-voice");
 
+    const dyslexiaToggle = document.getElementById("dyslexia-toggle");
+    const readingGuideToggle = document.getElementById("reading-guide-toggle");
+    const colorFilterSelect = document.getElementById("color-filter");
+    const reduceMotionToggle = document.getElementById("reduce-motion-toggle");
+    const keyboardToggle = document.getElementById("keyboard-toggle");
+
+    const readingGuide = document.getElementById("reading-guide");
+
+    const resetAllBtn = document.getElementById("reset-all-accessibility");
     const previewText = document.getElementById("accessibility-preview-text");
+    const statusMessage = document.getElementById("accessibility-status");
 
-    // Text size settings
-    let currentTextSize = 16;
-    const minimumTextSize = 12;
-    const maximumTextSize = 24;
-
-    function updateTextSize() {
-        document.documentElement.style.fontSize = currentTextSize + "px";
-
-        if (textSizeLabel) {
-            if (currentTextSize === 16) {
-                textSizeLabel.textContent = "Normal";
-            } else {
-                textSizeLabel.textContent = currentTextSize + "px";
-            }
-        }
-    }
-
-    if (increaseTextBtn) {
-        increaseTextBtn.addEventListener("click", function () {
-            if (currentTextSize < maximumTextSize) {
-                currentTextSize += 2;
-                updateTextSize();
-            }
-        });
-    }
-
-    if (decreaseTextBtn) {
-        decreaseTextBtn.addEventListener("click", function () {
-            if (currentTextSize > minimumTextSize) {
-                currentTextSize -= 2;
-                updateTextSize();
-            }
-        });
-    }
-
-    if (resetTextBtn) {
-        resetTextBtn.addEventListener("click", function () {
-            currentTextSize = 16;
-            updateTextSize();
-        });
-    }
-
-    // High contrast settings
-    if (contrastToggle) {
-        contrastToggle.addEventListener("change", function () {
-            document.body.classList.toggle(
-                "high-contrast",
-                contrastToggle.checked
-            );
-        });
-    }
-
-    // Voice assistance settings
-    let voiceEnabled = false;
-
-    if (voiceToggle) {
-        voiceToggle.addEventListener("change", function () {
-            voiceEnabled = voiceToggle.checked;
-
-            if (!voiceEnabled && "speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-            }
-        });
-    }
-
-    // Test voice assistance
-    if (testVoiceBtn) {
-        testVoiceBtn.addEventListener("click", function () {
-
-            if (!voiceEnabled) {
-                alert("Please enable Voice Assistance first.");
-                return;
-            }
-
-            if (!("speechSynthesis" in window)) {
-                alert("Sorry, your browser does not support voice assistance.");
-                return;
-            }
-
-            window.speechSynthesis.cancel();
-
-            const message = new SpeechSynthesisUtterance(
-                previewText
-                    ? previewText.textContent
-                    : "Welcome to CampusWay. Accessible campus navigation."
-            );
-
-            message.lang = "en-GB";
-            message.rate = 0.9;
-            message.pitch = 1;
-
-            window.speechSynthesis.speak(message);
-        });
-    }
-
-    // Stop voice assistance
-    if (stopVoiceBtn) {
-        stopVoiceBtn.addEventListener("click", function () {
-            if ("speechSynthesis" in window) {
-                window.speechSynthesis.cancel();
-            }
-        });
-    }
-
-    // Current year
     const currentYear = document.getElementById("current-year");
 
-    if (currentYear) {
-        currentYear.textContent = new Date().getFullYear();
-    }
+    // ==========================================
+    // STORAGE FUNCTIONS
+    // ==========================================
 
-    console.log("CampusWay accessibility settings loaded successfully.");
-
-});
-
-document.addEventListener("DOMContentLoaded", function () {
-
-    // Accessibility controls
-    const increaseTextBtn = document.getElementById("increase-text");
-    const decreaseTextBtn = document.getElementById("decrease-text");
-    const resetTextBtn = document.getElementById("reset-text");
-    const textSizeLabel = document.getElementById("text-size-label");
-
-    const contrastToggle = document.getElementById("contrast-toggle");
-    const voiceToggle = document.getElementById("voice-toggle");
-
-    const testVoiceBtn = document.getElementById("test-voice");
-    const stopVoiceBtn = document.getElementById("stop-voice");
-
-    const previewText = document.getElementById("accessibility-preview-text");
-
-    // Save and retrieve settings safely
     function saveSetting(key, value) {
         try {
-            localStorage.setItem(key, value);
+            localStorage.setItem(STORAGE_PREFIX + key, String(value));
         } catch (error) {
-            console.warn("Could not save accessibility setting.");
+            console.warn("Could not save accessibility setting:", error);
         }
     }
 
     function getSetting(key, fallback) {
         try {
-            return localStorage.getItem(key) ?? fallback;
+            const value = localStorage.getItem(STORAGE_PREFIX + key);
+            return value !== null ? value : fallback;
         } catch (error) {
+            console.warn("Could not retrieve accessibility setting:", error);
             return fallback;
         }
     }
 
+    function showStatus(message) {
+        if (statusMessage) {
+            statusMessage.textContent = message;
+        }
+    }
+
+    // ==========================================
     // TEXT SIZE
-    let currentTextSize = Number(getSetting("campusway-text-size", "16"));
+    // ==========================================
 
     const minimumTextSize = 12;
     const maximumTextSize = 24;
+
+    let currentTextSize = Number(getSetting("text-size", "16"));
 
     if (
         !Number.isFinite(currentTextSize) ||
@@ -187,7 +93,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     : currentTextSize + "px";
         }
 
-        saveSetting("campusway-text-size", currentTextSize);
+        saveSetting("text-size", currentTextSize);
     }
 
     updateTextSize();
@@ -197,6 +103,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (currentTextSize < maximumTextSize) {
                 currentTextSize += 2;
                 updateTextSize();
+                showStatus("Text size increased.");
             }
         });
     }
@@ -206,6 +113,7 @@ document.addEventListener("DOMContentLoaded", function () {
             if (currentTextSize > minimumTextSize) {
                 currentTextSize -= 2;
                 updateTextSize();
+                showStatus("Text size decreased.");
             }
         });
     }
@@ -214,37 +122,224 @@ document.addEventListener("DOMContentLoaded", function () {
         resetTextBtn.addEventListener("click", function () {
             currentTextSize = 16;
             updateTextSize();
+            showStatus("Text size restored to normal.");
         });
     }
 
+    // ==========================================
     // HIGH CONTRAST
-    const contrastEnabled =
-        getSetting("campusway-high-contrast", "false") === "true";
+    // ==========================================
 
-    document.body.classList.toggle(
-        "high-contrast",
-        contrastEnabled
+    function applyHighContrast(enabled) {
+        document.body.classList.toggle("high-contrast", enabled);
+
+        if (contrastToggle) {
+            contrastToggle.checked = enabled;
+        }
+
+        saveSetting("high-contrast", enabled);
+    }
+
+    applyHighContrast(
+        getSetting("high-contrast", "false") === "true"
     );
 
     if (contrastToggle) {
-        contrastToggle.checked = contrastEnabled;
-
         contrastToggle.addEventListener("change", function () {
-            document.body.classList.toggle(
-                "high-contrast",
-                contrastToggle.checked
-            );
+            applyHighContrast(contrastToggle.checked);
 
-            saveSetting(
-                "campusway-high-contrast",
+            showStatus(
                 contrastToggle.checked
+                    ? "High contrast enabled."
+                    : "High contrast disabled."
             );
         });
     }
 
+    // ==========================================
+    // DYSLEXIA-FRIENDLY READING
+    // ==========================================
+
+    function applyDyslexiaMode(enabled) {
+        document.body.classList.toggle("dyslexia-friendly", enabled);
+
+        if (dyslexiaToggle) {
+            dyslexiaToggle.checked = enabled;
+        }
+
+        saveSetting("dyslexia-friendly", enabled);
+    }
+
+    applyDyslexiaMode(
+        getSetting("dyslexia-friendly", "false") === "true"
+    );
+
+    if (dyslexiaToggle) {
+        dyslexiaToggle.addEventListener("change", function () {
+            applyDyslexiaMode(dyslexiaToggle.checked);
+
+            showStatus(
+                dyslexiaToggle.checked
+                    ? "Reading-friendly mode enabled."
+                    : "Reading-friendly mode disabled."
+            );
+        });
+    }
+
+    // ==========================================
+    // READING GUIDE
+    // ==========================================
+
+    function applyReadingGuide(enabled) {
+        document.body.classList.toggle("reading-guide-active", enabled);
+
+        if (readingGuideToggle) {
+            readingGuideToggle.checked = enabled;
+        }
+
+        if (readingGuide) {
+            readingGuide.style.display = enabled ? "block" : "none";
+        }
+
+        saveSetting("reading-guide", enabled);
+    }
+
+    applyReadingGuide(
+        getSetting("reading-guide", "false") === "true"
+    );
+
+    if (readingGuideToggle) {
+        readingGuideToggle.addEventListener("change", function () {
+            applyReadingGuide(readingGuideToggle.checked);
+
+            showStatus(
+                readingGuideToggle.checked
+                    ? "Reading guide enabled. Move your pointer to position it."
+                    : "Reading guide disabled."
+            );
+        });
+    }
+
+    if (readingGuide) {
+        document.addEventListener("pointermove", function (event) {
+            if (
+                getSetting("reading-guide", "false") === "true" &&
+                event.pointerType !== "touch"
+            ) {
+                readingGuide.style.top = event.clientY + "px";
+            }
+        });
+    }
+
+    // ==========================================
+    // COLOR FILTERS
+    // ==========================================
+
+    const allowedFilters = ["none", "grayscale", "sepia"];
+
+    function applyColorFilter(filter) {
+        if (!allowedFilters.includes(filter)) {
+            filter = "none";
+        }
+
+        document.body.classList.remove(
+            "filter-grayscale",
+            "filter-sepia"
+        );
+
+        if (filter === "grayscale") {
+            document.body.classList.add("filter-grayscale");
+        }
+
+        if (filter === "sepia") {
+            document.body.classList.add("filter-sepia");
+        }
+
+        if (colorFilterSelect) {
+            colorFilterSelect.value = filter;
+        }
+
+        saveSetting("color-filter", filter);
+    }
+
+    applyColorFilter(
+        getSetting("color-filter", "none")
+    );
+
+    if (colorFilterSelect) {
+        colorFilterSelect.addEventListener("change", function () {
+            applyColorFilter(colorFilterSelect.value);
+
+            showStatus("Color filter updated.");
+        });
+    }
+
+    // ==========================================
+    // REDUCE MOTION
+    // ==========================================
+
+    function applyReducedMotion(enabled) {
+        document.body.classList.toggle("reduce-motion", enabled);
+
+        if (reduceMotionToggle) {
+            reduceMotionToggle.checked = enabled;
+        }
+
+        saveSetting("reduce-motion", enabled);
+    }
+
+    applyReducedMotion(
+        getSetting("reduce-motion", "false") === "true"
+    );
+
+    if (reduceMotionToggle) {
+        reduceMotionToggle.addEventListener("change", function () {
+            applyReducedMotion(reduceMotionToggle.checked);
+
+            showStatus(
+                reduceMotionToggle.checked
+                    ? "Reduced motion enabled."
+                    : "Reduced motion disabled."
+            );
+        });
+    }
+
+    // ==========================================
+    // KEYBOARD FOCUS HIGHLIGHT
+    // ==========================================
+
+    function applyKeyboardMode(enabled) {
+        document.body.classList.toggle("enhanced-keyboard", enabled);
+
+        if (keyboardToggle) {
+            keyboardToggle.checked = enabled;
+        }
+
+        saveSetting("keyboard-accessibility", enabled);
+    }
+
+    applyKeyboardMode(
+        getSetting("keyboard-accessibility", "false") === "true"
+    );
+
+    if (keyboardToggle) {
+        keyboardToggle.addEventListener("change", function () {
+            applyKeyboardMode(keyboardToggle.checked);
+
+            showStatus(
+                keyboardToggle.checked
+                    ? "Enhanced keyboard focus enabled."
+                    : "Enhanced keyboard focus disabled."
+            );
+        });
+    }
+
+    // ==========================================
     // VOICE ASSISTANCE
+    // ==========================================
+
     let voiceEnabled =
-        getSetting("campusway-voice-enabled", "false") === "true";
+        getSetting("voice-enabled", "false") === "true";
 
     if (voiceToggle) {
         voiceToggle.checked = voiceEnabled;
@@ -252,60 +347,151 @@ document.addEventListener("DOMContentLoaded", function () {
         voiceToggle.addEventListener("change", function () {
             voiceEnabled = voiceToggle.checked;
 
-            saveSetting("campusway-voice-enabled", voiceEnabled);
+            saveSetting("voice-enabled", voiceEnabled);
 
             if (!voiceEnabled && "speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
             }
-        });
-    }
 
-    // TEST VOICE
-    if (testVoiceBtn) {
-        testVoiceBtn.addEventListener("click", function () {
-
-            if (!voiceEnabled) {
-                alert("Please enable Voice Assistance first.");
-                return;
-            }
-
-            if (!("speechSynthesis" in window)) {
-                alert("Your browser does not support voice assistance.");
-                return;
-            }
-
-            window.speechSynthesis.cancel();
-
-            const message = new SpeechSynthesisUtterance(
-                previewText
-                    ? previewText.textContent
-                    : "Welcome to CampusWay. Accessible campus navigation."
+            showStatus(
+                voiceEnabled
+                    ? "Voice assistance enabled."
+                    : "Voice assistance disabled."
             );
-
-            message.lang = "en-GB";
-            message.rate = 0.9;
-            message.pitch = 1;
-
-            window.speechSynthesis.speak(message);
         });
     }
 
-    // STOP VOICE
+    function speakPreview() {
+        if (!voiceEnabled) {
+            showStatus("Please enable Voice Assistance first.");
+            return;
+        }
+
+        if (!("speechSynthesis" in window)) {
+            showStatus("Your browser does not support voice assistance.");
+            return;
+        }
+
+        window.speechSynthesis.cancel();
+
+        const text = previewText
+            ? previewText.textContent.trim()
+            : "Welcome to CampusWay. Accessible campus navigation.";
+
+        const message = new SpeechSynthesisUtterance(text);
+
+        message.lang = "en-GB";
+        message.rate = 0.9;
+        message.pitch = 1;
+
+        message.onstart = function () {
+            showStatus("Voice assistance is reading.");
+        };
+
+        message.onend = function () {
+            showStatus("Voice reading completed.");
+        };
+
+        message.onerror = function () {
+            showStatus("Voice assistance could not complete reading.");
+        };
+
+        window.speechSynthesis.speak(message);
+    }
+
+    if (testVoiceBtn) {
+        testVoiceBtn.addEventListener("click", speakPreview);
+    }
+
+    if (pauseVoiceBtn) {
+        pauseVoiceBtn.addEventListener("click", function () {
+            if ("speechSynthesis" in window &&
+                window.speechSynthesis.speaking) {
+
+                window.speechSynthesis.pause();
+                showStatus("Voice reading paused.");
+            }
+        });
+    }
+
+    if (resumeVoiceBtn) {
+        resumeVoiceBtn.addEventListener("click", function () {
+            if ("speechSynthesis" in window &&
+                window.speechSynthesis.paused) {
+
+                window.speechSynthesis.resume();
+                showStatus("Voice reading resumed.");
+            }
+        });
+    }
+
     if (stopVoiceBtn) {
         stopVoiceBtn.addEventListener("click", function () {
             if ("speechSynthesis" in window) {
                 window.speechSynthesis.cancel();
+                showStatus("Voice reading stopped.");
             }
         });
     }
 
+    // ==========================================
+    // RESET ALL ACCESSIBILITY SETTINGS
+    // ==========================================
+
+    if (resetAllBtn) {
+        resetAllBtn.addEventListener("click", function () {
+
+            const settings = [
+                "text-size",
+                "high-contrast",
+                "voice-enabled",
+                "dyslexia-friendly",
+                "reading-guide",
+                "color-filter",
+                "reduce-motion",
+                "keyboard-accessibility"
+            ];
+
+            settings.forEach(function (setting) {
+                try {
+                    localStorage.removeItem(STORAGE_PREFIX + setting);
+                } catch (error) {
+                    console.warn("Could not reset setting:", setting);
+                }
+            });
+
+            currentTextSize = 16;
+            updateTextSize();
+
+            applyHighContrast(false);
+            applyDyslexiaMode(false);
+            applyReadingGuide(false);
+            applyColorFilter("none");
+            applyReducedMotion(false);
+            applyKeyboardMode(false);
+
+            voiceEnabled = false;
+
+            if (voiceToggle) {
+                voiceToggle.checked = false;
+            }
+
+            if ("speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            showStatus("All accessibility settings have been reset.");
+        });
+    }
+
+    // ==========================================
     // CURRENT YEAR
-    const currentYear = document.getElementById("current-year");
+    // ==========================================
 
     if (currentYear) {
         currentYear.textContent = new Date().getFullYear();
     }
 
-    console.log("CampusWay accessibility settings loaded.");
+    console.log("CampusWay accessibility settings loaded successfully.");
 
 });

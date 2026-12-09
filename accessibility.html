@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="CampusWay accessibility settings and voice assistance.">
+
     <title>Accessibility | CampusWay</title>
 
     <link rel="stylesheet" href="css/style.css">
@@ -25,7 +26,8 @@
                 CampusWay
             </a>
 
-            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">
+            <button class="menu-toggle" id="menu-toggle"
+                    type="button" aria-label="Open navigation menu">
                 <i class="fas fa-bars"></i>
             </button>
 
@@ -33,7 +35,8 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="map.html">Campus Map</a></li>
                 <li><a href="locations.html">Locations</a></li>
-                <li><a href="accessibility.html" class="active">Accessibility</a></li>
+                <li><a href="accessibility.html" class="active"
+                       aria-current="page">Accessibility</a></li>
             </ul>
         </nav>
     </header>
@@ -48,8 +51,8 @@
                 <h1>Accessibility Settings</h1>
 
                 <p>
-                    CampusWay provides simple accessibility options to make
-                    campus information easier to read, hear and use.
+                    Personalise CampusWay to make campus information easier
+                    to read, hear, understand and navigate.
                 </p>
             </div>
         </section>
@@ -60,7 +63,7 @@
 
                 <div class="directory-heading">
                     <h2>Personalise Your Experience</h2>
-                    <p>Adjust the settings to suit your needs.</p>
+                    <p>Choose the accessibility settings that work best for you.</p>
                 </div>
 
                 <div class="accessibility-settings-grid">
@@ -74,25 +77,23 @@
                         <h3>Text Size</h3>
 
                         <p>
-                            Increase or decrease the text size to improve
-                            readability.
+                            Increase or decrease text size to make information
+                            easier to read.
                         </p>
 
                         <div class="text-size-controls">
                             <button id="decrease-text" type="button"
-                                    aria-label="Decrease text size">
-                                A-
-                            </button>
+                                    aria-label="Decrease text size">A-</button>
 
-                            <span id="text-size-label">Normal</span>
+                            <span id="text-size-label"
+                                  aria-live="polite">Normal</span>
 
                             <button id="increase-text" type="button"
-                                    aria-label="Increase text size">
-                                A+
-                            </button>
+                                    aria-label="Increase text size">A+</button>
                         </div>
 
-                        <button id="reset-text" class="accessibility-reset-btn"
+                        <button id="reset-text"
+                                class="accessibility-reset-btn"
                                 type="button">
                             Reset Text Size
                         </button>
@@ -107,8 +108,8 @@
                         <h3>High Contrast</h3>
 
                         <p>
-                            Improve visibility by using stronger contrast
-                            between text and backgrounds.
+                            Strengthen the contrast between text and
+                            backgrounds to improve visibility.
                         </p>
 
                         <label class="accessibility-toggle">
@@ -139,18 +140,132 @@
 
                         <div class="voice-test-controls">
                             <button id="test-voice" type="button">
-                                <i class="fas fa-play"></i>
-                                Test Voice
+                                <i class="fas fa-play"></i> Play
+                            </button>
+
+                            <button id="pause-voice" type="button">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+
+                            <button id="resume-voice" type="button">
+                                <i class="fas fa-forward"></i> Resume
                             </button>
 
                             <button id="stop-voice" type="button">
-                                <i class="fas fa-stop"></i>
-                                Stop
+                                <i class="fas fa-stop"></i> Stop
                             </button>
                         </div>
                     </div>
 
-                    <!-- Accessibility Information -->
+                    <!-- Dyslexia-Friendly Reading -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+
+                        <h3>Reading Support</h3>
+
+                        <p>
+                            Apply a reading-friendly font and improved
+                            spacing to make text easier to follow.
+                        </p>
+
+                        <label class="accessibility-toggle">
+                            <input type="checkbox" id="dyslexia-toggle">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Enable Reading-Friendly Font</span>
+                        </label>
+                    </div>
+
+                    <!-- Reading Guide -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-grip-lines"></i>
+                        </div>
+
+                        <h3>Reading Guide</h3>
+
+                        <p>
+                            Display a horizontal guide to help keep your
+                            place while reading.
+                        </p>
+
+                        <label class="accessibility-toggle">
+                            <input type="checkbox" id="reading-guide-toggle">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Enable Reading Guide</span>
+                        </label>
+                    </div>
+
+                    <!-- Color Filters -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+
+                        <h3>Color Filters</h3>
+
+                        <p>
+                            Change the appearance of page colours to suit
+                            your visual preferences.
+                        </p>
+
+                        <label for="color-filter">Choose a color filter</label>
+
+                        <select id="color-filter">
+                            <option value="none">Normal</option>
+                            <option value="grayscale">Grayscale</option>
+                            <option value="sepia">Sepia</option>
+                        </select>
+                    </div>
+
+                    <!-- Reduce Motion -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-film"></i>
+                        </div>
+
+                        <h3>Reduce Motion</h3>
+
+                        <p>
+                            Reduce unnecessary animations and movement
+                            across supported pages.
+                        </p>
+
+                        <label class="accessibility-toggle">
+                            <input type="checkbox" id="reduce-motion-toggle">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Reduce Animations</span>
+                        </label>
+                    </div>
+
+                    <!-- Keyboard Accessibility -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-keyboard"></i>
+                        </div>
+
+                        <h3>Keyboard Accessibility</h3>
+
+                        <p>
+                            Make keyboard focus easier to see when moving
+                            through page controls.
+                        </p>
+
+                        <label class="accessibility-toggle">
+                            <input type="checkbox" id="keyboard-toggle">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Enhanced Focus Highlight</span>
+                        </label>
+
+                        <ul class="accessibility-feature-list">
+                            <li><i class="fas fa-check"></i> Tab to move forward</li>
+                            <li><i class="fas fa-check"></i> Shift + Tab to move backward</li>
+                            <li><i class="fas fa-check"></i> Enter or Space to activate controls</li>
+                        </ul>
+                    </div>
+
+                    <!-- Inclusive Design -->
                     <div class="accessibility-setting-card">
                         <div class="accessibility-setting-icon">
                             <i class="fas fa-universal-access"></i>
@@ -159,16 +274,16 @@
                         <h3>Inclusive Design</h3>
 
                         <p>
-                            CampusWay aims to support users with different
+                            CampusWay aims to support people with different
                             accessibility needs through clear layouts,
-                            readable text and simple navigation controls.
+                            readable text and simple navigation.
                         </p>
 
                         <ul class="accessibility-feature-list">
                             <li><i class="fas fa-check"></i> Clear navigation</li>
                             <li><i class="fas fa-check"></i> Readable content</li>
                             <li><i class="fas fa-check"></i> Keyboard-friendly controls</li>
-                            <li><i class="fas fa-check"></i> Voice assistance option</li>
+                            <li><i class="fas fa-check"></i> Voice assistance</li>
                         </ul>
                     </div>
 
@@ -176,7 +291,7 @@
 
                 <!-- Preview -->
                 <div class="accessibility-preview">
-                    <h2>Preview</h2>
+                    <h2>Accessibility Preview</h2>
 
                     <p id="accessibility-preview-text">
                         Welcome to CampusWay. Find your way around the
@@ -185,15 +300,39 @@
                     </p>
 
                     <p class="preview-note">
-                        Changes to text size and contrast will affect this
-                        preview and the supported pages of CampusWay.
+                        Your accessibility settings will be applied to
+                        supported CampusWay pages.
                     </p>
                 </div>
+
+                <!-- Reset All Settings -->
+                <div class="accessibility-reset-section">
+                    <h2>Reset Accessibility Settings</h2>
+
+                    <p>
+                        Restore all accessibility options to their
+                        default settings.
+                    </p>
+
+                    <button id="reset-all-accessibility"
+                            type="button"
+                            class="accessibility-reset-btn">
+                        <i class="fas fa-rotate-left"></i>
+                        Reset All Settings
+                    </button>
+                </div>
+
+                <p id="accessibility-status"
+                   role="status"
+                   aria-live="polite"></p>
 
             </div>
         </section>
 
     </main>
+
+    <!-- Reading Guide -->
+    <div id="reading-guide" aria-hidden="true"></div>
 
     <!-- Footer -->
     <footer class="footer">
