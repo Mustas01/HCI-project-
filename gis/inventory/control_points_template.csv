@@ -1,0 +1,30 @@
+point_id,description,feature_ref,pixel_x,pixel_y,local_x_m,local_y_m,candidate_quality,latitude,longitude,horizontal_accuracy_m,gnss_device,measured_by,measured_on,photo_ref,notes
+GCP-01,Block D - NW corner,BLD-D,427,518,58.897,47.724,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-02,Block D - NE corner,BLD-D,583,477,80.414,53.379,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-03,Block D - SE corner,BLD-D,612,527,84.414,46.483,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-04,Block D - SW corner,BLD-D,443,572,61.103,40.276,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-05,Block E (north-east building) - NW corner,BLD-E-NE,402,424,55.448,60.69,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-06,Block E (north-east building) - NE corner,BLD-E-NE,574,380,79.172,66.759,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-07,Block E (north-east building) - SE corner,BLD-E-NE,589,432,81.241,59.586,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-08,Block E (north-east building) - SW corner,BLD-E-NE,427,474,58.897,53.793,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-09,Block C (north building) - NW corner,BLD-C-N,677,176,93.379,94.897,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-10,Block C (north building) - NE corner,BLD-C-N,805,150,111.034,98.483,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-11,Block C (north building) - SE corner,BLD-C-N,820,222,113.103,88.552,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-12,Block C (north building) - SW corner,BLD-C-N,690,250,95.172,84.69,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-13,Block E (west building) - NW corner,BLD-E-W,347,436,47.862,59.034,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-14,Block E (west building) - NE corner,BLD-E-W,395,426,54.483,60.414,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-15,Block E (west building) - SE corner,BLD-E-W,430,570,59.31,40.552,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-16,Block E (west building) - SW corner,BLD-E-W,380,585,52.414,38.483,high,,,,,,,,Image shows roof outline with an offset side face: survey the GROUND corner and note it.
+GCP-17,Large south-east building - far east (Block A) north-east corner,BLD-A,957,364,132.0,68.966,high,,,,,,,,Outer corner of the big building.
+GCP-18,Large south-east building - far east (Block A) south-east corner,BLD-A,966,442,133.241,58.207,high,,,,,,,,Outer corner of the big building.
+GCP-19,Large south-east building - far west (Block C) north-west corner,BLD-C-S,652,385,89.931,66.069,high,,,,,,,,Outer corner of the big building.
+GCP-20,Large south-east building - far west (Block C) south-west corner,BLD-C-S,675,495,93.103,50.897,high,,,,,,,,Outer corner of the big building.
+GCP-21,Volleyball court - NW corner,AREA-VOLLEY,295,545,40.69,44.0,high,,,,,,,,Painted court edge: sharp and easy to survey.
+GCP-22,Volleyball court - NE corner,AREA-VOLLEY,348,538,48.0,44.966,high,,,,,,,,Painted court edge: sharp and easy to survey.
+GCP-23,Volleyball court - SE corner,AREA-VOLLEY,352,583,48.552,38.759,high,,,,,,,,Painted court edge: sharp and easy to survey.
+GCP-24,Volleyball court - SW corner,AREA-VOLLEY,300,588,41.379,38.069,high,,,,,,,,Painted court edge: sharp and easy to survey.
+GCP-25,Path junction N04 (west promenade meets front sidewalk),N04,628,553,86.621,42.897,medium,,,,,,,,Pavement edges are fuzzy; use a clear paving joint.
+GCP-26,Path junction N02 (west promenade / garden link),N02,645,262,88.966,83.034,medium,,,,,,,,
+GCP-27,West end of front sidewalk (N05),N05,390,612,53.793,34.759,low,,,,,,,,Exact end of sidewalk not clear on source.
+GCP-28,South-west parking lot - north-east corner,AREA-PARK-SW,272,566,37.517,41.103,medium,,,,,,,,
+GCP-29,South-west parking lot - south-west corner,AREA-PARK-SW,84,680,11.586,25.379,medium,,,,,,,,
