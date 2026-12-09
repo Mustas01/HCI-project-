@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusWay accessibility settings and voice assistance.">
+    <title>Accessibility | CampusWay</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar" id="navbar">
+            <a href="index.html" class="logo">
+                <i class="fas fa-location-dot"></i>
+                CampusWay
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="map.html">Campus Map</a></li>
+                <li><a href="locations.html">Locations</a></li>
+                <li><a href="accessibility.html" class="active">Accessibility</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page Introduction -->
+        <section class="locations-hero">
+            <div class="container">
+                <span class="section-tag">Inclusive Campus Navigation</span>
+
+                <h1>Accessibility Settings</h1>
+
+                <p>
+                    CampusWay provides simple accessibility options to make
+                    campus information easier to read, hear and use.
+                </p>
+            </div>
+        </section>
+
+        <!-- Accessibility Settings -->
+        <section class="directory-section">
+            <div class="container">
+
+                <div class="directory-heading">
+                    <h2>Personalise Your Experience</h2>
+                    <p>Adjust the settings to suit your needs.</p>
+                </div>
+
+                <div class="accessibility-settings-grid">
+
+                    <!-- Text Size -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-text-height"></i>
+                        </div>
+
+                        <h3>Text Size</h3>
+
+                        <p>
+                            Increase or decrease the text size to improve
+                            readability.
+                        </p>
+
+                        <div class="text-size-controls">
+                            <button id="decrease-text" type="button"
+                                    aria-label="Decrease text size">
+                                A-
+                            </button>
+
+                            <span id="text-size-label">Normal</span>
+
+                            <button id="increase-text" type="button"
+                                    aria-label="Increase text size">
+                                A+
+                            </button>
+                        </div>
+
+                        <button id="reset-text" class="accessibility-reset-btn"
+                                type="button">
+                            Reset Text Size
+                        </button>
+                    </div>
+
+                    <!-- High Contrast -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-adjust"></i>
+                        </div>
+
+                        <h3>High Contrast</h3>
+
+                        <p>
+                            Improve visibility by using stronger contrast
+                            between text and backgrounds.
+                        </p>
+
+                        <label class="accessibility-toggle">
+                            <input type="checkbox" id="contrast-toggle">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Enable High Contrast</span>
+                        </label>
+                    </div>
+
+                    <!-- Voice Assistance -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-volume-high"></i>
+                        </div>
+
+                        <h3>Voice Assistance</h3>
+
+                        <p>
+                            Listen to important campus information using
+                            your device's available speech voice.
+                        </p>
+
+                        <label class="accessibility-toggle">
+                            <input type="checkbox" id="voice-toggle">
+                            <span class="toggle-slider"></span>
+                            <span class="toggle-label">Enable Voice Assistance</span>
+                        </label>
+
+                        <div class="voice-test-controls">
+                            <button id="test-voice" type="button">
+                                <i class="fas fa-play"></i>
+                                Test Voice
+                            </button>
+
+                            <button id="stop-voice" type="button">
+                                <i class="fas fa-stop"></i>
+                                Stop
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Accessibility Information -->
+                    <div class="accessibility-setting-card">
+                        <div class="accessibility-setting-icon">
+                            <i class="fas fa-universal-access"></i>
+                        </div>
+
+                        <h3>Inclusive Design</h3>
+
+                        <p>
+                            CampusWay aims to support users with different
+                            accessibility needs through clear layouts,
+                            readable text and simple navigation controls.
+                        </p>
+
+                        <ul class="accessibility-feature-list">
+                            <li><i class="fas fa-check"></i> Clear navigation</li>
+                            <li><i class="fas fa-check"></i> Readable content</li>
+                            <li><i class="fas fa-check"></i> Keyboard-friendly controls</li>
+                            <li><i class="fas fa-check"></i> Voice assistance option</li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Preview -->
+                <div class="accessibility-preview">
+                    <h2>Preview</h2>
+
+                    <p id="accessibility-preview-text">
+                        Welcome to CampusWay. Find your way around the
+                        Limkokwing University campus with simple and
+                        accessible navigation.
+                    </p>
+
+                    <p class="preview-note">
+                        Changes to text size and contrast will affect this
+                        preview and the supported pages of CampusWay.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                &copy; <span id="current-year"></span> CampusWay.
+                Designed for accessible campus navigation.
+            </p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+    <script src="js/accessibility.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CampusWay | Limkokwing University</title>
+
+    <meta name="description"
+        content="CampusWay is an accessible campus navigation application for Limkokwing University Sierra Leone.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Campus<span class="logo-highlight">Way</span></span>
+            </a>
+
+            <nav class="navbar" id="navbar">
+
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="map.html" class="nav-link">Campus Map</a>
+                <a href="locations.html" class="nav-link">Locations</a>
+                <a href="accessibility.html" class="nav-link">Accessibility</a>
+
+            </nav>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero">
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        LIMKOKWING UNIVERSITY SIERRA LEONE
+                    </span>
+
+                    <h1>
+                        Find Your Way Around
+                        <span>Campus Easily.</span>
+                    </h1>
+
+                    <p>
+                        Welcome to CampusWay, your smart and accessible
+                        campus navigation assistant. Find classrooms,
+                        laboratories, offices and other university
+                        facilities with ease.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="map.html" class="btn btn-primary">
+                            <i class="fa-solid fa-map"></i>
+                            Explore Campus Map
+                        </a>
+
+                        <a href="locations.html" class="btn btn-outline">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                            Find a Location
+                        </a>
+
+                    </div>
+
+                    <div class="hero-features">
+
+                        <div class="feature-item">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <span>Easy Navigation</span>
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fa-solid fa-universal-access"></i>
+                            <span>Accessible Design</span>
+                        </div>
+
+                        <div class="feature-item">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span>Voice Assistance</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HERO MAP PREVIEW -->
+                <div class="hero-visual">
+
+                    <div class="map-preview-card">
+
+                        <!-- MAP CARD HEADER -->
+                        <div class="map-card-header">
+
+                            <div>
+                                <h3>Campus Overview</h3>
+                                <p>Limkokwing University</p>
+                            </div>
+
+                            <span class="map-status">
+                                <i class="fa-solid fa-circle"></i>
+                                Campus Guide
+                            </span>
+
+                        </div>
+
+
+                        <!-- CAMPUS MAP PREVIEW -->
+                        <div class="map-image-container">
+
+                            <img
+                                src="assets/images/campus-map.jpg"
+                                alt="Aerial view of Limkokwing University campus"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                            >
+
+                            <!-- FALLBACK DISPLAY -->
+                            <div class="map-fallback">
+
+                                <i class="fa-solid fa-map-location-dot"></i>
+
+                                <h3>Explore Your Campus</h3>
+
+                                <p>
+                                    Discover academic buildings, student
+                                    services and important facilities
+                                    around Limkokwing University.
+                                </p>
+
+                                <a href="map.html" class="btn btn-primary">
+                                    <i class="fa-solid fa-map"></i>
+                                    Explore Campus Map
+                                </a>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MAP CARD FOOTER -->
+                        <div class="map-card-footer">
+
+                            <div class="map-footer-item">
+                                <i class="fa-solid fa-location-dot"></i>
+                                <span>Main Entrance</span>
+                            </div>
+
+                            <a href="map.html">
+                                View Campus Map
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACCESSIBILITY FLOATING CARD -->
+                    <div class="floating-card">
+
+                        <i class="fa-solid fa-universal-access"></i>
+
+                        <div>
+                            <strong>Designed for Everyone</strong>
+                            <p>Accessible campus exploration</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK SEARCH SECTION -->
+        <section class="search-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">QUICK SEARCH</span>
+
+                    <h2>Where Do You Want to Go?</h2>
+
+                    <p>
+                        Search for a university building or facility.
+                    </p>
+
+                </div>
+
+                <form class="search-box" id="campus-search-form">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="campus-search"
+                        placeholder="Search classrooms, library, labs..."
+                        aria-label="Search campus locations">
+
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+
+                </form>
+
+                <p class="search-message" id="search-message"
+                    aria-live="polite"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- POPULAR LOCATIONS -->
+        <section class="locations-section">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">CAMPUS FACILITIES</span>
+
+                    <h2>Explore University Locations</h2>
+
+                    <p>
+                        Find important places and facilities
+                        around Limkokwing University.
+                    </p>
+
+                </div>
+
+                <div class="location-grid">
+
+                    <article class="location-card">
+
+                        <div class="location-icon">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+
+                        <h3>Library Block</h3>
+
+                        <p>
+                            Find the E-library and section library.
+                        </p>
+
+                        <a href="locations.html">
+                            Explore Location
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <article class="location-card">
+
+                        <div class="location-icon">
+                            <i class="fa-solid fa-chalkboard"></i>
+                        </div>
+
+                        <h3>Classrooms</h3>
+
+                        <p>
+                            Locate the two classroom blocks.
+                        </p>
+
+                        <a href="locations.html">
+                            Explore Location
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <article class="location-card">
+
+                        <div class="location-icon">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+
+                        <h3>Laboratories</h3>
+
+                        <p>
+                            Find Lab 1 &amp; 2 and Lab 3 &amp; 4.
+                        </p>
+
+                        <a href="locations.html">
+                            Explore Location
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+
+                    <article class="location-card">
+
+                        <div class="location-icon">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+
+                        <h3>Administration</h3>
+
+                        <p>
+                            Locate the university offices and facilities.
+                        </p>
+
+                        <a href="locations.html">
+                            Explore Location
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+
+                    </article>
+
+                </div>
+
+
+                <div class="center-button">
+
+                    <a href="locations.html" class="btn btn-outline">
+                        View All Locations
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCESSIBILITY SECTION -->
+        <section class="accessibility-section">
+
+            <div class="container accessibility-container">
+
+                <div class="accessibility-icon">
+                    <i class="fa-solid fa-universal-access"></i>
+                </div>
+
+                <div class="accessibility-content">
+
+                    <span class="section-label">ACCESSIBILITY FIRST</span>
+
+                    <h2>Campus Navigation for Everyone</h2>
+
+                    <p>
+                        CampusWay aims to make campus information easier
+                        to access through readable content, clear controls
+                        and voice assistance.
+                    </p>
+
+                    <a href="accessibility.html" class="btn btn-primary">
+                        Explore Accessibility Features
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Campus<span class="logo-highlight">Way</span></span>
+                </a>
+
+                <p>
+                    Helping students and visitors find their way
+                    around Limkokwing University Sierra Leone.
+                </p>
+
+            </div>
+
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="map.html">Campus Map</a>
+                <a href="locations.html">Locations</a>
+                <a href="accessibility.html">Accessibility</a>
+
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h3>Project Information</h3>
+
+                <p>CampusWay</p>
+                <p>Human Computer Interaction Project</p>
+                <p>Limkokwing University Sierra Leone</p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="current-year"></span>
+                CampusWay. HCI Academic Project.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="js/app.js"></script>
+    <script src="js/accessibility.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Map | CampusWay</title>
+
+    <meta name="description"
+        content="Explore Limkokwing University Sierra Leone with CampusWay.">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Leaflet Map Library -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <script
+        src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        defer>
+    </script>
+
+    <script src="js/map.js" defer></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container nav-container">
+
+            <a href="index.html" class="logo">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Campus<span class="logo-highlight">Way</span></span>
+            </a>
+
+            <nav class="navbar" id="navbar">
+
+                <a href="index.html" class="nav-link">Home</a>
+
+                <a href="map.html" class="nav-link active">Campus Map</a>
+
+                <a href="locations.html" class="nav-link">Locations</a>
+
+                <a href="accessibility.html" class="nav-link">Accessibility</a>
+
+            </nav>
+
+            <button class="menu-toggle" id="menu-toggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAP PAGE INTRODUCTION -->
+    <main>
+
+        <section class="map-page-hero">
+
+            <div class="container">
+
+                <span class="section-label">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    CAMPUS NAVIGATION
+                </span>
+
+                <h1>Explore Your Campus</h1>
+
+                <p>
+                    Find university buildings, classrooms,
+                    laboratories and other facilities.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MAP APPLICATION -->
+        <section class="campus-map-section">
+
+            <div class="container">
+
+                <div class="campus-map-layout">
+
+
+                    <!-- LEFT SIDEBAR -->
+                    <aside class="map-sidebar">
+
+                        <div class="sidebar-heading">
+
+                            <h2>Find a Location</h2>
+
+                            <p>
+                                Search for a campus destination.
+                            </p>
+
+                        </div>
+
+
+                        <!-- LOCATION SEARCH -->
+                        <div class="map-search-box">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            <input
+                                type="search"
+                                id="map-search"
+                                placeholder="Search campus locations..."
+                                aria-label="Search campus destinations">
+
+                        </div>
+
+
+                        <!-- CURRENT LOCATION -->
+                        <div class="current-location-card">
+
+                            <div class="current-location-icon">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </div>
+
+                            <div>
+
+                                <span>STARTING POINT</span>
+
+                                <h3>Main Entrance</h3>
+
+                            </div>
+
+                        </div>
+                        
+
+
+                        <!-- SEARCH RESULTS -->
+                        <div class="destination-heading">
+
+                            <h3>Campus Destinations</h3>
+
+                            <span id="location-count">20 Locations</span>
+
+                        </div>
+
+
+                        <div class="destination-list" id="destination-list">
+
+                            <p class="destination-loading">
+                                Loading campus destinations...
+                            </p>
+
+                        </div>
+
+
+                        <!-- MAP INFORMATION -->
+                        <div class="map-information">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <p>
+                                Building positions and routes will be
+                                added after their locations have been
+                                verified.
+                            </p>
+
+                        </div>
+
+                    </aside>
+
+
+                    <!-- RIGHT MAP AREA -->
+                    <div class="map-main-area">
+
+                        <div class="map-toolbar">
+
+                            <div class="map-toolbar-title">
+
+                                <i class="fa-solid fa-map"></i>
+
+                                <span>Limkokwing Campus Map</span>
+
+                            </div>
+
+                            <button id="reset-map" class="map-reset-button">
+
+                                <i class="fa-solid fa-rotate-left"></i>
+
+                                Reset View
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- INTERACTIVE MAP -->
+                        <div id="campus-map" role="region"
+                            aria-label="Interactive campus map">
+
+                            <div class="map-placeholder">
+
+                                <div class="placeholder-icon">
+                                    <i class="fa-solid fa-map-location-dot"></i>
+                                </div>
+
+                                <h2>Campus Map Setup</h2>
+
+                                <p>
+                                    The interactive map will appear here
+                                    when the verified campus coordinates
+                                    are added.
+                                </p>
+
+                                <span>
+                                    Main Entrance: Confirmed
+                                </span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- MAP LEGEND -->
+                        <div class="map-legend">
+
+                            <div>
+                                <span class="legend-dot entrance-dot"></span>
+                                Main Entrance
+                            </div>
+
+                            <div>
+                                <span class="legend-dot building-dot"></span>
+                                Campus Buildings
+                            </div>
+
+                            <div>
+                                <span class="legend-dot destination-dot"></span>
+                                Selected Destination
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- NAVIGATION INFORMATION -->
+        <section class="navigation-information">
+
+            <div class="container">
+
+                <div class="navigation-info-card">
+
+                    <div class="navigation-info-icon">
+                        <i class="fa-solid fa-route"></i>
+                    </div>
+
+                    <div>
+
+                        <h2>Campus Directions</h2>
+
+                        <p>
+                            Select a destination to prepare for
+                            navigation from the main entrance.
+                            Verified walking routes will be added
+                            once the campus layout is mapped.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="index.html" class="logo">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span>Campus<span class="logo-highlight">Way</span></span>
+                </a>
+
+                <p>
+                    Helping students and visitors find their way
+                    around Limkokwing University Sierra Leone.
+                </p>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="index.html">Home</a>
+                <a href="map.html">Campus Map</a>
+                <a href="locations.html">Locations</a>
+                <a href="accessibility.html">Accessibility</a>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <h3>Project Information</h3>
+
+                <p>CampusWay</p>
+                <p>Human Computer Interaction Project</p>
+                <p>Limkokwing University Sierra Leone</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="map-current-year"></span>
+                CampusWay. HCI Academic Project.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/app.js"></script>
+    <script src="js/accessibility.js"></script>
+
+</body>
+</html>

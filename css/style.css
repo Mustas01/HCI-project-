@@ -1,0 +1,3037 @@
+/* =========================================
+   CAMPUSWAY - MAIN STYLESHEET
+   Limkokwing University Sierra Leone
+========================================= */
+
+/* 1. GLOBAL SETTINGS */
+
+:root {
+    --primary: #087A52;
+    --primary-dark: #065C3E;
+    --primary-light: #E8F5EF;
+    --secondary: #F5F8F6;
+    --white: #FFFFFF;
+    --dark: #172B24;
+    --text: #53635B;
+    --border: #E2EAE5;
+    --shadow: 0 10px 35px rgba(20, 60, 40, 0.08);
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+
+/* 2. NAVIGATION BAR */
+
+.header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 23px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo i {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.logo-highlight {
+    color: var(--primary);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+}
+
+.nav-link {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 10px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+
+/* 3. BUTTONS */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 21px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: var(--border);
+    color: var(--dark);
+    background: var(--white);
+}
+
+.btn-outline:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* 4. HERO SECTION */
+
+.hero {
+    background: linear-gradient(135deg, #F1FAF5, #FFFFFF);
+    padding: 85px 0 100px;
+    overflow: hidden;
+}
+
+.hero-container {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+}
+
+.hero-label,
+.section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.hero-content h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    line-height: 1.13;
+    letter-spacing: -2px;
+    margin-bottom: 23px;
+}
+
+.hero-content h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero-content > p {
+    max-width: 520px;
+    color: var(--text);
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 19px;
+    margin-top: 35px;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.feature-item i {
+    color: var(--primary);
+}
+
+
+/* 5. MAP PREVIEW */
+
+.hero-visual {
+    position: relative;
+}
+
+.map-preview-card {
+    background: var(--white);
+    padding: 18px;
+    border-radius: 19px;
+    box-shadow: 0 20px 60px rgba(15, 70, 45, 0.12);
+}
+
+.map-card-header,
+.map-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.map-card-header {
+    padding: 5px 3px 17px;
+}
+
+.map-card-header h3 {
+    font-size: 17px;
+}
+
+.map-card-header p {
+    font-size: 12px;
+    color: var(--text);
+}
+
+.map-status {
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.map-status i {
+    font-size: 7px;
+    margin-right: 4px;
+}
+
+.map-image-container {
+    width: 100%;
+    height: 290px;
+    background: #E8F0EA;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+}
+
+.map-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.map-fallback {
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    color: var(--primary);
+}
+
+.map-fallback > i {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.map-fallback h3 {
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.map-fallback p {
+    color: var(--text);
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.map-card-footer {
+    padding: 17px 3px 3px;
+    font-size: 12px;
+}
+
+.map-footer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.map-footer-item i {
+    color: var(--primary);
+}
+
+.map-card-footer > a {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: -25px;
+    left: -35px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    padding: 15px 19px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.floating-card > i {
+    color: var(--primary);
+    font-size: 27px;
+}
+
+.floating-card strong {
+    font-size: 12px;
+}
+
+.floating-card p {
+    color: var(--text);
+    font-size: 10px;
+}
+
+
+/* 6. SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 38px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    line-height: 1.25;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    color: var(--text);
+    font-size: 14px;
+}
+
+
+/* 7. SEARCH SECTION */
+
+.search-section {
+    padding: 75px 0;
+    background: var(--white);
+}
+
+.search-box {
+    max-width: 750px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 9px 10px 9px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.search-box > i {
+    color: var(--primary);
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: var(--dark);
+    padding: 10px 0;
+}
+
+.search-box input::placeholder {
+    color: #98A69D;
+}
+
+.search-message {
+    text-align: center;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--primary);
+}
+
+
+/* 8. LOCATION CARDS */
+
+.locations-section {
+    padding: 80px 0;
+    background: var(--secondary);
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.location-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 26px 22px;
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.location-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+    border-color: #B5DDC8;
+}
+
+.location-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.location-card h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.location-card p {
+    color: var(--text);
+    font-size: 13px;
+    min-height: 55px;
+    margin-bottom: 17px;
+}
+
+.location-card > a {
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.location-card > a i {
+    margin-left: 5px;
+}
+
+.center-button {
+    text-align: center;
+    margin-top: 35px;
+}
+
+
+/* 9. ACCESSIBILITY SECTION */
+
+.accessibility-section {
+    padding: 75px 0;
+}
+
+.accessibility-container {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    background: var(--primary-light);
+    padding: 45px;
+    border-radius: 18px;
+}
+
+.accessibility-icon {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 48px;
+}
+
+.accessibility-content h2 {
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.accessibility-content p {
+    color: var(--text);
+    font-size: 14px;
+    margin-bottom: 20px;
+    max-width: 650px;
+}
+
+
+/* 10. FOOTER */
+
+.footer {
+    background: #102B20;
+    color: var(--white);
+    padding-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 55px;
+    padding-bottom: 45px;
+}
+
+.footer .logo {
+    color: var(--white);
+}
+
+.footer-brand p {
+    max-width: 310px;
+    color: #B9CDC1;
+    font-size: 13px;
+    margin-top: 17px;
+}
+
+.footer-links,
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.footer-links a,
+.footer-contact p {
+    color: #B9CDC1;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--white);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    padding: 20px;
+}
+
+.footer-bottom p {
+    color: #B9CDC1;
+    font-size: 12px;
+}
+
+
+/* 11. KEYBOARD ACCESSIBILITY */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #E5A000;
+    outline-offset: 3px;
+}
+
+
+/* 12. RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .hero-container {
+        gap: 35px;
+    }
+
+    .location-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+}
+
+@media (max-width: 760px) {
+
+    .nav-container {
+        min-height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .navbar {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow);
+    }
+
+    .navbar.show {
+        display: flex;
+    }
+
+    .hero {
+        padding: 60px 0 75px;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content h1 {
+        font-size: 43px;
+    }
+
+    .hero-visual {
+        margin-top: 15px;
+    }
+
+    .floating-card {
+        left: 10px;
+    }
+
+    .search-section,
+    .locations-section,
+    .accessibility-section {
+        padding: 60px 0;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .accessibility-container {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 30px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container {
+        width: 91%;
+    }
+
+    .hero-content h1 {
+        font-size: 36px;
+        letter-spacing: -1px;
+    }
+
+    .hero-content > p {
+        font-size: 14px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .hero-features {
+        gap: 12px;
+    }
+
+    .feature-item {
+        font-size: 10px;
+    }
+
+    .map-image-container {
+        height: 230px;
+    }
+
+    .map-card-header {
+        flex-wrap: wrap;
+    }
+
+    .map-status {
+        font-size: 9px;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .search-box input {
+        width: calc(100% - 40px);
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .location-card p {
+        min-height: auto;
+    }
+
+    .accessibility-container {
+        padding: 25px;
+    }
+
+    .accessibility-content h2 {
+        font-size: 24px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+}
+
+/* =========================================
+   CAMPUSWAY - MAP PAGE
+========================================= */
+
+.map-page-hero {
+    padding: 55px 0;
+    background: var(--primary-light);
+}
+
+.map-page-hero h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.map-page-hero p {
+    color: var(--text);
+    font-size: 15px;
+}
+
+
+/* MAP LAYOUT */
+
+.campus-map-section {
+    padding: 45px 0 65px;
+}
+
+.campus-map-layout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+
+/* SIDEBAR */
+
+.map-sidebar {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+}
+
+.sidebar-heading h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.sidebar-heading p {
+    font-size: 12px;
+    color: var(--text);
+}
+
+.map-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 12px;
+    margin: 22px 0;
+}
+
+.map-search-box i {
+    color: var(--primary);
+}
+
+.map-search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 12px;
+}
+
+.current-location-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: var(--primary-light);
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.current-location-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--white);
+    color: var(--primary);
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+}
+
+.current-location-card span {
+    color: var(--primary);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.current-location-card h3 {
+    font-size: 14px;
+}
+
+.destination-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 13px;
+}
+
+.destination-heading h3 {
+    font-size: 14px;
+}
+
+.destination-heading span {
+    font-size: 10px;
+    color: var(--text);
+}
+
+.destination-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    max-height: 420px;
+    overflow-y: auto;
+}
+
+.destination-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    text-align: left;
+    padding: 11px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.destination-item:hover,
+.destination-item.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+.destination-item i {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.destination-item span {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.destination-loading {
+    color: var(--text);
+    font-size: 12px;
+    padding: 15px 0;
+}
+
+.map-information {
+    display: flex;
+    gap: 10px;
+    background: #FFF8E8;
+    color: #795A18;
+    padding: 13px;
+    border-radius: 9px;
+    margin-top: 22px;
+}
+
+.map-information i {
+    margin-top: 3px;
+}
+
+.map-information p {
+    font-size: 11px;
+}
+
+
+/* MAIN MAP AREA */
+
+.map-main-area {
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--white);
+}
+
+.map-toolbar {
+    min-height: 62px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+.map-toolbar-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.map-toolbar-title i {
+    color: var(--primary);
+}
+
+.map-reset-button {
+    background: var(--primary-light);
+    border: none;
+    color: var(--primary);
+    border-radius: 7px;
+    padding: 9px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#campus-map {
+    height: 560px;
+    width: 100%;
+    background: #EAF1EC;
+}
+
+.map-placeholder {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 25px;
+    color: var(--text);
+}
+
+.placeholder-icon {
+    width: 80px;
+    height: 80px;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    color: var(--primary);
+    border-radius: 50%;
+    font-size: 34px;
+    margin-bottom: 20px;
+}
+
+.map-placeholder h2 {
+    color: var(--dark);
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+.map-placeholder p {
+    max-width: 380px;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+.map-placeholder > span {
+    background: var(--primary-light);
+    color: var(--primary);
+    padding: 9px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* MAP LEGEND */
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 17px;
+    font-size: 11px;
+    color: var(--text);
+}
+
+.map-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+.entrance-dot {
+    background: #168B55;
+}
+
+.building-dot {
+    background: #607D8B;
+}
+
+.destination-dot {
+    background: #E39B25;
+}
+
+
+/* NAVIGATION INFORMATION */
+
+.navigation-information {
+    padding: 0 0 65px;
+}
+
+.navigation-info-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: var(--primary-light);
+    padding: 27px;
+    border-radius: 13px;
+}
+
+.navigation-info-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--white);
+    color: var(--primary);
+    font-size: 25px;
+    border-radius: 12px;
+}
+
+.navigation-info-card h2 {
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.navigation-info-card p {
+    color: var(--text);
+    font-size: 12px;
+}
+
+
+/* MAP RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .campus-map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .destination-list {
+        max-height: 300px;
+    }
+
+    #campus-map {
+        height: 450px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .map-page-hero h1 {
+        font-size: 29px;
+    }
+
+    .map-sidebar {
+        padding: 16px;
+    }
+
+    #campus-map {
+        height: 350px;
+    }
+
+    .map-toolbar {
+        padding: 12px;
+    }
+
+    .map-toolbar-title {
+        font-size: 11px;
+    }
+
+    .map-legend {
+        gap: 12px;
+    }
+
+    .navigation-info-card {
+        align-items: flex-start;
+        padding: 20px;
+    }
+}
+
+/* DESTINATION SELECTION MESSAGE */
+
+.destination-message {
+    margin: 15px;
+    padding: 15px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary);
+    border-radius: 8px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.destination-item:focus-visible {
+    outline: 3px solid #E5A000;
+    outline-offset: 2px;
+}
+
+/* =========================================
+   CAMPUSWAY - LOCATION DIRECTORY
+========================================= */
+
+.locations-hero {
+    background: var(--primary-light);
+    padding: 65px 0;
+}
+
+.locations-hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.locations-hero p {
+    color: var(--text);
+    max-width: 650px;
+    font-size: 14px;
+}
+
+.directory-section {
+    padding: 65px 0 80px;
+}
+
+.directory-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.directory-heading h2 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.directory-heading p {
+    color: var(--text);
+    font-size: 13px;
+}
+
+.directory-heading > span {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 20px;
+    padding: 8px 13px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.directory-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 23px;
+}
+
+.directory-search i {
+    color: var(--primary);
+}
+
+.directory-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    font-size: 13px;
+}
+
+.category-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: var(--white);
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+.directory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.directory-card {
+    padding: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: 0.3s;
+}
+
+.directory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: #B5DDC8;
+}
+
+.directory-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    background: var(--primary-light);
+    color: var(--primary);
+    border-radius: 11px;
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+.directory-category {
+    display: inline-block;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.directory-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.directory-card p {
+    min-height: 50px;
+    color: var(--text);
+    font-size: 12px;
+    margin-bottom: 16px;
+}
+
+.directory-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.no-results {
+    text-align: center;
+    padding: 55px 20px;
+    color: var(--text);
+}
+
+.no-results[hidden] {
+    display: none;
+}
+
+.no-results > i {
+    font-size: 35px;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.no-results h3 {
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+.no-results p {
+    font-size: 13px;
+}
+
+.directory-map-link {
+    margin-top: 55px;
+    padding: 28px;
+    background: var(--primary-light);
+    border-radius: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.directory-map-link h2 {
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.directory-map-link p {
+    color: var(--text);
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+
+    .directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .locations-hero h1 {
+        font-size: 29px;
+    }
+
+    .directory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .directory-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .directory-map-link {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY SETTINGS PAGE
+======================================== */
+
+.accessibility-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.accessibility-setting-card {
+    background: #ffffff;
+    border: 1px solid #e3eae6;
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.04);
+}
+
+.accessibility-setting-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f5ee;
+    color: #0a5c44;
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.accessibility-setting-card h3 {
+    color: #183c30;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.accessibility-setting-card p {
+    color: #64736b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.text-size-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.text-size-controls button,
+.voice-test-controls button {
+    border: none;
+    border-radius: 8px;
+    background: #0a5c44;
+    color: #ffffff;
+    padding: 11px 17px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.text-size-controls button:hover,
+.voice-test-controls button:hover {
+    background: #087653;
+}
+
+#text-size-label {
+    color: #183c30;
+    font-weight: 600;
+}
+
+.accessibility-reset-btn {
+    background: transparent;
+    color: #0a5c44;
+    border: 1px solid #0a5c44;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.accessibility-reset-btn:hover {
+    background: #e8f5ee;
+}
+
+.accessibility-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.accessibility-toggle input {
+    width: 19px;
+    height: 19px;
+    accent-color: #0a5c44;
+    cursor: pointer;
+}
+
+.toggle-label {
+    color: #183c30;
+    font-weight: 600;
+}
+
+.voice-test-controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.voice-test-controls button:last-child {
+    background: #59645e;
+}
+
+.accessibility-feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0 0;
+}
+
+.accessibility-feature-list li {
+    margin: 12px 0;
+    color: #40564a;
+}
+
+.accessibility-feature-list i {
+    color: #0a8c61;
+    margin-right: 9px;
+}
+
+.accessibility-preview {
+    margin-top: 35px;
+    background: #f0f7f3;
+    border-radius: 14px;
+    padding: 30px;
+    border: 1px solid #dcebe2;
+}
+
+.accessibility-preview h2 {
+    color: #0a5c44;
+    margin-bottom: 15px;
+}
+
+.accessibility-preview p {
+    line-height: 1.8;
+}
+
+.preview-note {
+    color: #68766f;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+/* High contrast mode */
+body.high-contrast {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+body.high-contrast .accessibility-setting-card,
+body.high-contrast .accessibility-preview,
+body.high-contrast .directory-card {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast p,
+body.high-contrast li,
+body.high-contrast span {
+    color: #ffffff !important;
+}
+
+body.high-contrast button {
+    background: #ffff00 !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .accessibility-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .accessibility-setting-card {
+        padding: 22px;
+    }
+
+    .accessibility-preview {
+        padding: 22px;
+    }
+}
+
+/* ========================================
+   CAMPUSWAY NAVIGATION IMPROVEMENT
+======================================== */
+
+.header {
+    width: 100%;
+    background: #ffffff;
+    position: relative;
+    z-index: 1000;
+}
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+    gap: 25px;
+}
+
+.navbar .logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 24px;
+    font-weight: 800;
+    color: #183c30;
+}
+
+.navbar .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 0 auto;
+}
+
+.navbar .nav-links li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar .nav-links a {
+    display: inline-block;
+    text-decoration: none;
+    color: #43564c;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-links a:hover,
+.navbar .nav-links a.active {
+    color: #0a8c61;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        border: none;
+        background: #0a5c44;
+        color: #ffffff;
+        padding: 10px 13px;
+        border-radius: 7px;
+        cursor: pointer;
+    }
+
+    .navbar .nav-links {
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+        gap: 15px;
+        margin: 10px 0 0;
+    }
+
+    .navbar.active .nav-links {
+        display: flex;
+    }
+}
+
+/* ========================================
+   ACCESSIBILITY PAGE - CARD REDESIGN
+======================================== */
+
+.accessibility-settings-grid {
+    width: 100%;
+    max-width: 1100px;
+    margin: 35px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.accessibility-setting-card {
+    min-height: 250px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2ebe5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(15, 65, 45, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.accessibility-setting-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 65, 45, 0.10);
+}
+
+.accessibility-setting-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: #e8f5ee;
+    color: #0a5c44;
+    font-size: 21px;
+}
+
+.accessibility-setting-card h3 {
+    font-size: 19px;
+    margin: 0 0 10px;
+    color: #183c30;
+}
+
+.accessibility-setting-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #64736b;
+    margin: 0 0 18px;
+}
+
+.text-size-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin: 8px 0 16px;
+}
+
+.accessibility-preview {
+    max-width: 1100px;
+    margin: 30px auto 0;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.accessibility-preview h2 {
+    font-size: 21px;
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    .accessibility-settings-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .accessibility-setting-card {
+        min-height: auto;
+        padding: 23px;
+    }
+
+    .accessibility-preview {
+        padding: 22px;
+    }
+}
+
+/* ========================================
+   CAMPUSWAY - HIGH CONTRAST FIX
+======================================== */
+
+body.high-contrast {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Main page sections */
+body.high-contrast .header,
+body.high-contrast .hero,
+body.high-contrast .search-section,
+body.high-contrast .locations-section,
+body.high-contrast .accessibility-section,
+body.high-contrast .locations-hero,
+body.high-contrast .directory-section,
+body.high-contrast .map-page-hero,
+body.high-contrast .campus-map-section {
+    background: #000000 !important;
+    color: #ffffff !important;
+}
+
+/* Navigation */
+body.high-contrast .header {
+    border-bottom: 1px solid #ffffff !important;
+}
+
+body.high-contrast .logo,
+body.high-contrast .nav-link,
+body.high-contrast .hero-content h1,
+body.high-contrast .hero-content p,
+body.high-contrast .section-heading h2,
+body.high-contrast .section-heading p,
+body.high-contrast .locations-hero h1,
+body.high-contrast .locations-hero p,
+body.high-contrast .directory-heading h2,
+body.high-contrast .directory-heading p {
+    color: #ffffff !important;
+}
+
+/* Cards and panels */
+body.high-contrast .location-card,
+body.high-contrast .directory-card,
+body.high-contrast .map-preview-card,
+body.high-contrast .map-sidebar,
+body.high-contrast .map-main-area,
+body.high-contrast .accessibility-setting-card,
+body.high-contrast .accessibility-preview {
+    background: #111111 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+/* All readable text */
+body.high-contrast p,
+body.high-contrast h1,
+body.high-contrast h2,
+body.high-contrast h3,
+body.high-contrast label,
+body.high-contrast span,
+body.high-contrast li {
+    color: #ffffff !important;
+}
+
+/* Links and buttons */
+body.high-contrast .btn,
+body.high-contrast .filter-btn,
+body.high-contrast .map-reset-button,
+body.high-contrast .text-size-controls button,
+body.high-contrast .voice-test-controls button {
+    background: #ffff00 !important;
+    color: #000000 !important;
+    border: 2px solid #ffffff !important;
+}
+
+/* Search fields */
+body.high-contrast input {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border: 2px solid #ffffff !important;
+}
+
+body.high-contrast input::placeholder {
+    color: #dddddd !important;
+}
+
+/* Icons */
+body.high-contrast .location-icon,
+body.high-contrast .directory-icon,
+body.high-contrast .accessibility-setting-icon {
+    background: #222222 !important;
+    color: #ffff00 !important;
+    border: 1px solid #ffffff !important;
+}
+
+/* Footer */
+body.high-contrast .footer {
+    background: #000000 !important;
+    border-top: 2px solid #ffffff !important;
+}
+
+/* Keyboard focus */
+body.high-contrast a:focus-visible,
+body.high-contrast button:focus-visible,
+body.high-contrast input:focus-visible {
+    outline: 3px solid #ffff00 !important;
+    outline-offset: 4px;
+}
+
+/* ========================================
+   CAMPUSWAY - READABILITY IMPROVEMENTS
+======================================== */
+
+/* Improve directory headings */
+.directory-heading h2 {
+    color: #173D2E;
+    font-size: 27px;
+}
+
+.directory-heading p {
+    color: #43564C;
+    font-size: 14px;
+}
+
+/* Make the search field clearer */
+.directory-search {
+    background: #FFFFFF;
+    border: 2px solid #B8C9BF;
+}
+
+.directory-search input {
+    color: #172B24;
+    font-size: 15px;
+}
+
+.directory-search input::placeholder {
+    color: #64736B;
+    opacity: 1;
+}
+
+/* Improve category filter buttons */
+.filter-btn {
+    background: #FFFFFF;
+    color: #174B36;
+    border: 2px solid #A8C5B4;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 18px;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #087A52;
+    border-color: #087A52;
+    color: #FFFFFF;
+}
+
+/* Improve location cards */
+.directory-card {
+    background: #FFFFFF;
+    border: 1px solid #D5E2DA;
+}
+
+.directory-card h3 {
+    color: #173D2E;
+    font-size: 17px;
+}
+
+.directory-card p {
+    color: #43564C;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.directory-category {
+    background: #E3F3E9;
+    color: #075C3C;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.directory-link {
+    font-size: 13px;
+    color: #066B46;
+}
+
+/* Make the location count easier to read */
+.directory-heading > span {
+    font-size: 13px;
+}
+
+/* Improve keyboard focus */
+.filter-btn:focus-visible,
+.directory-search input:focus-visible {
+    outline: 3px solid #D18B00;
+    outline-offset: 3px;
+}
+
+/* Keep high contrast mode readable */
+body.high-contrast .filter-btn {
+    background: #FFFF00 !important;
+    color: #000000 !important;
+    border: 2px solid #FFFFFF !important;
+    font-size: 14px;
+}
+
+body.high-contrast .directory-card p,
+body.high-contrast .directory-card h3 {
+    color: #FFFFFF !important;
+}
+
+/* ========================================
+   FINAL FIX - CAMPUS DIRECTORY VISIBILITY
+======================================== */
+
+/* Category filter buttons */
+.category-filters .filter-btn {
+    background: #FFF4CC !important;
+    color: #173D2E !important;
+    border: 2px solid #087A52 !important;
+    font-size: 14px !important;
+    font-weight: 800 !important;
+    padding: 12px 19px !important;
+    opacity: 1 !important;
+}
+
+.category-filters .filter-btn:hover,
+.category-filters .filter-btn.active {
+    background: #087A52 !important;
+    color: #FFFFFF !important;
+    border-color: #065C3E !important;
+}
+
+/* Category labels inside the location cards */
+.directory-card .directory-category {
+    display: inline-block;
+    background: #E3F3E9 !important;
+    color: #075C3C !important;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px !important;
+    font-weight: 800;
+}
+
+/* Improve card descriptions */
+.directory-card h3 {
+    color: #173D2E !important;
+}
+
+.directory-card p {
+    color: #43564C !important;
+}
+
+/* Improve location links */
+.directory-card .directory-link {
+    color: #066B46 !important;
+    font-weight: 800;
+}
+
+/* Keep text readable even in high contrast mode */
+body.high-contrast .directory-card .directory-category {
+    background: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .category-filters .filter-btn {
+    background: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+body.high-contrast .category-filters .filter-btn.active {
+    background: #00FF00 !important;
+    color: #000000 !important;
+}
+
+/* ========================================
+   FIX ACCESSIBILITY SECTION READABILITY
+======================================== */
+
+/* Normal appearance */
+.accessibility-section .accessibility-container {
+    background: #E8F5EF;
+}
+
+.accessibility-section .accessibility-content .section-label {
+    color: #087A52 !important;
+}
+
+.accessibility-section .accessibility-content h2 {
+    color: #173D2E !important;
+}
+
+.accessibility-section .accessibility-content p {
+    color: #43564C !important;
+}
+
+/* High contrast appearance */
+body.high-contrast .accessibility-section .accessibility-container {
+    background: #000000 !important;
+    border: 2px solid #FFFFFF;
+}
+
+body.high-contrast .accessibility-section .accessibility-content h2,
+body.high-contrast .accessibility-section .accessibility-content p,
+body.high-contrast .accessibility-section .accessibility-content .section-label {
+    color: #FFFFFF !important;
+}
+
+body.high-contrast .accessibility-section .accessibility-icon {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+}
+
+/* Improve the accessibility button */
+.accessibility-section .btn-primary {
+    background: #087A52;
+    color: #FFFFFF;
+    font-weight: 800;
+}
+
+/* ========================================
+   CAMPUSWAY - CAMPUS MAP READABILITY FIX
+======================================== */
+
+/* Map page heading */
+.map-page-hero h1 {
+    color: #173D2E !important;
+}
+
+.map-page-hero p {
+    color: #43564C !important;
+}
+
+/* Map sidebar */
+.map-sidebar {
+    background: #FFFFFF;
+}
+
+.sidebar-heading h2,
+.sidebar-heading h3,
+.destination-heading h3 {
+    color: #173D2E !important;
+}
+
+.sidebar-heading p,
+.destination-heading span {
+    color: #43564C !important;
+}
+
+/* Search input */
+.map-search-box {
+    background: #FFFFFF;
+    border: 2px solid #B8C9BF;
+}
+
+.map-search-box input {
+    color: #172B24 !important;
+}
+
+.map-search-box input::placeholder {
+    color: #64736B;
+}
+
+/* Starting point card */
+.current-location-card {
+    background: #E8F5EF;
+}
+
+.current-location-card h3 {
+    color: #173D2E !important;
+}
+
+.current-location-card span {
+    color: #087A52 !important;
+}
+
+/* Destination buttons */
+.destination-item {
+    background: #FFFFFF;
+    border: 1px solid #D5E2DA;
+}
+
+.destination-item span {
+    color: #173D2E !important;
+    font-size: 13px;
+}
+
+.destination-item i {
+    color: #087A52;
+}
+
+.destination-item:hover,
+.destination-item.selected {
+    background: #E8F5EF;
+    border-color: #087A52;
+}
+
+/* Map toolbar */
+.map-toolbar {
+    background: #FFFFFF;
+}
+
+.map-toolbar-title {
+    color: #173D2E !important;
+}
+
+/* Map placeholder */
+.map-placeholder {
+    background: #EAF1EC;
+}
+
+.map-placeholder h2 {
+    color: #173D2E !important;
+}
+
+.map-placeholder p {
+    color: #43564C !important;
+}
+
+.map-placeholder > span {
+    background: #E8F5EF;
+    color: #075C3C !important;
+}
+
+/* Map legend */
+.map-legend {
+    background: #FFFFFF;
+    color: #43564C !important;
+}
+
+/* Information notice */
+.map-information {
+    background: #FFF4CC;
+    color: #624600 !important;
+}
+
+.map-information p {
+    color: #624600 !important;
+}
+
+/* Navigation information section */
+.navigation-info-card {
+    background: #E8F5EF;
+}
+
+.navigation-info-card h2 {
+    color: #173D2E !important;
+}
+
+.navigation-info-card p {
+    color: #43564C !important;
+}
+
+/* Destination selection message */
+.destination-message {
+    background: #E8F5EF;
+    color: #075C3C !important;
+}
+
+/* Reset button */
+.map-reset-button {
+    background: #087A52;
+    color: #FFFFFF !important;
+}
+
+/* ========================================
+   HIGH CONTRAST MODE - CAMPUS MAP
+======================================== */
+
+body.high-contrast .map-sidebar,
+body.high-contrast .map-main-area,
+body.high-contrast .map-toolbar,
+body.high-contrast .map-legend {
+    background: #000000 !important;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF;
+}
+
+body.high-contrast .map-sidebar h2,
+body.high-contrast .map-sidebar h3,
+body.high-contrast .map-sidebar p,
+body.high-contrast .map-sidebar span,
+body.high-contrast .map-toolbar-title,
+body.high-contrast .map-placeholder h2,
+body.high-contrast .map-placeholder p,
+body.high-contrast .navigation-info-card h2,
+body.high-contrast .navigation-info-card p,
+body.high-contrast .map-information p {
+    color: #FFFFFF !important;
+}
+
+body.high-contrast .destination-item,
+body.high-contrast .map-search-box {
+    background: #000000 !important;
+    border: 2px solid #FFFFFF;
+}
+
+body.high-contrast .destination-item span,
+body.high-contrast .map-search-box input {
+    color: #FFFFFF !important;
+}
+
+body.high-contrast .map-placeholder,
+body.high-contrast .navigation-info-card,
+body.high-contrast .current-location-card,
+body.high-contrast .map-information {
+    background: #000000 !important;
+    border: 2px solid #FFFFFF;
+}
+
+body.high-contrast .map-reset-button {
+    background: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+/* FIX MAIN ENTRANCE CARD TEXT VISIBILITY */
+
+.current-location-card {
+    background: #E8F5EF !important;
+    border: 1px solid #B8DCC8;
+}
+
+.current-location-card span {
+    color: #075C3C !important;
+    font-weight: 800 !important;
+}
+
+.current-location-card h3 {
+    color: #173D2E !important;
+    font-size: 16px !important;
+    font-weight: 800 !important;
+}
+
+.current-location-card .current-location-icon {
+    background: #FFFFFF !important;
+    color: #087A52 !important;
+}
+
+/* High contrast mode */
+body.high-contrast .current-location-card span,
+body.high-contrast .current-location-card h3 {
+    color: #FFFFFF !important;
+}
+
+/* =========================================
+   CAMPUSWAY - HOMEPAGE MAP PREVIEW
+========================================= */
+
+.hero-visual {
+    position: relative;
+    width: 100%;
+}
+
+.map-preview-card {
+    width: 100%;
+    background: #FFFFFF;
+    border: 1px solid #E2EAE5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* MAP HEADER */
+
+.map-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 24px;
+    background: #FFFFFF;
+}
+
+.map-card-header h3 {
+    margin: 0 0 5px;
+    color: #173D2E;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.map-card-header p {
+    margin: 0;
+    color: #64746B;
+    font-size: 13px;
+}
+
+.map-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 12px;
+    background: #E8F5EF;
+    color: #087A52;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.map-status i {
+    font-size: 8px;
+}
+
+/* MAP IMAGE AREA */
+
+.map-image-container {
+    position: relative;
+    width: 100%;
+    min-height: 280px;
+    background: #E8F5EF;
+    overflow: hidden;
+}
+
+.map-image-container img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+}
+
+/* MAP FALLBACK */
+
+.map-fallback {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 280px;
+    padding: 30px 24px;
+    text-align: center;
+    background: linear-gradient(135deg, #E8F5EF, #F7FBF8);
+}
+
+.map-fallback > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 15px;
+    background: #FFFFFF;
+    color: #087A52;
+    border-radius: 18px;
+    font-size: 28px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+}
+
+.map-fallback h3 {
+    margin: 0 0 10px;
+    color: #173D2E;
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.map-fallback p {
+    max-width: 320px;
+    margin: 0 0 20px;
+    color: #53635B;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.map-fallback .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+}
+
+/* MAP FOOTER */
+
+.map-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 24px;
+    background: #FFFFFF;
+    border-top: 1px solid #E8EEE9;
+}
+
+.map-footer-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #173D2E;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.map-footer-item i {
+    color: #087A52;
+    font-size: 16px;
+}
+
+.map-card-footer > a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #087A52;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.map-card-footer > a:hover {
+    color: #065C3E;
+}
+
+/* FLOATING ACCESSIBILITY CARD */
+
+.floating-card {
+    position: absolute;
+    right: -15px;
+    bottom: -25px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    max-width: 270px;
+    padding: 16px 19px;
+    background: #FFFFFF;
+    border: 1px solid #E2EAE5;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.10);
+}
+
+.floating-card > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    background: #E8F5EF;
+    color: #087A52;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.floating-card strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #173D2E;
+    font-size: 13px;
+}
+
+.floating-card p {
+    margin: 0;
+    color: #64746B;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+
+    .map-card-header {
+        padding: 18px;
+    }
+
+    .map-card-header h3 {
+        font-size: 17px;
+    }
+
+    .map-image-container img {
+        height: 240px;
+    }
+
+    .map-fallback {
+        min-height: 240px;
+        padding: 24px 18px;
+    }
+
+    .map-card-footer {
+        padding: 15px 18px;
+    }
+
+    .floating-card {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin: 15px 0 0 auto;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+
+    .map-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .map-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .map-fallback h3 {
+        font-size: 19px;
+    }
+}
+
+/* =========================================
+   CAMPUSWAY - POPULAR LOCATION CARDS
+========================================= */
+
+.locations-section {
+    padding: 85px 0;
+    background: #F7FAF8;
+}
+
+.location-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.location-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+    padding: 28px 23px;
+    background: #FFFFFF;
+    border: 1px solid #E2EAE5;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.035);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.location-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
+}
+
+.location-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin-bottom: 20px;
+    background: #E8F5EF;
+    color: #087A52;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.location-card h3 {
+    margin: 0 0 12px;
+    color: #173D2E;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.location-card p {
+    margin: 0 0 22px;
+    color: #53635B;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.location-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    color: #087A52;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.location-card a:hover {
+    color: #065C3E;
+}
+
+.location-card a i {
+    transition: transform 0.2s ease;
+}
+
+.location-card a:hover i {
+    transform: translateX(4px);
+}
+
+.center-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+/* TABLET */
+
+@media (max-width: 992px) {
+
+    .location-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+
+    .locations-section {
+        padding: 60px 0;
+    }
+
+    .location-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .location-card {
+        min-height: auto;
+        padding: 24px 20px;
+    }
+
+    .center-button {
+        margin-top: 30px;
+    }
+
+}
+
+/* =========================================
+   CAMPUSWAY - ACCESSIBILITY SECTION
+========================================= */
+
+.accessibility-section {
+    padding: 80px 0;
+    background: #FFFFFF;
+}
+
+.accessibility-container {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding: 45px;
+    background: #E8F5EF;
+    border: 1px solid #D2E9DC;
+    border-radius: 22px;
+}
+
+.accessibility-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    color: #087A52;
+    border-radius: 24px;
+    font-size: 45px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+}
+
+.accessibility-content {
+    flex: 1;
+}
+
+.accessibility-content .section-label {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #087A52;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.accessibility-content h2 {
+    margin: 0 0 15px;
+    color: #173D2E;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.accessibility-content p {
+    max-width: 650px;
+    margin: 0 0 24px;
+    color: #43564C;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.accessibility-content .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* TABLET AND MOBILE */
+
+@media (max-width: 768px) {
+
+    .accessibility-section {
+        padding: 60px 0;
+    }
+
+    .accessibility-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        padding: 30px 24px;
+    }
+
+    .accessibility-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 18px;
+        font-size: 34px;
+    }
+
+    .accessibility-content h2 {
+        font-size: 25px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .accessibility-container {
+        padding: 25px 20px;
+    }
+
+    .accessibility-content h2 {
+        font-size: 22px;
+    }
+
+    .accessibility-content p {
+        font-size: 14px;
+    }
+
+    .accessibility-content .btn {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+    }
+
+}
+
+/* HIGH CONTRAST ACCESSIBILITY MODE */
+
+body.high-contrast .accessibility-container {
+    background: #000000 !important;
+    border: 2px solid #FFFFFF !important;
+}
+
+body.high-contrast .accessibility-icon {
+    background: #000000 !important;
+    color: #FFFF00 !important;
+    border: 1px solid #FFFFFF !important;
+}
+
+body.high-contrast .accessibility-content .section-label,
+body.high-contrast .accessibility-content h2,
+body.high-contrast .accessibility-content p {
+    color: #FFFFFF !important;
+}
+
+/* =========================================
+   CAMPUSWAY - PROFESSIONAL FOOTER
+========================================= */
+
+.footer {
+    background: #103D2D;
+    color: #FFFFFF;
+    padding-top: 60px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.3fr;
+    gap: 45px;
+    padding-bottom: 45px;
+}
+
+.footer .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.footer .logo > i {
+    color: #65D6A1;
+}
+
+.footer .logo-highlight {
+    color: #65D6A1;
+}
+
+.footer-brand p {
+    max-width: 330px;
+    margin-top: 18px;
+    color: #D1E2D8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links h3,
+.footer-contact h3 {
+    margin: 0 0 20px;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.footer-links a {
+    color: #D1E2D8;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #65D6A1;
+}
+
+.footer-contact p {
+    margin: 0 0 12px;
+    color: #D1E2D8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-bottom {
+    padding: 20px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #D1E2D8;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+
+    .footer {
+        padding-top: 45px;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 35px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-brand p {
+        max-width: 100%;
+    }
+
+    .footer-bottom {
+        padding: 18px 15px;
+    }
+
+}
