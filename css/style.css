@@ -3035,3 +3035,17 @@ body.high-contrast .accessibility-content p {
     }
 
 }
+
+/* ==========================================
+   CAMPUSWAY ACCESSIBILITY COLOR FILTERS
+========================================== */
+
+/* Remove all colours from the page */
+body.filter-grayscale {
+    filter: grayscale(100%);
+}
+
+/* Apply a warm sepia colour effect */
+body.filter-sepia {
+    filter: sepia(100%);
+}
