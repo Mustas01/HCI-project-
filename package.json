@@ -8,6 +8,9 @@
   ],
   "scripts": {
     "test:locating": "npm --workspace @lku/locating-engine test",
-    "typecheck:locating": "npm --workspace @lku/locating-engine run typecheck"
+    "typecheck:locating": "npm --workspace @lku/locating-engine run typecheck",
+    "test:admin": "npm --workspace @lku/admin test",
+    "typecheck:admin": "npm --workspace @lku/admin run typecheck",
+    "build:admin": "npm --workspace @lku/admin run build"
   }
 }

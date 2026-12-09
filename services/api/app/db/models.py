@@ -204,6 +204,34 @@ class CheckpointVisit(Base):
     event_id: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
 
 
+class Checkpoint(Base):
+    __tablename__ = "checkpoints"
+    __table_args__ = (
+        UniqueConstraint(
+            "campus_id", "map_version_id", "code", name="uq_checkpoints_campus_map_code"
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True)
+    campus_id: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
+    map_version_id: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
+    source_id: Mapped[str] = mapped_column(String(120), nullable=False)
+    linked_node_id: Mapped[str | None] = mapped_column(Uuid(as_uuid=False))
+    code: Mapped[str] = mapped_column(String(32), nullable=False)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    checkpoint_type: Mapped[str] = mapped_column(String(40), nullable=False)
+    status: Mapped[str] = mapped_column(String(24), nullable=False, default="draft")
+    verification_status: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="proposed"
+    )
+    installation_status: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="not_installed"
+    )
+    geometry_source: Mapped[str | None] = mapped_column(Text)
+    confidence: Mapped[str | None] = mapped_column(String(32))
+    public_access: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+
+
 class ConsentRecord(Base):
     __tablename__ = "consent_records"
 
@@ -246,6 +274,49 @@ class AuditLog(Base):
     before_data: Mapped[dict | None] = mapped_column(JSON_DOCUMENT)
     after_data: Mapped[dict | None] = mapped_column(JSON_DOCUMENT)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class AdminCheckpoint(Base):
+    __tablename__ = "admin_checkpoints"
+    __table_args__ = (
+        UniqueConstraint("campus_id", "code", name="uq_admin_checkpoint_campus_code"),
+        CheckConstraint(
+            "verification_status IN ('proposed', 'unverified', 'verified')"
+        ),
+        CheckConstraint("installation_status IN ('not_installed', 'installed')"),
+    )
+
+    id: Mapped[str] = mapped_column(
+        Uuid(as_uuid=False), primary_key=True, default=lambda: str(uuid4())
+    )
+    campus_id: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
+    code: Mapped[str] = mapped_column(String(32), nullable=False)
+    name: Mapped[str] = mapped_column(String(160), nullable=False)
+    linked_node_id: Mapped[str] = mapped_column(String(80), nullable=False)
+    verification_status: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="proposed"
+    )
+    installation_status: Mapped[str] = mapped_column(
+        String(24), nullable=False, default="not_installed"
+    )
+    geometry_source: Mapped[str | None] = mapped_column(Text)
+    confidence: Mapped[str | None] = mapped_column(String(32))
+    created_by: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class MapWorkflowState(Base):
+    __tablename__ = "map_workflow_states"
+    __table_args__ = (
+        CheckConstraint("status IN ('draft', 'review', 'published')"),
+    )
+
+    map_version_id: Mapped[str] = mapped_column(Uuid(as_uuid=False), primary_key=True)
+    campus_id: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="draft")
+    updated_by: Mapped[str] = mapped_column(Uuid(as_uuid=False), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ArrivalConfirmation(Base):

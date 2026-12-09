@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     gis_root: Path = REPOSITORY_ROOT / "gis"
     dev_allow_unverified_map_data: bool = False
     auth_provider: str = "unconfigured"
+    cors_allowed_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
 
     @field_validator("gis_root")
     @classmethod

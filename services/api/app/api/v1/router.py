@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 import json
 import re
-from uuid import UUID, uuid4
+from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
@@ -13,11 +13,14 @@ from shapely.geometry import Point
 from app.core.config import get_settings
 from app.core.security import Principal, get_principal, require_campus, require_roles
 from app.db.models import (
+    AdminCheckpoint,
     ActivitySession,
     ArrivalConfirmation,
     AuditLog,
+    Checkpoint,
     CheckpointVisit,
     ConsentRecord,
+    MapWorkflowState,
     NavigationSession,
     PositionObservation,
     Profile,
@@ -25,6 +28,11 @@ from app.db.models import (
     StepMeasurement,
 )
 from app.db.session import get_db
+from app.modules.admin.schemas import (
+    AdminCheckpointCreate,
+    AdminCheckpointUpdate,
+    MapWorkflowUpdate,
+)
 from app.modules.campuses.data import (
     CAMPUS_CODE,
     CAMPUS_ID,
@@ -60,13 +68,45 @@ def _campus_access(principal: Principal, campus_id: UUID) -> None:
     require_campus(principal, campus_id)
 
 
-def _checkpoint(data: CampusData, code: str) -> dict:
+def _checkpoint(data: CampusData, code: str, db: Session) -> dict:
     if not CHECKPOINT_PATTERN.fullmatch(code):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Checkpoint code is malformed.",
         )
     checkpoint = data.resolve_checkpoint(code)
+    override = db.scalar(
+        select(AdminCheckpoint).where(
+            AdminCheckpoint.campus_id == str(CAMPUS_ID),
+            AdminCheckpoint.code == code,
+        )
+    )
+    if override:
+        node = data.node_by_id.get(override.linked_node_id)
+        if node is None or node.geometry is None:
+            raise HTTPException(
+                status_code=409,
+                detail="Checkpoint is linked to a missing network node.",
+            )
+        if checkpoint is None:
+            checkpoint = {
+                "checkpoint_id": override.id,
+                "source_checkpoint_id": override.id,
+                "code": override.code,
+                "name": override.name,
+                "node_id": override.linked_node_id,
+                "position": node.geometry.__geo_interface__,
+                "geometry_source": override.geometry_source,
+                "confidence": override.confidence,
+            }
+        else:
+            checkpoint["node_id"] = override.linked_node_id
+            checkpoint["position"] = node.geometry.__geo_interface__
+            checkpoint["name"] = override.name
+            checkpoint["geometry_source"] = override.geometry_source
+            checkpoint["confidence"] = override.confidence
+        checkpoint["verification_status"] = override.verification_status
+        checkpoint["installation_status"] = override.installation_status
     if checkpoint is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
@@ -97,6 +137,123 @@ def _checkpoint(data: CampusData, code: str) -> dict:
         "dev_mode": dev_proposal,
         "dev_banner": "Unverified map data" if dev_proposal else None,
     }
+
+
+def _map_workflow_status(db: Session) -> str:
+    state = db.get(MapWorkflowState, str(MAP_VERSION_ID))
+    return state.status if state else "draft"
+
+
+def _audit_admin_change(
+    db: Session,
+    principal: Principal,
+    campus_id: UUID,
+    action: str,
+    entity_type: str,
+    entity_id: str | None,
+    before: dict | None,
+    after: dict,
+) -> None:
+    _ensure_profile(db, principal)
+    db.add(
+        AuditLog(
+            actor_profile_id=str(principal.user_id),
+            campus_id=str(campus_id),
+            action=action,
+            entity_type=entity_type,
+            entity_id=entity_id,
+            before_data=before,
+            after_data=after,
+            created_at=datetime.now(UTC),
+        )
+    )
+
+
+def _checkpoint_admin_payload(data: CampusData, code: str, db: Session) -> dict:
+    base = data.resolve_checkpoint(code)
+    override = db.scalar(
+        select(AdminCheckpoint).where(
+            AdminCheckpoint.campus_id == str(CAMPUS_ID),
+            AdminCheckpoint.code == code,
+        )
+    )
+    if override is not None:
+        return {
+            "id": override.id,
+            "code": override.code,
+            "name": override.name,
+            "node_id": override.linked_node_id,
+            "verification_status": override.verification_status,
+            "installation_status": override.installation_status,
+            "geometry_source": override.geometry_source,
+            "confidence": override.confidence,
+        }
+    if base is None:
+        raise HTTPException(status_code=404, detail="Checkpoint not found.")
+    return {
+        "id": base["checkpoint_id"],
+        "code": base["code"],
+        "name": base["name"] or base["code"],
+        "node_id": base["node_id"],
+        "verification_status": base["verification_status"],
+        "installation_status": base["installation_status"],
+        "geometry_source": base["geometry_source"],
+        "confidence": base["confidence"],
+    }
+
+
+def _apply_admin_checkpoint_overrides(
+    manifest: dict, data: CampusData, db: Session
+) -> None:
+    overrides = db.scalars(
+        select(AdminCheckpoint).where(
+            AdminCheckpoint.campus_id == str(CAMPUS_ID)
+        )
+    ).all()
+    existing_codes: set[str] = set()
+    for feature in manifest["checkpoints"]:
+        properties = feature["properties"]
+        code = str(properties.get("qr_payload") or "")
+        existing_codes.add(code)
+        record = next((item for item in overrides if item.code == code), None)
+        if record is None:
+            continue
+        node = data.node_by_id.get(record.linked_node_id)
+        if node is None or node.geometry is None:
+            continue
+        properties.update(
+            {
+                "checkpoint_name": record.name,
+                "linked_node_id": record.linked_node_id,
+                "verification_status": record.verification_status,
+                "installation_status": record.installation_status,
+                "geometry_source": record.geometry_source,
+                "confidence": record.confidence,
+            }
+        )
+        feature["geometry"] = node.geometry.__geo_interface__
+    for record in overrides:
+        if record.code in existing_codes:
+            continue
+        node = data.node_by_id.get(record.linked_node_id)
+        if node is None or node.geometry is None:
+            continue
+        manifest["checkpoints"].append(
+            {
+                "type": "qr_checkpoints",
+                "properties": {
+                    "checkpoint_id": record.id,
+                    "checkpoint_name": record.name,
+                    "qr_payload": record.code,
+                    "linked_node_id": record.linked_node_id,
+                    "verification_status": record.verification_status,
+                    "installation_status": record.installation_status,
+                    "geometry_source": record.geometry_source,
+                    "confidence": record.confidence,
+                },
+                "geometry": node.geometry.__geo_interface__,
+            }
+        )
 
 
 def _session_or_404(
@@ -230,24 +387,13 @@ def _route_payload(result, data: CampusData) -> dict:
 
 
 @router.get("/campus")
-def list_campuses() -> list[dict]:
-    records = [
-        session
-        for session in db.scalars(
-            select(NavigationSession)
-            .where(NavigationSession.profile_id == str(principal.user_id))
-            .order_by(NavigationSession.started_at.desc())
-            .limit(limit)
-        )
-        if "system_admin" in principal.roles
-        or UUID(session.campus_id) in principal.campus_ids
-    ]
+def list_campuses(db: Session = Depends(get_db)) -> list[dict]:
     return [
         {
             "id": str(CAMPUS_ID),
             "code": CAMPUS_CODE,
             "name": "Limkokwing University Regent Road Campus",
-            "status": "draft",
+            "status": _map_workflow_status(db),
             "coordinate_space": "LOCAL_DRAWING_METRES",
         }
     ]
@@ -257,10 +403,15 @@ def list_campuses() -> list[dict]:
 def get_map_manifest(
     campus_id: UUID,
     data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
 ) -> dict:
     if campus_id != CAMPUS_ID:
         raise HTTPException(status_code=404, detail="Campus not found.")
-    return data.manifest(_dev_enabled())
+    manifest = data.manifest(_dev_enabled())
+    manifest["map_status"] = _map_workflow_status(db)
+    _apply_admin_checkpoint_overrides(manifest, data, db)
+    manifest["counts"]["checkpoints"] = len(manifest["checkpoints"])
+    return manifest
 
 
 @router.get("/campuses/{campus_id}/locations")
@@ -309,8 +460,9 @@ def calculate_route(
 def resolve_checkpoint(
     code: str,
     data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
 ) -> dict:
-    return _checkpoint(data, code)
+    return _checkpoint(data, code, db)
 
 
 @router.post("/checkpoints/scan")
@@ -321,7 +473,7 @@ def scan_checkpoint(
     db: Session = Depends(get_db),
 ) -> dict:
     _campus_access(principal, CAMPUS_ID)
-    checkpoint = _checkpoint(data, request.code)
+    checkpoint = _checkpoint(data, request.code, db)
     nav_session = None
     if request.navigation_session_id:
         nav_session = _session_or_404(db, request.navigation_session_id, principal)
@@ -480,7 +632,7 @@ def create_navigation_session(
             detail="Location measurement requires separate current consent.",
         )
     _ensure_profile(db, principal)
-    checkpoint = _checkpoint(data, request.origin_checkpoint_code)
+    checkpoint = _checkpoint(data, request.origin_checkpoint_code, db)
     graph = CampusRouter(data, _dev_enabled())
     route = graph.calculate(
         checkpoint["node_id"],
@@ -1093,6 +1245,317 @@ def admin_data_issues(
         "map_version": "draft v1",
         "issues": data.data_issues(),
     }
+
+
+def _admin_checkpoint_records(data: CampusData, db: Session) -> list[dict]:
+    codes = {str(feature.properties["qr_payload"]) for feature in data.checkpoints}
+    codes.update(
+        db.scalars(
+            select(AdminCheckpoint.code).where(
+                AdminCheckpoint.campus_id == str(CAMPUS_ID)
+            )
+        ).all()
+    )
+    return [
+        _checkpoint_admin_payload(data, code, db)
+        for code in sorted(codes)
+    ]
+
+
+@router.get("/admin/checkpoints")
+def list_admin_checkpoints(
+    campus_id: UUID = Query(...),
+    principal: Principal = Depends(
+        require_roles("mapping_operator", "campus_admin", "system_admin")
+    ),
+    data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    _campus_access(principal, campus_id)
+    if campus_id != CAMPUS_ID:
+        raise HTTPException(status_code=404, detail="Campus not found.")
+    return _admin_checkpoint_records(data, db)
+
+
+@router.post("/admin/checkpoints", status_code=status.HTTP_201_CREATED)
+def create_admin_checkpoint(
+    request: AdminCheckpointCreate,
+    principal: Principal = Depends(
+        require_roles("mapping_operator", "campus_admin", "system_admin")
+    ),
+    data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
+) -> dict:
+    _campus_access(principal, request.campus_id)
+    if request.campus_id != CAMPUS_ID:
+        raise HTTPException(status_code=404, detail="Campus not found.")
+    if data.resolve_checkpoint(request.code) or db.scalar(
+        select(AdminCheckpoint).where(
+            AdminCheckpoint.campus_id == str(request.campus_id),
+            AdminCheckpoint.code == request.code,
+        )
+    ):
+        raise HTTPException(status_code=409, detail="Checkpoint code already exists.")
+    node = data.node_by_id.get(request.linked_node_id)
+    if node is None or node.geometry is None:
+        raise HTTPException(status_code=422, detail="Checkpoint node is not mapped.")
+    now = datetime.now(UTC)
+    checkpoint_id = str(uuid4())
+    record = AdminCheckpoint(
+        id=checkpoint_id,
+        campus_id=str(request.campus_id),
+        code=request.code,
+        name=request.name,
+        linked_node_id=request.linked_node_id,
+        verification_status="proposed",
+        installation_status="not_installed",
+        geometry_source=request.geometry_source,
+        confidence=None,
+        created_by=str(principal.user_id),
+        updated_at=now,
+    )
+    db.add(record)
+    db.add(
+        Checkpoint(
+            id=checkpoint_id,
+            campus_id=str(request.campus_id),
+            map_version_id=str(MAP_VERSION_ID),
+            source_id=record.id,
+            linked_node_id=str(
+                uuid5(
+                    NAMESPACE_URL,
+                    f"limkokwing-campus:node:{request.linked_node_id}",
+                )
+            ),
+            code=record.code,
+            name=record.name,
+            checkpoint_type="other",
+            status="draft",
+            verification_status="proposed",
+            installation_status="not_installed",
+            geometry_source=record.geometry_source,
+            confidence=None,
+            public_access=True,
+        )
+    )
+    db.flush()
+    after = _checkpoint_admin_payload(data, request.code, db)
+    _audit_admin_change(
+        db,
+        principal,
+        request.campus_id,
+        "checkpoint.created",
+        "checkpoint",
+        record.id,
+        None,
+        after,
+    )
+    db.commit()
+    return after
+
+
+@router.patch("/admin/checkpoints/{code}")
+def update_admin_checkpoint(
+    code: str,
+    request: AdminCheckpointUpdate,
+    campus_id: UUID = Query(...),
+    principal: Principal = Depends(
+        require_roles("mapping_operator", "campus_admin", "system_admin")
+    ),
+    data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
+) -> dict:
+    _campus_access(principal, campus_id)
+    if campus_id != CAMPUS_ID:
+        raise HTTPException(status_code=404, detail="Campus not found.")
+    if not CHECKPOINT_PATTERN.fullmatch(code):
+        raise HTTPException(status_code=400, detail="Checkpoint code is malformed.")
+    updates = request.model_dump(exclude_unset=True)
+    if not updates:
+        raise HTTPException(status_code=422, detail="No checkpoint changes supplied.")
+    if (
+        updates.get("verification_status") == "verified"
+        or updates.get("installation_status") == "installed"
+    ) and not principal.roles.intersection({"campus_admin", "system_admin"}):
+        raise HTTPException(
+            status_code=403,
+            detail="Only campus administrators may verify or install checkpoints.",
+        )
+    before = _checkpoint_admin_payload(data, code, db)
+    record = db.scalar(
+        select(AdminCheckpoint).where(
+            AdminCheckpoint.campus_id == str(campus_id),
+            AdminCheckpoint.code == code,
+        )
+    )
+    if record is None:
+        base = data.resolve_checkpoint(code)
+        if base is None:
+            raise HTTPException(status_code=404, detail="Checkpoint not found.")
+        record = AdminCheckpoint(
+            id=base["checkpoint_id"],
+            campus_id=str(campus_id),
+            code=code,
+            name=str(base["name"] or code),
+            linked_node_id=str(base["node_id"] or ""),
+            verification_status=str(base["verification_status"]),
+            installation_status=str(base["installation_status"]),
+            geometry_source=base["geometry_source"],
+            confidence=base["confidence"],
+            created_by=str(principal.user_id),
+            updated_at=datetime.now(UTC),
+        )
+        db.add(record)
+    for field, value in updates.items():
+        if value is not None:
+            setattr(record, field, value)
+    record.updated_at = datetime.now(UTC)
+    persisted_checkpoint = db.get(Checkpoint, record.id)
+    if persisted_checkpoint:
+        persisted_checkpoint.verification_status = record.verification_status
+        persisted_checkpoint.installation_status = record.installation_status
+        persisted_checkpoint.geometry_source = record.geometry_source
+        persisted_checkpoint.confidence = record.confidence
+        if (
+            record.verification_status == "verified"
+            and record.installation_status == "installed"
+        ):
+            persisted_checkpoint.status = "approved"
+        elif record.verification_status == "verified":
+            persisted_checkpoint.status = "field_verified"
+        elif record.verification_status == "unverified":
+            persisted_checkpoint.status = "restricted"
+        else:
+            persisted_checkpoint.status = "draft"
+    db.flush()
+    after = _checkpoint_admin_payload(data, code, db)
+    _audit_admin_change(
+        db,
+        principal,
+        campus_id,
+        "checkpoint.updated",
+        "checkpoint",
+        record.id,
+        before,
+        after,
+    )
+    db.commit()
+    return after
+
+
+@router.get("/admin/map-workflow")
+def get_admin_map_workflow(
+    campus_id: UUID = Query(...),
+    principal: Principal = Depends(
+        require_roles("mapping_operator", "campus_admin", "system_admin")
+    ),
+    data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
+) -> dict:
+    _campus_access(principal, campus_id)
+    if campus_id != CAMPUS_ID:
+        raise HTTPException(status_code=404, detail="Campus not found.")
+    state = db.get(MapWorkflowState, str(MAP_VERSION_ID))
+    blockers = [
+        f"Network node {feature.properties.get('node_id')} is not approved."
+        for feature in data.nodes
+        if feature.properties.get("verification_status") != "approved"
+    ]
+    blockers.extend(
+        f"Network edge {feature.properties.get('edge_id')} is not approved."
+        for feature in data.edges
+        if feature.properties.get("verification_status") != "approved"
+    )
+    return {
+        "campus_id": str(CAMPUS_ID),
+        "map_version_id": str(MAP_VERSION_ID),
+        "map_version": "draft v1",
+        "status": state.status if state else "draft",
+        "published_at": state.published_at.isoformat()
+        if state and state.published_at
+        else None,
+        "publish_blockers": blockers,
+    }
+
+
+@router.patch("/admin/map-workflow")
+def update_admin_map_workflow(
+    request: MapWorkflowUpdate,
+    principal: Principal = Depends(
+        require_roles("mapping_operator", "campus_admin", "system_admin")
+    ),
+    data: CampusData = Depends(get_campus_data),
+    db: Session = Depends(get_db),
+) -> dict:
+    _campus_access(principal, request.campus_id)
+    if request.campus_id != CAMPUS_ID:
+        raise HTTPException(status_code=404, detail="Campus not found.")
+    state = db.get(MapWorkflowState, str(MAP_VERSION_ID))
+    current_status = state.status if state else "draft"
+    if request.status == "published":
+        if not principal.roles.intersection({"campus_admin", "system_admin"}):
+            raise HTTPException(
+                status_code=403,
+                detail="Only campus administrators may publish a map.",
+            )
+        if current_status != "review":
+            raise HTTPException(
+                status_code=409,
+                detail="A map version must be in review before it can be published.",
+            )
+        workflow = get_admin_map_workflow(
+            request.campus_id, principal=principal, data=data, db=db
+        )
+        if workflow["publish_blockers"]:
+            raise HTTPException(
+                status_code=409,
+                detail={
+                    "message": "Map version has unapproved graph features.",
+                    "blockers": workflow["publish_blockers"],
+                },
+            )
+    elif current_status == "published" and request.status != "published":
+        raise HTTPException(
+            status_code=409,
+            detail="Published map versions are immutable; create a new draft.",
+        )
+    if request.status == "draft" and current_status == "review" and not (
+        principal.roles.intersection({"campus_admin", "system_admin"})
+    ):
+        raise HTTPException(
+            status_code=403,
+            detail="Only campus administrators may return a map to draft.",
+        )
+    before = {"status": current_status}
+    now = datetime.now(UTC)
+    if state is None:
+        state = MapWorkflowState(
+            map_version_id=str(MAP_VERSION_ID),
+            campus_id=str(CAMPUS_ID),
+            status=request.status,
+            updated_by=str(principal.user_id),
+            updated_at=now,
+            published_at=now if request.status == "published" else None,
+        )
+        db.add(state)
+    else:
+        state.status = request.status
+        state.updated_by = str(principal.user_id)
+        state.updated_at = now
+        state.published_at = now if request.status == "published" else None
+    after = {"status": request.status, "map_version_id": str(MAP_VERSION_ID)}
+    _audit_admin_change(
+        db,
+        principal,
+        request.campus_id,
+        f"map.{request.status}",
+        "map_version",
+        str(MAP_VERSION_ID),
+        before,
+        after,
+    )
+    db.commit()
+    return {**after, "published_at": now.isoformat() if request.status == "published" else None}
 
 
 @router.get("/admin/audit")

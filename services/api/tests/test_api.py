@@ -95,6 +95,106 @@ def test_map_manifest_and_public_search_disclose_unverified_local_data(client) -
     assert search_response.json()[0]["route_status"] == "no_verified_entrance_or_graph_link"
 
 
+def test_campus_list_returns_workflow_status(client) -> None:
+    response = client.get("/api/v1/campus")
+    assert response.status_code == 200
+    assert response.json()[0]["status"] == "draft"
+
+
+def test_admin_checkpoint_lifecycle_is_role_checked_and_audited(client) -> None:
+    campus_id = str(CAMPUS_ID)
+    payload = {
+        "campus_id": campus_id,
+        "code": "LKU-CP-0007",
+        "name": "Proposed test checkpoint",
+        "linked_node_id": "N07",
+        "geometry_source": "test fixture local graph node",
+    }
+    created = client.post(
+        "/api/v1/admin/checkpoints",
+        json=payload,
+        headers=headers(roles="mapping_operator"),
+    )
+    unauthorized_activation = client.patch(
+        "/api/v1/admin/checkpoints/LKU-CP-0007",
+        params={"campus_id": campus_id},
+        json={"verification_status": "verified"},
+        headers=headers(roles="mapping_operator"),
+    )
+    activated = client.patch(
+        "/api/v1/admin/checkpoints/LKU-CP-0007",
+        params={"campus_id": campus_id},
+        json={
+            "verification_status": "verified",
+            "installation_status": "installed",
+        },
+        headers=headers(roles="campus_admin"),
+    )
+    resolved = client.get("/api/v1/checkpoints/LKU-CP-0007")
+    revoked = client.patch(
+        "/api/v1/admin/checkpoints/LKU-CP-0007",
+        params={"campus_id": campus_id},
+        json={
+            "verification_status": "unverified",
+            "installation_status": "not_installed",
+        },
+        headers=headers(roles="mapping_operator"),
+    )
+    audit = client.get(
+        "/api/v1/admin/audit",
+        params={"campus_id": campus_id},
+        headers=headers(roles="campus_admin"),
+    )
+
+    assert created.status_code == 201
+    assert created.json()["verification_status"] == "proposed"
+    assert unauthorized_activation.status_code == 403
+    assert activated.status_code == 200
+    assert resolved.json()["server_verified"] is True
+    assert revoked.status_code == 200
+    assert revoked.json()["installation_status"] == "not_installed"
+    assert audit.status_code == 200
+    assert {record["action"] for record in audit.json()} >= {
+        "checkpoint.created",
+        "checkpoint.updated",
+    }
+
+
+def test_admin_map_review_and_publish_gate(client) -> None:
+    campus_id = str(CAMPUS_ID)
+    review = client.patch(
+        "/api/v1/admin/map-workflow",
+        json={"campus_id": campus_id, "status": "review"},
+        headers=headers(roles="mapping_operator"),
+    )
+    manifest = client.get(f"/api/v1/campuses/{campus_id}/map")
+    workflow = client.get(
+        "/api/v1/admin/map-workflow",
+        params={"campus_id": campus_id},
+        headers=headers(roles="mapping_operator"),
+    )
+    publish = client.patch(
+        "/api/v1/admin/map-workflow",
+        json={"campus_id": campus_id, "status": "published"},
+        headers=headers(roles="campus_admin"),
+    )
+
+    assert review.status_code == 200
+    assert manifest.json()["map_status"] == "review"
+    assert workflow.json()["publish_blockers"]
+    assert publish.status_code == 409
+
+
+def test_admin_endpoints_enforce_campus_scope(client) -> None:
+    other_campus = uuid4()
+    response = client.get(
+        "/api/v1/admin/checkpoints",
+        params={"campus_id": str(CAMPUS_ID)},
+        headers=headers(campus_id=other_campus, roles="mapping_operator"),
+    )
+    assert response.status_code == 403
+
+
 def test_valid_unknown_malformed_and_production_inactive_qr(client, monkeypatch) -> None:
     valid = client.get("/api/v1/checkpoints/LKU-CP-0004")
     unknown = client.get("/api/v1/checkpoints/LKU-CP-9999")
