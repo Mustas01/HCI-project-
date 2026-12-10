@@ -1,28 +1,66 @@
 # Real-data match and georeferencing report
 
-**Status:** blocked at Phase 1 preflight; Phase 2 was not started.
+**Status:** blocked at the Phase 1 georeferencing gate; Phase 2 was not started.
 **Branch:** `merge/real-data`
 **Sources:** `actual real data/campus.gpkg` (primary), the two accompanying
 GeoJSON files (cross-check), `rooms.csv`, and the existing `gis/` starter.
 
 ## Stop condition
 
-The best-case diagnostic similarity fit does **not** meet the approved
-georeferencing limits. The fitted scale is **1.232676**, a **23.3%** difference
-from 1.0, and the maximum residual is **9.484 m** (RMSE **5.862 m**). Five of
-nine residuals exceed 5 m. The fitted rotation is **-44.613 degrees**.
+The required `gis/scripts/georeference_vectors.py` run used eight estimated
+roof-outline corner candidates from the uniquely named Block B and Block D
+features. The fitted scale is **1.18668**, an **18.7%** difference from 1.0;
+rotation is **-44.583 degrees**; RMSE is **5.53 m**; and the maximum residual
+is **9.79 m**. Three of eight point residuals exceed 5 m. Both approved
+georeferencing limits fail.
 
-This is not a usable campus transform. It is an optimistic diagnostic fit
-from imagery-derived outlines, not a surveyed result. I stopped before
-georeferencing or exporting merged layers and before changing either app.
-No proposed entrance connectors, routes to real buildings, GPS capability,
-or real-data-derived Expo map have been enabled.
+This is not a usable campus transform. These are imagery-derived candidates,
+not surveyed ground corners. The script exited successfully as a computation,
+but its outputs were directed to an isolated temporary directory and are
+rejected; no transformed data was copied into the repository or used by the
+app. I stopped before exporting merged layers or changing either app. No
+proposed entrance connectors, routes to real buildings, GPS capability, or
+real-data-derived Expo map have been enabled.
 
 The local drawing was made from an oblique site-layout image and is explicitly
 not field verified. The poor fit indicates that matching names alone cannot
 make it spatially consistent with the supplied real-coordinate data. Surveyed
 control points and/or correction of the drawing geometry are needed before
 this merge can safely proceed.
+
+## Required repository-script control fit
+
+The script was run with the similarity model and eight candidate corners:
+four from the unique-name Block B pair (`BLD-B` / `BLK-B`) and four from the
+unique-name Block D pair (`BLD-D` / `BLK-D`). Real coordinates came from the
+primary GeoPackage, converted from EPSG:32628 to longitude/latitude for the
+script input. The point correspondences used cyclic/reversed polygon-ring
+alignment with the lowest combined similarity-fit residual; this does not
+prove that a roof corner is the corresponding ground corner.
+
+| Point | Candidate | Local drawing (m) | Target EPSG:32628 (m) | Residual (m) |
+|---|---|---:|---:|---:|
+| IMG-01 | Block B roof-outline vertex 1 | 104.138, 68.690 | 693939.537, 934636.587 | 3.53 |
+| IMG-02 | Block B roof-outline vertex 2 | 120.276, 71.724 | 693952.278, 934627.022 | 4.61 |
+| IMG-03 | Block B roof-outline vertex 3 | 124.414, 56.828 | 693939.888, 934605.320 | 5.24 |
+| IMG-04 | Block B roof-outline vertex 4 | 108.966, 53.931 | 693927.939, 934615.000 | 2.59 |
+| IMG-05 | Block D roof-outline vertex 1 | 58.897, 47.724 | 693880.008, 934657.367 | 4.31 |
+| IMG-06 | Block D roof-outline vertex 2 | 80.414, 53.379 | 693914.475, 934638.410 | 9.79 |
+| IMG-07 | Block D roof-outline vertex 3 | 84.414, 46.483 | 693905.909, 934625.850 | 6.36 |
+| IMG-08 | Block D roof-outline vertex 4 | 61.103, 40.276 | 693873.016, 934645.013 | 4.65 |
+
+These controls cover only the central/eastern and southern parts of the local
+drawing (x 58.897–124.414 m; y 40.276–71.724 m), not the full campus. The
+source offers no volleyball-court polygon to match, the parking outline has a
+substantial geometry/area discrepancy, Block A is multipart with a different
+outline, and the Block C/E identities remain ambiguous. Those candidates were
+therefore excluded rather than guessed. The eight remaining roof-outline
+points still fail the scale and residual gates, so their fit must not be used.
+
+The script wrote temporary GeoPackage and GeoJSON outputs in an isolated
+directory outside the repository. The disposable inputs and outputs were
+removed after recording the results; they are not project deliverables and
+must not be treated as georeferenced campus data.
 
 ## Input validation and source agreement
 
@@ -54,15 +92,14 @@ evidence of an on-site survey. The user's requested `geometry_source =
 not applied to source files or to any derived feature because the fit failed;
 the original source text must be retained if import resumes.
 
-## Diagnostic control fit
+## Earlier diagnostic control fit (superseded)
 
-The diagnostic fit used the similarity-transform least-squares equations in
-`gis/scripts/georeference_vectors.py` on UTM geometries from the primary
-GeoPackage. The candidate associations were selected only for an optimistic
-diagnostic: unique-name Block A/B/D pairs, one Block A centroid (its source
-shape is multipart), and the best ring alignment among cyclic/reversed corner
-orders for Blocks B and D. The candidate corners follow roof outlines; none
-is a surveyed ground corner. This is not an approved control-point set.
+Before the user directed that imagery-derived real features be used as control
+candidates, an earlier diagnostic used unique-name Block A/B/D pairs, one
+Block A centroid, and the best ring alignment for Blocks B and D. It is
+superseded by the required eight-corner repository-script run above and is
+retained only as history. The candidate corners follow roof outlines; none is
+a surveyed ground corner.
 
 | Candidate control | Local drawing (m) | Target EPSG:32628 (m) | Residual (m) |
 |---|---:|---:|---:|
@@ -156,13 +193,12 @@ not establish floor geometry or indoor connectivity.
 - Branch `merge/real-data` was created without staging pre-existing changes.
 - Source counts, coordinate bounds, CRS metadata, and GeoPackage/GeoJSON
   attribute and geometry agreement were checked.
-- The candidate similarity fit was calculated separately using the model
-  equations in `gis/scripts/georeference_vectors.py`. The script itself was
-  not run; its Python GIS dependencies are unavailable, and no transform or
-  output layer was produced.
-- The current Python 3.14 environment lacks the script's GIS dependencies.
-  An attempted disposable dependency setup could not build `pyproj` because
-  PROJ was unavailable; no GIS packages were installed into the project.
+- The repository georeferencing script was run in an isolated Python 3.11
+  environment with eight estimated controls. It reported scale 1.18668,
+  rotation -44.583 degrees, RMSE 5.53 m, and maximum residual 9.79 m. Its
+  outputs were written only to a temporary directory because the fit failed
+  the agreed thresholds.
+- The project Python environment and dependency manifests were not changed.
 - No derived GeoJSON/GeoPackage, shared campus package, Expo/UI change, or
   app test/build was produced. Those are intentionally blocked, not claimed
   complete.
