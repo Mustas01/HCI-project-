@@ -1,0 +1,166 @@
+{
+ "type": "FeatureCollection",
+ "name": "network_nodes",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": "Preliminary pedestrian network. Connectivity and walkability unverified."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N01",
+    "node_type": "endpoint",
+    "degree": 1,
+    "local_x": 88.276,
+    "local_y": 95.448,
+    "linked_intersection_id": "INT-01",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.276,
+     95.448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N02",
+    "node_type": "junction",
+    "degree": 3,
+    "local_x": 88.966,
+    "local_y": 83.034,
+    "linked_intersection_id": "INT-02",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.966,
+     83.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N03",
+    "node_type": "bend",
+    "degree": 2,
+    "local_x": 89.103,
+    "local_y": 66.069,
+    "linked_intersection_id": "INT-03",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     89.103,
+     66.069
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N04",
+    "node_type": "bend",
+    "degree": 2,
+    "local_x": 86.621,
+    "local_y": 42.897,
+    "linked_intersection_id": "INT-04",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.621,
+     42.897
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N05",
+    "node_type": "endpoint",
+    "degree": 1,
+    "local_x": 53.793,
+    "local_y": 34.759,
+    "linked_intersection_id": "INT-05",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.793,
+     34.759
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N06",
+    "node_type": "bend",
+    "degree": 2,
+    "local_x": 111.034,
+    "local_y": 80.552,
+    "linked_intersection_id": "INT-06",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.034,
+     80.552
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "node_id": "N07",
+    "node_type": "endpoint",
+    "degree": 1,
+    "local_x": 127.586,
+    "local_y": 78.345,
+    "linked_intersection_id": "INT-07",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "notes": "Position read from path vertices in the source image."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.586,
+     78.345
+    ]
+   }
+  }
+ ]
+}

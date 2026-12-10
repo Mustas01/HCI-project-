@@ -1,0 +1,211 @@
+{
+ "type": "FeatureCollection",
+ "name": "outdoor_pathways",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "path_id": "PATH-001",
+    "path_name": "West promenade (north)",
+    "from_node": "N01",
+    "to_node": "N02",
+    "length_m_approx": 12.43,
+    "surface": "unknown",
+    "width_m": null,
+    "accessibility": "unknown",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Light paved strip along west side of north-south spine."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      88.276,
+      95.448
+     ],
+     [
+      88.966,
+      83.034
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "path_id": "PATH-002",
+    "path_name": "West promenade (middle)",
+    "from_node": "N02",
+    "to_node": "N03",
+    "length_m_approx": 16.97,
+    "surface": "unknown",
+    "width_m": null,
+    "accessibility": "unknown",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": ""
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      88.966,
+      83.034
+     ],
+     [
+      89.103,
+      66.069
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "path_id": "PATH-003",
+    "path_name": "West promenade (south)",
+    "from_node": "N03",
+    "to_node": "N04",
+    "length_m_approx": 23.3,
+    "surface": "unknown",
+    "width_m": null,
+    "accessibility": "unknown",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Paved strip between Block D and the large building."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      89.103,
+      66.069
+     ],
+     [
+      86.621,
+      42.897
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "path_id": "PATH-004",
+    "path_name": "Front sidewalk (Regent Road side)",
+    "from_node": "N05",
+    "to_node": "N04",
+    "length_m_approx": 33.82,
+    "surface": "unknown",
+    "width_m": null,
+    "accessibility": "unknown",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Pavement with bollards along Regent Road frontage."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      53.793,
+      34.759
+     ],
+     [
+      86.621,
+      42.897
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "path_id": "PATH-005",
+    "path_name": "Garden link (west to plaza)",
+    "from_node": "N02",
+    "to_node": "N06",
+    "length_m_approx": 22.87,
+    "surface": "unknown",
+    "width_m": null,
+    "accessibility": "unknown",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Light-grey garden path; continuity inferred from lawn outlines."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      88.966,
+      83.034
+     ],
+     [
+      96.552,
+      83.586
+     ],
+     [
+      105.517,
+      79.862
+     ],
+     [
+      111.034,
+      80.552
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "path_id": "PATH-006",
+    "path_name": "Plaza to east strip",
+    "from_node": "N06",
+    "to_node": "N07",
+    "length_m_approx": 16.71,
+    "surface": "unknown",
+    "width_m": null,
+    "accessibility": "unknown",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Orange/tan paving; continuity inferred."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      111.034,
+      80.552
+     ],
+     [
+      121.379,
+      78.897
+     ],
+     [
+      127.586,
+      78.345
+     ]
+    ]
+   }
+  }
+ ]
+}

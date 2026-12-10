@@ -1,0 +1,181 @@
+{
+ "type": "FeatureCollection",
+ "name": "qr_checkpoints",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "checkpoint_id": "QR-001",
+    "checkpoint_name": "Proposed checkpoint at network node N01",
+    "qr_payload": "LKU-CP-0001",
+    "building_id": null,
+    "floor_id": null,
+    "location_type": "outdoor_path_end",
+    "latitude": null,
+    "longitude": null,
+    "local_x": 88.276,
+    "local_y": 95.448,
+    "linked_node_id": "N01",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "geometry_source": "derived_from_network_node",
+    "notes": "Proposed from the map only. Final spot to be chosen on site (visibility, shade, foot traffic)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.276,
+     95.448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "checkpoint_id": "QR-002",
+    "checkpoint_name": "Proposed checkpoint at network node N02",
+    "qr_payload": "LKU-CP-0002",
+    "building_id": null,
+    "floor_id": null,
+    "location_type": "outdoor_junction",
+    "latitude": null,
+    "longitude": null,
+    "local_x": 88.966,
+    "local_y": 83.034,
+    "linked_node_id": "N02",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "geometry_source": "derived_from_network_node",
+    "notes": "Proposed from the map only. Final spot to be chosen on site (visibility, shade, foot traffic)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     88.966,
+     83.034
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "checkpoint_id": "QR-003",
+    "checkpoint_name": "Proposed checkpoint at network node N04",
+    "qr_payload": "LKU-CP-0003",
+    "building_id": null,
+    "floor_id": null,
+    "location_type": "outdoor_corner_or_plaza",
+    "latitude": null,
+    "longitude": null,
+    "local_x": 86.621,
+    "local_y": 42.897,
+    "linked_node_id": "N04",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "geometry_source": "derived_from_network_node",
+    "notes": "Proposed from the map only. Final spot to be chosen on site (visibility, shade, foot traffic)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     86.621,
+     42.897
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "checkpoint_id": "QR-004",
+    "checkpoint_name": "Proposed checkpoint at network node N05",
+    "qr_payload": "LKU-CP-0004",
+    "building_id": null,
+    "floor_id": null,
+    "location_type": "outdoor_path_end",
+    "latitude": null,
+    "longitude": null,
+    "local_x": 53.793,
+    "local_y": 34.759,
+    "linked_node_id": "N05",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "geometry_source": "derived_from_network_node",
+    "notes": "Proposed from the map only. Final spot to be chosen on site (visibility, shade, foot traffic)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     53.793,
+     34.759
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "checkpoint_id": "QR-005",
+    "checkpoint_name": "Proposed checkpoint at network node N06",
+    "qr_payload": "LKU-CP-0005",
+    "building_id": null,
+    "floor_id": null,
+    "location_type": "outdoor_corner_or_plaza",
+    "latitude": null,
+    "longitude": null,
+    "local_x": 111.034,
+    "local_y": 80.552,
+    "linked_node_id": "N06",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "geometry_source": "derived_from_network_node",
+    "notes": "Proposed from the map only. Final spot to be chosen on site (visibility, shade, foot traffic)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     111.034,
+     80.552
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "checkpoint_id": "QR-006",
+    "checkpoint_name": "Proposed checkpoint at network node N07",
+    "qr_payload": "LKU-CP-0006",
+    "building_id": null,
+    "floor_id": null,
+    "location_type": "outdoor_path_end",
+    "latitude": null,
+    "longitude": null,
+    "local_x": 127.586,
+    "local_y": 78.345,
+    "linked_node_id": "N07",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "geometry_source": "derived_from_network_node",
+    "notes": "Proposed from the map only. Final spot to be chosen on site (visibility, shade, foot traffic)."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     127.586,
+     78.345
+    ]
+   }
+  }
+ ]
+}

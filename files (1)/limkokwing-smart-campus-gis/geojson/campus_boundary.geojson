@@ -1,0 +1,74 @@
+{
+ "type": "FeatureCollection",
+ "name": "campus_boundary",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "boundary_id": "BND-001",
+    "name": "Campus site (visual extent)",
+    "area_m2_approx": 5003.24,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Drawn along visible site edges (road edge, fence line, green-field diagonal). The source has no explicit boundary line."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       88.276,
+       99.862
+      ],
+      [
+       131.724,
+       99.862
+      ],
+      [
+       137.379,
+       52.966
+      ],
+      [
+       82.759,
+       36.966
+      ],
+      [
+       41.379,
+       29.241
+      ],
+      [
+       11.31,
+       22.345
+      ],
+      [
+       11.724,
+       36.69
+      ],
+      [
+       81.379,
+       83.586
+      ],
+      [
+       88.276,
+       99.862
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}
