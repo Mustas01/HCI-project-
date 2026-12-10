@@ -1,0 +1,275 @@
+{
+ "type": "FeatureCollection",
+ "name": "site_areas",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "AREA-PARK-SW",
+    "area_type": "parking",
+    "area_name": "Parking area (south-west, unlabelled on map)",
+    "area_m2_approx": 284.69,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Legend lists '6 - Parking Area' but the numeral 6 on the map sits on the green field to the west of Block E, not on this paved parking lot."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       37.517,
+       41.103
+      ],
+      [
+       38.345,
+       36.69
+      ],
+      [
+       32.414,
+       29.517
+      ],
+      [
+       15.448,
+       24.552
+      ],
+      [
+       11.586,
+       25.379
+      ],
+      [
+       12.414,
+       36.828
+      ],
+      [
+       37.517,
+       41.103
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "AREA-PARK-NE",
+    "area_type": "parking",
+    "area_name": "Parking area (north-east)",
+    "area_m2_approx": 143.21,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Hatched grey area with bay markings; no label."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       130.483,
+       98.759
+      ],
+      [
+       131.034,
+       89.793
+      ],
+      [
+       121.379,
+       89.379
+      ],
+      [
+       114.207,
+       91.586
+      ],
+      [
+       114.207,
+       98.483
+      ],
+      [
+       130.483,
+       98.759
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "AREA-VOLLEY",
+    "area_type": "sports",
+    "area_name": "Volleyball court (numeral 7)",
+    "area_m2_approx": 44.46,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "notes": "Legend '7 - Volleyball Court'."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       48.0,
+       44.966
+      ],
+      [
+       48.552,
+       38.759
+      ],
+      [
+       41.379,
+       38.069
+      ],
+      [
+       40.69,
+       44.0
+      ],
+      [
+       48.0,
+       44.966
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "AREA-FIELD-W",
+    "area_type": "open_space",
+    "area_name": "West green field (numeral 6 located here)",
+    "area_m2_approx": 350.65,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Open green space; the numeral 6 is printed here."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       45.517,
+       54.345
+      ],
+      [
+       48.5867906988346,
+       55.761773802339675
+      ],
+      [
+       52.414,
+       38.483
+      ],
+      [
+       41.379,
+       38.069
+      ],
+      [
+       27.586,
+       36.414
+      ],
+      [
+       24.828,
+       47.448
+      ],
+      [
+       45.517,
+       54.345
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "area_id": "AREA-GARDEN",
+    "area_type": "open_space",
+    "area_name": "Central garden / courtyard north of large building",
+    "area_m2_approx": 355.3,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Landscaped open space with lawn, trees and paved plaza."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       111.034,
+       86.759
+      ],
+      [
+       128.276,
+       79.172
+      ],
+      [
+       128.04246252628698,
+       77.30471559061631
+      ],
+      [
+       127.724,
+       77.241
+      ],
+      [
+       127.80680533668487,
+       75.42048267027599
+      ],
+      [
+       127.586,
+       73.655
+      ],
+      [
+       104.828,
+       71.172
+      ],
+      [
+       103.10513699846672,
+       71.97597497727423
+      ],
+      [
+       102.759,
+       76.138
+      ],
+      [
+       96.828,
+       75.31
+      ],
+      [
+       96.87832685320835,
+       74.88171939257002
+      ],
+      [
+       96.552,
+       75.034
+      ],
+      [
+       95.172,
+       84.0
+      ],
+      [
+       111.034,
+       86.759
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,223 @@
+{
+ "type": "FeatureCollection",
+ "name": "network_edges",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": "Preliminary pedestrian network. Connectivity and walkability unverified."
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "edge_id": "E-001",
+    "from_node": "N01",
+    "to_node": "N02",
+    "route_type": "pedestrian",
+    "length_m_approx": 12.43,
+    "directed": "no (bidirectional)",
+    "access_restriction": "none_known",
+    "surface": "unknown",
+    "step_free": "unknown",
+    "source_path_id": "PATH-001",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Length calculated from digitized geometry at provisional 0.138 m/px; not field measured."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      88.276,
+      95.448
+     ],
+     [
+      88.966,
+      83.034
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "edge_id": "E-002",
+    "from_node": "N02",
+    "to_node": "N03",
+    "route_type": "pedestrian",
+    "length_m_approx": 16.97,
+    "directed": "no (bidirectional)",
+    "access_restriction": "none_known",
+    "surface": "unknown",
+    "step_free": "unknown",
+    "source_path_id": "PATH-002",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Length calculated from digitized geometry at provisional 0.138 m/px; not field measured."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      88.966,
+      83.034
+     ],
+     [
+      89.103,
+      66.069
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "edge_id": "E-003",
+    "from_node": "N03",
+    "to_node": "N04",
+    "route_type": "pedestrian",
+    "length_m_approx": 23.3,
+    "directed": "no (bidirectional)",
+    "access_restriction": "none_known",
+    "surface": "unknown",
+    "step_free": "unknown",
+    "source_path_id": "PATH-003",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Length calculated from digitized geometry at provisional 0.138 m/px; not field measured."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      89.103,
+      66.069
+     ],
+     [
+      86.621,
+      42.897
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "edge_id": "E-004",
+    "from_node": "N05",
+    "to_node": "N04",
+    "route_type": "pedestrian",
+    "length_m_approx": 33.82,
+    "directed": "no (bidirectional)",
+    "access_restriction": "none_known",
+    "surface": "unknown",
+    "step_free": "unknown",
+    "source_path_id": "PATH-004",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Length calculated from digitized geometry at provisional 0.138 m/px; not field measured."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      53.793,
+      34.759
+     ],
+     [
+      86.621,
+      42.897
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "edge_id": "E-005",
+    "from_node": "N02",
+    "to_node": "N06",
+    "route_type": "pedestrian",
+    "length_m_approx": 22.87,
+    "directed": "no (bidirectional)",
+    "access_restriction": "none_known",
+    "surface": "unknown",
+    "step_free": "unknown",
+    "source_path_id": "PATH-005",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Length calculated from digitized geometry at provisional 0.138 m/px; not field measured."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      88.966,
+      83.034
+     ],
+     [
+      96.552,
+      83.586
+     ],
+     [
+      105.517,
+      79.862
+     ],
+     [
+      111.034,
+      80.552
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "edge_id": "E-006",
+    "from_node": "N06",
+    "to_node": "N07",
+    "route_type": "pedestrian",
+    "length_m_approx": 16.71,
+    "directed": "no (bidirectional)",
+    "access_restriction": "none_known",
+    "surface": "unknown",
+    "step_free": "unknown",
+    "source_path_id": "PATH-006",
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Length calculated from digitized geometry at provisional 0.138 m/px; not field measured."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      111.034,
+      80.552
+     ],
+     [
+      121.379,
+      78.897
+     ],
+     [
+      127.586,
+      78.345
+     ]
+    ]
+   }
+  }
+ ]
+}

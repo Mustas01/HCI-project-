@@ -1,0 +1,95 @@
+{
+ "type": "FeatureCollection",
+ "name": "outdoor_roads",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "road_id": "ROAD-001",
+    "road_name": "Regent Road / Hill Station Road",
+    "road_class": "primary",
+    "vehicle_access": "yes",
+    "pedestrian_access": "unknown",
+    "length_m_approx": 139.82,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Centre line drawn through visible road band; lane layout not digitized."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      2.759,
+      13.655
+     ],
+     [
+      41.379,
+      21.931
+     ],
+     [
+      77.931,
+      29.241
+     ],
+     [
+      110.345,
+      36.138
+     ],
+     [
+      139.31,
+      43.586
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "road_id": "ROAD-002",
+    "road_name": "East access road (unnamed)",
+    "road_class": "secondary",
+    "vehicle_access": "yes",
+    "pedestrian_access": "unknown",
+    "length_m_approx": 54.07,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Centre line drawn through visible road band; lane layout not digitized."
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      133.793,
+      98.483
+     ],
+     [
+      136.414,
+      77.793
+     ],
+     [
+      137.793,
+      57.103
+     ],
+     [
+      139.034,
+      44.69
+     ]
+    ]
+   }
+  }
+ ]
+}

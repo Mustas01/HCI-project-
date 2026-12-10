@@ -1,0 +1,82 @@
+feature_id,layer,feature_type,name,label_on_source,geometry_type,source_kind,located_on_map,building_id,confidence,verification_status,notes
+BND-001,campus_boundary,campus_boundary,Campus site (visual extent),,Polygon,map,yes,,low,unverified,"Drawn along visible site edges (road edge, fence line, green-field diagonal). The source has no explicit boundary line."
+BLD-A,buildings,building,Block A,Block A,Polygon,map,yes,BLD-A,medium,unverified,Eastern segment of the large south-east building. Division from Block B inferred from faint line + label.
+BLD-B,buildings,building,Block B,Block B,Polygon,map,yes,BLD-B,medium,unverified,Middle segment of the large south-east building.
+BLD-C-S,buildings,building,"Block C (south-east building, western segment)","Block C (south-east building, western segment)",Polygon,map,yes,BLD-C-S,medium,unverified,Second structure labelled 'Block C'. Distinct from the standalone Block C at the north of the site.
+BLD-C-N,buildings,building,Block C (north building),Block C (north building),Polygon,map,yes,BLD-C-N,high,unverified,Standalone building at north of site labelled 'Block C'.
+BLD-D,buildings,building,Block D,Block D,Polygon,map,yes,BLD-D,high,unverified,
+BLD-E-NE,buildings,building,Block E (north-east building),Block E (north-east building),Polygon,map,yes,BLD-E-NE,high,unverified,One of two structures labelled 'Block E'.
+BLD-E-W,buildings,building,Block E (west building),Block E (west building),Polygon,map,yes,BLD-E-W,high,unverified,Second structure labelled 'Block E' (long north-south building).
+BLD-U01,buildings,building,Unlabelled structure (north-west of Block C north),,Polygon,map,yes,BLD-U01,low,unverified,No label on source.
+BLD-U02,buildings,building,"Unlabelled structure (courtyard, south of Block C north)",,Polygon,map,yes,BLD-U02,medium,unverified,No label on source.
+BLD-U03,buildings,building,Unlabelled structure (north of volleyball court),,Polygon,map,yes,BLD-U03,medium,unverified,No label on source.
+BLD-U04,buildings,building,Unlabelled structure (west lawn),,Polygon,map,yes,BLD-U04,medium,unverified,No label on source.
+BLD-U05,buildings,building,Unlabelled structure (north-east),,Polygon,map,yes,BLD-U05,medium,unverified,No label on source.
+BLD-U06,buildings,building,Unlabelled structure (east side),,Polygon,map,yes,BLD-U06,medium,unverified,No label on source.
+BLD-U07,buildings,building,Unlabelled small structure (south-east corner),,Polygon,map,yes,BLD-U07,low,unverified,No label on source. Location might correspond to a legend item such as Guard House; NOT assumed.
+AREA-PARK-SW,site_areas,parking,"Parking area (south-west, unlabelled on map)",,Polygon,map,yes,,medium,unverified,"Legend lists '6 - Parking Area' but the numeral 6 on the map sits on the green field to the west of Block E, not on this paved parking lot."
+AREA-PARK-NE,site_areas,parking,Parking area (north-east),,Polygon,map,yes,,low,unverified,Hatched grey area with bay markings; no label.
+AREA-VOLLEY,site_areas,sports,Volleyball court (numeral 7),,Polygon,map,yes,,high,unverified,Legend '7 - Volleyball Court'.
+AREA-FIELD-W,site_areas,open_space,West green field (numeral 6 located here),,Polygon,map,yes,,low,unverified,Open green space; the numeral 6 is printed here.
+AREA-GARDEN,site_areas,open_space,Central garden / courtyard north of large building,,Polygon,map,yes,,low,unverified,"Landscaped open space with lawn, trees and paved plaza."
+ROAD-001,outdoor_roads,road,Regent Road / Hill Station Road,Regent Road / Hill Station Road,LineString,map,yes,,medium,unverified,Centre line only.
+ROAD-002,outdoor_roads,road,East access road (unnamed),,LineString,map,yes,,low,unverified,Centre line only.
+PATH-001,outdoor_pathways,pedestrian_path,West promenade (north),,LineString,map,yes,,medium,unverified,Light paved strip along west side of north-south spine.
+PATH-002,outdoor_pathways,pedestrian_path,West promenade (middle),,LineString,map,yes,,medium,unverified,
+PATH-003,outdoor_pathways,pedestrian_path,West promenade (south),,LineString,map,yes,,medium,unverified,Paved strip between Block D and the large building.
+PATH-004,outdoor_pathways,pedestrian_path,Front sidewalk (Regent Road side),,LineString,map,yes,,medium,unverified,Pavement with bollards along Regent Road frontage.
+PATH-005,outdoor_pathways,pedestrian_path,Garden link (west to plaza),,LineString,map,yes,,low,unverified,Light-grey garden path; continuity inferred from lawn outlines.
+PATH-006,outdoor_pathways,pedestrian_path,Plaza to east strip,,LineString,map,yes,,low,unverified,Orange/tan paving; continuity inferred.
+INT-01,intersections,network_node,N01,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+INT-02,intersections,network_node,N02,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+INT-03,intersections,network_node,N03,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+INT-04,intersections,network_node,N04,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+INT-05,intersections,network_node,N05,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+INT-06,intersections,network_node,N06,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+INT-07,intersections,network_node,N07,,Point,derived,yes,,medium,unverified,Derived from path geometry.
+FAC-002,facilities,site_facility,Printing Shop,2,Point,map,yes,,medium,unverified,Numeral 2 printed on a small box north of the large building.
+FAC-003,facilities,site_facility,Students Toilet,3,Point,map,yes,,medium,unverified,Numeral 3 printed on a small box north of the large building.
+FAC-006,facilities,site_facility,Parking Area (numeral location),6,Point,map,yes,,low,unverified,"Numeral sits on the west green field, not on the parking lot. See validation report."
+FAC-007,facilities,site_facility,Volleyball Court,7,Point,map,yes,,high,unverified,Numeral 7 printed on the court.
+LEG-001,legend_items,legend_entry,RECEPTION / REDISTRY,RECEPTION / REDISTRY,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-002,legend_items,legend_entry,BURSARY / FINANCE,BURSARY / FINANCE,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-003,legend_items,legend_entry,STAFF ROOM 1,STAFF ROOM 1,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-004,legend_items,legend_entry,MEETING ROOM,MEETING ROOM,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-005,legend_items,legend_entry,STUDIO 1,STUDIO 1,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-006,legend_items,legend_entry,STUDIO 2,STUDIO 2,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-007,legend_items,legend_entry,STUDIO 3,STUDIO 3,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-008,legend_items,legend_entry,STUDIO 4,STUDIO 4,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-009,legend_items,legend_entry,LECTURE ROOM 1,LECTURE ROOM 1,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-010,legend_items,legend_entry,LECTURE ROOM 2,LECTURE ROOM 2,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-011,legend_items,legend_entry,LECTURE ROOM 3,LECTURE ROOM 3,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-012,legend_items,legend_entry,LECTURE ROOM 4,LECTURE ROOM 4,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-013,legend_items,legend_entry,LECTURE ROOM 6,LECTURE ROOM 6,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-014,legend_items,legend_entry,LECTURE ROOM 7,LECTURE ROOM 7,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-015,legend_items,legend_entry,LECTURE ROOM 8,LECTURE ROOM 8,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-016,legend_items,legend_entry,LECTURE ROOM 9,LECTURE ROOM 9,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-017,legend_items,legend_entry,LECTURE ROOM 10,LECTURE ROOM 10,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-018,legend_items,legend_entry,LECTURE ROOM 11,LECTURE ROOM 11,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-019,legend_items,legend_entry,LIBRARY,LIBRARY,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-020,legend_items,legend_entry,B-LIBRARY,B-LIBRARY,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-021,legend_items,legend_entry,STAFF ROOM 2,STAFF ROOM 2,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-022,legend_items,legend_entry,STUDENT SERVICES,STUDENT SERVICES,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-023,legend_items,legend_entry,AMPHITHEATRE 1,AMPHITHEATRE 1,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-024,legend_items,legend_entry,STUDIO 5,STUDIO 5,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-025,legend_items,legend_entry,STUDIO 6,STUDIO 6,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-026,legend_items,legend_entry,STUDIO 7,STUDIO 7,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-027,legend_items,legend_entry,STUDIO 8,STUDIO 8,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-028,legend_items,legend_entry,MULTIMEDIA LAB 1,MULTIMEDIA LAB 1,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-029,legend_items,legend_entry,MULTIMEDIA LAB 2,MULTIMEDIA LAB 2,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-030,legend_items,legend_entry,MULTIMEDIA LAB 3,MULTIMEDIA LAB 3,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-031,legend_items,legend_entry,MULTIMEDIA LAB 4,MULTIMEDIA LAB 4,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-032,legend_items,legend_entry,MULTIMEDIA LAB 5,MULTIMEDIA LAB 5,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-033,legend_items,legend_entry,AMPHITHEATRE 2,AMPHITHEATRE 2,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-034,legend_items,legend_entry,REGISTRY,REGISTRY,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-035,legend_items,legend_entry,1 - STAFF TOILET,1 - STAFF TOILET,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-036,legend_items,legend_entry,2 - PRINTING SHOP,2 - PRINTING SHOP,,legend,yes,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-037,legend_items,legend_entry,3 - STUDENTS TOILET,3 - STUDENTS TOILET,,legend,yes,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-038,legend_items,legend_entry,4 - STUDIOS,4 - STUDIOS,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-039,legend_items,legend_entry,5 - GENERATOR HOUSE,5 - GENERATOR HOUSE,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-040,legend_items,legend_entry,6 - PARKING AREA,6 - PARKING AREA,,legend,yes,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-041,legend_items,legend_entry,7 - VOLLEYBALL COURT,7 - VOLLEYBALL COURT,,legend,yes,,n/a,unverified,Listed in the legend only; map position and containing block unknown.
+LEG-042,legend_items,legend_entry,8 - GUARD HOUSE,8 - GUARD HOUSE,,legend,no,,n/a,unverified,Listed in the legend only; map position and containing block unknown.

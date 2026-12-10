@@ -1,0 +1,7 @@
+edge_id,from_node,to_node,route_type,length_m_approx,directed,access_restriction,surface,step_free,source_path_id,geometry_source,verification_status,confidence,notes
+E-001,N01,N02,pedestrian,12.43,no (bidirectional),none_known,unknown,unknown,PATH-001,digitized_from_image,unverified,medium,Length calculated from digitized geometry at provisional 0.138 m/px; not field measured.
+E-002,N02,N03,pedestrian,16.97,no (bidirectional),none_known,unknown,unknown,PATH-002,digitized_from_image,unverified,medium,Length calculated from digitized geometry at provisional 0.138 m/px; not field measured.
+E-003,N03,N04,pedestrian,23.3,no (bidirectional),none_known,unknown,unknown,PATH-003,digitized_from_image,unverified,medium,Length calculated from digitized geometry at provisional 0.138 m/px; not field measured.
+E-004,N05,N04,pedestrian,33.82,no (bidirectional),none_known,unknown,unknown,PATH-004,digitized_from_image,unverified,medium,Length calculated from digitized geometry at provisional 0.138 m/px; not field measured.
+E-005,N02,N06,pedestrian,22.87,no (bidirectional),none_known,unknown,unknown,PATH-005,digitized_from_image,unverified,low,Length calculated from digitized geometry at provisional 0.138 m/px; not field measured.
+E-006,N06,N07,pedestrian,16.71,no (bidirectional),none_known,unknown,unknown,PATH-006,digitized_from_image,unverified,low,Length calculated from digitized geometry at provisional 0.138 m/px; not field measured.

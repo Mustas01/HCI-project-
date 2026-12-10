@@ -1,0 +1,8 @@
+node_id,node_type,degree,local_x,local_y
+N01,endpoint,1,88.276,95.448
+N02,junction,3,88.966,83.034
+N03,bend,2,89.103,66.069
+N04,bend,2,86.621,42.897
+N05,endpoint,1,53.793,34.759
+N06,bend,2,111.034,80.552
+N07,endpoint,1,127.586,78.345

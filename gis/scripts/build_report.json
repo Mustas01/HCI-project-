@@ -1,0 +1,87 @@
+{
+ "scale_m_per_px": 0.13793103448275862,
+ "image_px": [
+  1152,
+  864
+ ],
+ "layer_counts": {
+  "campus_boundary": 1,
+  "buildings": 14,
+  "facilities": 4,
+  "indoor_rooms": 0,
+  "indoor_corridors": 0,
+  "entrances": 0,
+  "outdoor_pathways": 6,
+  "intersections": 7,
+  "stairs_and_ramps": 0,
+  "restricted_areas": 0,
+  "qr_checkpoints": 6,
+  "outdoor_roads": 2,
+  "site_areas": 5,
+  "network_nodes": 7,
+  "network_edges": 6
+ },
+ "checks": {
+  "all_geometries_valid": true,
+  "duplicate_ids_in_inventory": 0,
+  "building_overlaps_m2": [],
+  "buildings_outside_boundary": [],
+  "paths_crossing_buildings": [],
+  "edges_not_snapped_to_nodes": [],
+  "connected_components": [
+   [
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07"
+   ]
+  ],
+  "isolated_nodes": [],
+  "path_crossings_without_node": [],
+  "building_areas_m2": {
+   "BLD-A": 129.95,
+   "BLD-B": 247.47,
+   "BLD-C-S": 236.32,
+   "BLD-C-N": 186.35,
+   "BLD-D": 179.16,
+   "BLD-E-NE": 178.41,
+   "BLD-E-W": 144.65,
+   "BLD-U01": 24.11,
+   "BLD-U02": 28.63,
+   "BLD-U03": 28.23,
+   "BLD-U04": 17.12,
+   "BLD-U05": 14.86,
+   "BLD-U06": 8.45,
+   "BLD-U07": 5.18
+  },
+  "path_lengths_m": {
+   "PATH-001": 12.43,
+   "PATH-002": 16.97,
+   "PATH-003": 23.3,
+   "PATH-004": 33.82,
+   "PATH-005": 22.87,
+   "PATH-006": 16.71
+  },
+  "routing_smoke_test": {
+   "from": "N05",
+   "to": "N07",
+   "dijkstra_path": [
+    "N05",
+    "N04",
+    "N03",
+    "N02",
+    "N06",
+    "N07"
+   ],
+   "length_m_approx": 113.67,
+   "astar_matches": true
+  },
+  "legend_items": 42,
+  "qr_proposed": 6,
+  "control_point_candidates": 29,
+  "inventory_rows": 81
+ }
+}

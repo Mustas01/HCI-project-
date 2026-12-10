@@ -1,0 +1,123 @@
+{
+ "type": "FeatureCollection",
+ "name": "facilities",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "facility_id": "FAC-002",
+    "legend_no": "2",
+    "facility_name": "Printing Shop",
+    "facility_type": "site_facility",
+    "building_id": null,
+    "floor_number": null,
+    "local_x": 93.241,
+    "local_y": 68.138,
+    "latitude": null,
+    "longitude": null,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Numeral 2 printed on a small box north of the large building."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     93.241,
+     68.138
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "facility_id": "FAC-003",
+    "legend_no": "3",
+    "facility_name": "Students Toilet",
+    "facility_type": "site_facility",
+    "building_id": null,
+    "floor_number": null,
+    "local_x": 96.828,
+    "local_y": 68.966,
+    "latitude": null,
+    "longitude": null,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Numeral 3 printed on a small box north of the large building."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     96.828,
+     68.966
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "facility_id": "FAC-006",
+    "legend_no": "6",
+    "facility_name": "Parking Area (numeral location)",
+    "facility_type": "site_facility",
+    "building_id": null,
+    "floor_number": null,
+    "local_x": 42.897,
+    "local_y": 48.552,
+    "latitude": null,
+    "longitude": null,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "Numeral sits on the west green field, not on the parking lot. See validation report."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     42.897,
+     48.552
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "facility_id": "FAC-007",
+    "legend_no": "7",
+    "facility_name": "Volleyball Court",
+    "facility_type": "site_facility",
+    "building_id": null,
+    "floor_number": null,
+    "local_x": 44.414,
+    "local_y": 41.241,
+    "latitude": null,
+    "longitude": null,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "notes": "Numeral 7 printed on the court."
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     44.414,
+     41.241
+    ]
+   }
+  }
+ ]
+}

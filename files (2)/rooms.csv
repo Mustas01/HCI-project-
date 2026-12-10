@@ -1,0 +1,37 @@
+room_id,building_id,room_name,floor
+R001,BLK-A,Innovation Hub,ground
+R002,BLK-A,Multipurpose Studio,ground
+R003,BLK-A,Bank,ground
+R004,BLK-A,Gallery,unspecified
+R005,BLK-A,Finance Department,unspecified
+R006,BLK-A,Admin Office,unspecified
+R007,BLK-A,Studio 1,top
+R008,BLK-A,Studio 2,top
+R009,BLK-B,Staff Room 1,ground
+R010,BLK-B,Hardware Lab,ground
+R011,BLK-B,Amphitheatre 1,ground
+R012,BLK-B,Studio 3,top
+R013,BLK-B,Studio 4,top
+R014,BLK-C,Computer Lab 1,ground
+R015,BLK-C,Computer Lab 2,ground
+R016,BLK-C,Amphitheatre 2,ground
+R017,BLK-C,Computer Lab 3,top
+R018,BLK-C,Computer Lab 4,top
+R019,BLK-D,Classroom 1,ground
+R020,BLK-D,Classroom 2,ground
+R021,BLK-D,Classroom 3,ground
+R022,BLK-D,Classroom 4,ground
+R023,BLK-D,Classroom 5,ground
+R024,BLK-D,Classroom 6,ground
+R025,BLK-E,Library,unspecified
+R026,BLK-E,E-Library,unspecified
+R027,BLK-F,Classroom 7,ground
+R028,BLK-F,Classroom 8,ground
+R029,BLK-F,Classroom 9,ground
+R030,BLK-F,Classroom 10,ground
+R031,BLK-F,Classroom 11,ground
+R032,BLK-F,Staff Room 2,unspecified
+R033,BLK-F,SSD Department,unspecified
+R034,BLK-CAN,Studio 5,unspecified
+R035,BLK-CAN-PRT,Printing Shop,unspecified
+R036,BLK-CAN-CNT,Canteen,unspecified

@@ -1,0 +1,635 @@
+{
+ "type": "FeatureCollection",
+ "name": "buildings",
+ "crs": {
+  "type": "name",
+  "properties": {
+   "name": "LOCAL_DRAWING_METRES"
+  }
+ },
+ "metadata": {
+  "coordinate_system": "Local drawing metres: x = east, y = north, origin at bottom-left corner of source image. NOT geographic coordinates and NOT WGS 84.",
+  "scale": "0.1379 m per source pixel (provisional, from the 0-20 m scale bar)",
+  "georeferenced": false,
+  "verification_status": "unverified",
+  "note": ""
+ },
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-A",
+    "building_code": "A",
+    "building_name": "Block A",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block A",
+    "area_m2_approx": 129.95,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Eastern segment of the large south-east building. Division from Block B inferred from faint line + label. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       120.276,
+       71.724
+      ],
+      [
+       132.0,
+       68.966
+      ],
+      [
+       133.241,
+       58.207
+      ],
+      [
+       124.414,
+       56.828
+      ],
+      [
+       120.276,
+       71.724
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-B",
+    "building_code": "B",
+    "building_name": "Block B",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block B",
+    "area_m2_approx": 247.47,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Middle segment of the large south-east building. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       104.138,
+       68.69
+      ],
+      [
+       120.276,
+       71.724
+      ],
+      [
+       124.414,
+       56.828
+      ],
+      [
+       108.966,
+       53.931
+      ],
+      [
+       104.138,
+       68.69
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-C-S",
+    "building_code": "C",
+    "building_name": "Block C (south-east building, western segment)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block C (south-east building, western segment)",
+    "area_m2_approx": 236.32,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "Second structure labelled 'Block C'. Distinct from the standalone Block C at the north of the site. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       89.931,
+       66.069
+      ],
+      [
+       104.138,
+       68.69
+      ],
+      [
+       108.966,
+       53.931
+      ],
+      [
+       93.103,
+       50.897
+      ],
+      [
+       89.931,
+       66.069
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-C-N",
+    "building_code": "C",
+    "building_name": "Block C (north building)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block C (north building)",
+    "area_m2_approx": 186.35,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "notes": "Standalone building at north of site labelled 'Block C'. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       93.379,
+       94.897
+      ],
+      [
+       111.034,
+       98.483
+      ],
+      [
+       113.103,
+       88.552
+      ],
+      [
+       95.172,
+       84.69
+      ],
+      [
+       93.379,
+       94.897
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-D",
+    "building_code": "D",
+    "building_name": "Block D",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block D",
+    "area_m2_approx": 179.16,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "notes": "Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       58.897,
+       47.724
+      ],
+      [
+       80.414,
+       53.379
+      ],
+      [
+       84.414,
+       46.483
+      ],
+      [
+       61.103,
+       40.276
+      ],
+      [
+       58.897,
+       47.724
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-E-NE",
+    "building_code": "E",
+    "building_name": "Block E (north-east building)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block E (north-east building)",
+    "area_m2_approx": 178.41,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "notes": "One of two structures labelled 'Block E'. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       55.448,
+       60.69
+      ],
+      [
+       79.172,
+       66.759
+      ],
+      [
+       81.241,
+       59.586
+      ],
+      [
+       58.897,
+       53.793
+      ],
+      [
+       55.448,
+       60.69
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-E-W",
+    "building_code": "E",
+    "building_name": "Block E (west building)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": "Block E (west building)",
+    "area_m2_approx": 144.65,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "high",
+    "notes": "Second structure labelled 'Block E' (long north-south building). Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       47.862,
+       59.034
+      ],
+      [
+       54.483,
+       60.414
+      ],
+      [
+       59.31,
+       40.552
+      ],
+      [
+       52.414,
+       38.483
+      ],
+      [
+       47.862,
+       59.034
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U01",
+    "building_code": null,
+    "building_name": "Unlabelled structure (north-west of Block C north)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 24.11,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "No label on source. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       89.655,
+       91.172
+      ],
+      [
+       93.241,
+       92.0
+      ],
+      [
+       94.897,
+       85.655
+      ],
+      [
+       91.448,
+       84.69
+      ],
+      [
+       89.655,
+       91.172
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U02",
+    "building_code": null,
+    "building_name": "Unlabelled structure (courtyard, south of Block C north)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 28.63,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "No label on source. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       96.828,
+       75.31
+      ],
+      [
+       102.759,
+       76.138
+      ],
+      [
+       103.172,
+       71.172
+      ],
+      [
+       97.379,
+       70.621
+      ],
+      [
+       96.828,
+       75.31
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U03",
+    "building_code": null,
+    "building_name": "Unlabelled structure (north of volleyball court)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 28.23,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "No label on source. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       73.103,
+       77.379
+      ],
+      [
+       76.69,
+       78.207
+      ],
+      [
+       79.034,
+       71.448
+      ],
+      [
+       75.31,
+       70.069
+      ],
+      [
+       73.103,
+       77.379
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U04",
+    "building_code": null,
+    "building_name": "Unlabelled structure (west lawn)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 17.12,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "No label on source. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       60.138,
+       69.241
+      ],
+      [
+       65.931,
+       68.414
+      ],
+      [
+       65.655,
+       65.379
+      ],
+      [
+       60.414,
+       66.069
+      ],
+      [
+       60.138,
+       69.241
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U05",
+    "building_code": null,
+    "building_name": "Unlabelled structure (north-east)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 14.86,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "No label on source. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       125.931,
+       87.172
+      ],
+      [
+       129.103,
+       88.0
+      ],
+      [
+       129.793,
+       83.586
+      ],
+      [
+       126.759,
+       82.483
+      ],
+      [
+       125.931,
+       87.172
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U06",
+    "building_code": null,
+    "building_name": "Unlabelled structure (east side)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 8.45,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "medium",
+    "notes": "No label on source. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       127.724,
+       77.241
+      ],
+      [
+       130.483,
+       77.793
+      ],
+      [
+       130.621,
+       74.759
+      ],
+      [
+       127.862,
+       74.207
+      ],
+      [
+       127.724,
+       77.241
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "building_id": "BLD-U07",
+    "building_code": null,
+    "building_name": "Unlabelled small structure (south-east corner)",
+    "building_type": "unclassified",
+    "number_of_floors": null,
+    "accessibility": "unknown",
+    "label_on_source": null,
+    "area_m2_approx": 5.18,
+    "geometry_source": "digitized_from_image",
+    "verification_status": "unverified",
+    "confidence": "low",
+    "notes": "No label on source. Location might correspond to a legend item such as Guard House; NOT assumed. Floors, use and accessibility not shown on the site layout."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       134.621,
+       57.655
+      ],
+      [
+       136.69,
+       57.931
+      ],
+      [
+       136.828,
+       55.448
+      ],
+      [
+       134.759,
+       55.172
+      ],
+      [
+       134.621,
+       57.655
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

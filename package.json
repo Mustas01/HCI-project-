@@ -1,0 +1,16 @@
+{
+  "name": "limkokwing-smart-campus",
+  "private": true,
+  "packageManager": "npm@11.9.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test:locating": "npm --workspace @lku/locating-engine test",
+    "typecheck:locating": "npm --workspace @lku/locating-engine run typecheck",
+    "test:admin": "npm --workspace @lku/admin test",
+    "typecheck:admin": "npm --workspace @lku/admin run typecheck",
+    "build:admin": "npm --workspace @lku/admin run build"
+  }
+}
