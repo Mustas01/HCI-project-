@@ -26,3 +26,17 @@
   and stop decision.
 - **Status:** Phase 1 georeferencing and dependent Phase 2 app integration
   remain blocked pending improved control geometry or drawing corrections.
+
+## 2026-12-10 - Independent shape audit and multifeature refit
+
+- **GIS/data:** compared Block B and D side lengths without corner labels,
+  checked long-edge bearings, and evaluated the south-east mass, parking,
+  duplicated Block C/E candidates, and roof-versus-ground uncertainty.
+- **Refit:** the 16-point four-feature diagnostic had RMSE 18.23 m and max
+  residual 36.48 m. Removing all 10 points over 5 m left only two candidate
+  features; that fit's scale (1.28923) is 17.0% from the independent
+  B-to-D center-distance ratio (1.1020).
+- **Decision:** no transform or derived GIS was used. The C/E identity
+  conflicts, scale variation, absent volleyball geometry, and unsupported
+  parking/large-building corner matches are documented in
+  `DATA_MATCH_REPORT.md`; Phase 2 remains blocked.

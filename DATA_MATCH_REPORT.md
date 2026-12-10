@@ -1,18 +1,21 @@
 # Real-data match and georeferencing report
 
-**Status:** blocked at the Phase 1 georeferencing gate; Phase 2 was not started.
+**Status:** blocked at the Phase 1 georeferencing gate; no accepted transform or Phase 2 app integration.
 **Branch:** `merge/real-data`
 **Sources:** `actual real data/campus.gpkg` (primary), the two accompanying
 GeoJSON files (cross-check), `rooms.csv`, and the existing `gis/` starter.
 
 ## Stop condition
 
-The required `gis/scripts/georeference_vectors.py` run used eight estimated
-roof-outline corner candidates from the uniquely named Block B and Block D
-features. The fitted scale is **1.18668**, an **18.7%** difference from 1.0;
-rotation is **-44.583 degrees**; RMSE is **5.53 m**; and the maximum residual
-is **9.79 m**. Three of eight point residuals exceed 5 m. Both approved
-georeferencing limits fail.
+Independent side lengths and center separations do not support one campus-wide
+similarity scale. A four-feature candidate fit returned scale **1.11413**,
+rotation **-45.225 degrees**, RMSE **18.23 m**, and maximum residual
+**36.48 m**. After excluding all points over 5 m, the script returned scale
+**1.28923**, rotation **-46.939 degrees**, RMSE **3.36 m**, and maximum
+residual **4.53 m**. That filtered fit is **17.0%** above the independent
+Block B–D centroid-separation scale (**1.1020**) and retains points from only
+two candidate features. It fails the independent-scale and four-feature
+coverage requirements.
 
 This is not a usable campus transform. These are imagery-derived candidates,
 not surveyed ground corners. The script exited successfully as a computation,
@@ -28,7 +31,163 @@ make it spatially consistent with the supplied real-coordinate data. Surveyed
 control points and/or correction of the drawing geometry are needed before
 this merge can safely proceed.
 
-## Required repository-script control fit
+## Independent geometry diagnosis and multifeature refits
+
+### 1. Side lengths and independent scale
+
+The real GeoPackage is in EPSG:32628; the starter geometry is in local drawing
+metres. For rectangular candidates, outer rings were normalized to the same
+winding, then cyclic vertex shifts were scored using normalized side-length
+patterns and turn angles. No NE/NW/SE/SW corner labels were used.
+
+| Candidate side | Local length (m) | Real length (m) | Real/local |
+|---|---:|---:|---:|
+| Block B 1 | 15.717 | 15.377 | 0.9784 |
+| Block B 2 | 15.460 | 24.990 | 1.6164 |
+| Block B 3 | 16.421 | 15.932 | 0.9702 |
+| Block B 4 | 15.529 | 24.506 | 1.5781 |
+| Block D 1 | 24.123 | 39.337 | 1.6307 |
+| Block D 2 | 7.972 | 14.195 | 1.7806 |
+| Block D 3 | 22.248 | 38.068 | 1.7111 |
+| Block D 4 | 7.768 | 15.203 | 1.9571 |
+
+Block B's local sides are almost square, while its real outline alternates
+between approximately 15.4 m and 24.7 m sides. Its per-side ratios therefore
+split into about 0.97–0.98 and 1.58–1.62, rather than describing a uniform
+scale. Block D's ratios span 1.63–1.96. Their geometric-mean side scales are
+1.2474 and 1.7658 respectively, a 41.5% difference between features.
+Block B also has a competing cyclic pairing: it has a slightly lower
+side-length spread (0.2114 versus 0.2473) but a much worse turn-angle RMS
+(15.17 versus 3.02 degrees) and changes the inferred axis rotation by about
+97 degrees. The table uses the length-and-angle combined choice, but this
+near-square local outline does not define a robust unique corner pairing.
+
+The independent center-to-center distance between the exact-name Block B and
+Block D candidates is 50.767 m in the real data and 46.067 m in the drawing,
+giving a separate scale ratio of **1.1020**. It is not a substitute for
+well-distributed controls, but it is a useful independent comparison. The
+large differences between this value and the side-derived scales show that
+the local drawing is not consistently scaled.
+
+For the large south-east mass, the real `BLK-A` is a two-part MultiPolygon
+(component side counts 5 and 6; total area 903.128 m2 and perimeter
+174.929 m). The local `BLD-A + BLD-B + BLD-C-S` union is one 8-sided polygon
+(area 613.736 m2 and perimeter 110.044 m). The real/local area ratio is
+1.4715 (equivalent area-based linear ratio 1.2131); the perimeter ratio is
+1.5896. Real component side lengths are 22.866, 25.883, 22.604, 18.935,
+7.248 m and 12.895, 10.211, 16.103, 12.008, 7.102, 19.074 m; local union
+side lengths are 16.421, 12.044, 10.830, 8.934, 15.717, 16.151, 15.500,
+14.447 m. With different part counts and boundary segmentation there is no
+defensible one-to-one side pairing, so per-side ratios are not invented.
+
+The real parking polygon has 4 sides (62.305, 27.150, 51.712, 26.467 m).
+The local south-west parking outline has 6 sides and area 284.690 m2, versus
+1489.089 m2 in the real data; the north-east local parking candidate has 5
+sides. Neither local outline is a one-to-one shape match. The real source has
+no volleyball-court feature at all, so the local court cannot be a control.
+
+### 2. Independent rotation check
+
+Bearings below are axes (modulo 180 degrees), measured clockwise from north.
+Under the edge-length/angle pairing used for the four-feature trial,
+the real long sides of Block B differed from their paired local sides by
+45.25 and 46.36 degrees. Block D's two long sides differed by 43.72 and
+44.95 degrees. These two exact-name features therefore give a consistent
+rough rotation of about +45 degrees, but their scales and residuals do not
+support a valid transformation.
+
+`ROAD-001` has a local drawing bearing of 77.64 degrees. The real-data
+GeoPackage has only `buildings`, `site_polygons`, and `site_entrances`; it
+contains no road or road-centreline feature, so a Regent Road bearing
+comparison cannot be made without inventing a real-data line.
+
+### 3. Shape pairing and identity conflicts
+
+For the four-feature candidate diagnostic, the following point pairings
+were selected by cyclic edge-length/turn-angle alignment, not by compass
+corner names. Coordinates are local drawing metres and target UTM metres.
+The first-pass residuals are from the repository similarity script.
+
+| Candidate point | Local vertex (m) | Real vertex EPSG:32628 (m) | Residual (m) |
+|---|---:|---:|---:|
+| POS-B-01 | 108.966, 53.931 | 693927.939, 934615.000 | 4.47 |
+| POS-B-02 | 124.414, 56.828 | 693939.888, 934605.320 | 4.53 |
+| POS-B-03 | 120.276, 71.724 | 693952.278, 934627.022 | 3.30 |
+| POS-B-04 | 104.138, 68.690 | 693939.537, 934636.587 | 4.72 |
+| POS-D-01 | 61.103, 40.276 | 693914.475, 934638.410 | 36.48 |
+| POS-D-02 | 84.414, 46.483 | 693880.008, 934657.367 | 32.91 |
+| POS-D-03 | 80.414, 53.379 | 693873.016, 934645.013 | 31.61 |
+| POS-D-04 | 58.897, 47.724 | 693905.909, 934625.850 | 36.36 |
+| POS-C-S-01 | 93.103, 50.897 | 693912.559, 934623.845 | 5.74 |
+| POS-C-S-02 | 108.966, 53.931 | 693927.939, 934615.000 | 4.47 |
+| POS-C-S-03 | 104.138, 68.690 | 693939.537, 934636.587 | 4.72 |
+| POS-C-S-04 | 89.931, 66.069 | 693927.798, 934646.256 | 6.28 |
+| POS-E-W-01 | 52.414, 38.483 | 693860.336, 934653.285 | 10.42 |
+| POS-E-W-02 | 59.310, 40.552 | 693873.016, 934645.013 | 5.69 |
+| POS-E-W-03 | 54.483, 60.414 | 693888.938, 934677.051 | 9.48 |
+| POS-E-W-04 | 47.862, 59.034 | 693877.964, 934683.239 | 12.69 |
+
+The real data has one Block C and one Block E feature; the local drawing has
+two of each. By shape alone, `BLK-C` favors `BLD-C-N` over `BLD-C-S` (shape
+scores 0.1912 vs 0.3026), and `BLK-E` favors `BLD-E-W` over `BLD-E-NE` (0.1951
+vs 0.3113). But relative centroid distances to the exact-name B and D
+features tell a different story for C: the B–D distance ratio is 1.1020;
+`BLK-C` to B/D compared with `BLD-C-N` gives ratios 0.5229 and 0.6370,
+whereas `BLD-C-S` gives 1.0314 and 1.1412. Thus position strongly favors
+`BLD-C-S`, not the requested north building. The north candidate is not used.
+
+For E, `BLD-E-W` is the better shape candidate, but its relative-distance
+ratios to B/D are 1.2530 and 1.6407 (13.7% and 48.9% above the B–D scale).
+`BLD-E-NE` is worse. The single real Block E cannot validate both local
+structures. These are unresolved match candidates, not verified building
+links.
+
+The local validation report states that its building outlines follow roof
+outlines, with the drawn offset side face potentially placing ground corners
+1–2 m away. The real source is hand-digitized from Google satellite imagery
+and does not identify ground-corner survey points. Both sets are therefore
+imagery roof-outline estimates, not ground-surveyed control.
+
+### 4. Refits, residual exclusions, and stop decision
+
+An initial shape-only 16-point trial used `BLD-C-N` and `BLD-E-W`. It yielded
+scale 0.84065, rotation -57.499 degrees, RMSE 22.63 m, and maximum residual
+33.67 m; only one point was at or below 5 m. It was not accepted because the
+independent relative-position check contradicts the north Block C match. A
+script retry with that single passing point correctly stopped with “Need at
+least 4 control points ... found 1. Nothing written.”
+
+The revised four-feature candidate trial then used B, D,
+position-favored C-S, and shape-favored E-W. Its 16-point fit returned scale
+1.11413, rotation -45.225 degrees, RMSE 18.23 m, and maximum residual
+36.48 m. Although its scale is close to the B–D centroid-distance ratio, the
+large residuals reject the fit.
+
+The required >5 m residual screen excluded these 10 points from the
+diagnostic refit. The reason is the measured disagreement between their
+candidate geometry and the common transform; this is not evidence that the
+imagery points themselves are bad, and they remain listed above:
+
+| Excluded points | First-pass residuals (m) | Evidence / reason |
+|---|---|---|
+| POS-D-01 through POS-D-04 | 36.48, 32.91, 31.61, 36.36 | Block D per-side scales span 1.63–1.96; its corners do not agree with the common transform. |
+| POS-C-S-01, POS-C-S-04 | 5.74, 6.28 | The tentative C-S outline has inconsistent per-side ratios (1.05–1.75); identity is not verified. |
+| POS-E-W-01 through POS-E-W-04 | 10.42, 5.69, 9.48, 12.69 | E-W is a single best shape candidate, not an established identity; its position/scale checks also disagree. |
+
+The filtered six-point refit returned scale 1.28923, rotation -46.939
+degrees, RMSE 3.36 m, and maximum residual 4.53 m. Its scale is 17.0% above
+the independent B–D centroid-distance ratio of 1.1020, and the retained
+points come from only Block B and the tentative Block C-S feature, not four
+campus-spread features. The smaller residual is a consequence of excluding
+the inconsistent candidate points; it is not an acceptable campus transform.
+
+No fit was used or published. Temporary outputs from these diagnostics were
+removed. The requested north Block C, both local Block E structures, the
+volleyball court, parking, and the large south-east outer corners cannot all
+be supplied as defensible, spread-out controls from the available real
+dataset. Further transformation and Phase 2 remain stopped.
+
+## Previous eight-point control fit (superseded)
 
 The script was run with the similarity model and eight candidate corners:
 four from the unique-name Block B pair (`BLD-B` / `BLK-B`) and four from the
@@ -116,9 +275,9 @@ a surveyed ground corner.
 These are only candidate correspondences. In particular, selecting the
 minimum-residual polygon ring ordering does not prove that the corners
 represent the same physical points. The resulting fit already exceeds both
-limits, so I did not pass it to the vector-writing portion of the
-georeferencing script. No transformed GIS layer or georeferenced GeoPackage
-was created.
+limits, so this earlier diagnostic was not passed to the vector-writing
+portion of the script. Later diagnostic script runs wrote only to isolated
+temporary directories; those outputs were removed and are not project data.
 
 ## Building match candidates
 
@@ -194,10 +353,12 @@ not establish floor geometry or indoor connectivity.
 - Source counts, coordinate bounds, CRS metadata, and GeoPackage/GeoJSON
   attribute and geometry agreement were checked.
 - The repository georeferencing script was run in an isolated Python 3.11
-  environment with eight estimated controls. It reported scale 1.18668,
-  rotation -44.583 degrees, RMSE 5.53 m, and maximum residual 9.79 m. Its
-  outputs were written only to a temporary directory because the fit failed
-  the agreed thresholds.
+  environment for the eight-point and two 16-point diagnostics, then the
+  residual-filtered six-point refit. The filtered diagnostic's maximum
+  residual was 4.53 m only after excluding 10 points; that filtered scale is
+  17.0% off the independent center-distance scale and has only two candidate
+  features. Every output remained in disposable temporary directories and
+  was rejected.
 - The project Python environment and dependency manifests were not changed.
 - No derived GeoJSON/GeoPackage, shared campus package, Expo/UI change, or
   app test/build was produced. Those are intentionally blocked, not claimed
