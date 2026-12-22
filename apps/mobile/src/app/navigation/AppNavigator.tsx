@@ -56,7 +56,7 @@ export function AppNavigator() {
           <Stack.Screen
             name="DemoNavigation"
             component={DemoNavigationScreen}
-            options={{ title: "Demo directions" }}
+            options={{ title: "Estimated navigation" }}
           />
           <Stack.Screen
             name="QRScanner"
