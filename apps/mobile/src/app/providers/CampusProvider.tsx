@@ -17,6 +17,7 @@ import {
   type CampusSnapshot,
 } from "../../services/campus/CampusDataService";
 import { synchronizePendingEvents } from "../../services/offline/EventQueue";
+import { routingValidationReport } from "@lku/campus-data";
 
 type CampusContextValue = {
   snapshot: CampusSnapshot | null;
@@ -81,6 +82,9 @@ export function CampusProvider({ children }: PropsWithChildren) {
 
   useEffect(() => {
     void refresh();
+    if (__DEV__) {
+      console.info("Campus routing startup validation", routingValidationReport());
+    }
   }, [refresh]);
 
   useEffect(() => {

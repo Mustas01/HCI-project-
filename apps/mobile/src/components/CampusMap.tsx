@@ -89,11 +89,13 @@ export function CampusMap({
   routeEdgeIds = [],
   position,
   selectedFeatureId,
+  routeCoordinates = [],
 }: {
   manifest: MapManifest;
   routeEdgeIds?: readonly string[];
   position?: { x: number; y: number } | null;
   selectedFeatureId?: string;
+  routeCoordinates?: readonly Point[];
 }) {
   const { palette, preferences } = useAccessibility();
   const routeEdges = new Set(routeEdgeIds);
@@ -123,13 +125,13 @@ export function CampusMap({
   const viewBoxHeight = Math.max(maxY - minY + padding * 2, 1);
   const coordinateString = (point: Point) =>
     projected(point, referenceLatitude).join(",");
-  const routeColor = preferences.highContrast ? "#FFFF00" : "#D04A25";
+  const routeColor = preferences.highContrast ? "#FFFF00" : "#1677FF";
   const edgeFeatures = manifest.network_edges;
 
   return (
     <View
       accessibilityRole="image"
-      accessibilityLabel={`CampusWay real-data map in EPSG:4326. ${manifest.buildings.length} imagery-estimated buildings, ${manifest.facilities.length} site facilities, and ${manifest.network_nodes.length} demonstration anchors. ${
+      accessibilityLabel={`CampusWay estimated map in EPSG:4326. ${manifest.buildings.length} hand-digitised buildings, ${manifest.facilities.length} site facilities, and ${manifest.network_nodes.length} mapped doors and gates. ${
         position
           ? "A step-derived estimate is available but is not drawn as a surveyed position."
           : ""
@@ -201,12 +203,26 @@ export function CampusMap({
                 points={line[0].map(coordinateString).join(" ")}
                 fill="none"
                 stroke={routeEdges.has(edgeId) ? routeColor : "#087A52"}
-                strokeWidth={routeEdges.has(edgeId) ? 2.6 : 1.1}
-                strokeDasharray={routeEdges.has(edgeId) ? "none" : "3 2"}
+                strokeWidth={routeEdges.has(edgeId) ? 3.2 : 1.4}
+                strokeDasharray={
+                  edge.properties.under_roof_building
+                    ? "5 3"
+                    : "none"
+                }
                 strokeLinecap="round"
               />
             );
           })}
+          {routeCoordinates.length > 1 ? (
+            <Polyline
+              points={routeCoordinates.map(coordinateString).join(" ")}
+              fill="none"
+              stroke={preferences.highContrast ? "#FFFF00" : "#1677FF"}
+              strokeWidth={3.2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : null}
           {manifest.network_nodes.map((node) => {
             const coordinates = pairs(node.geometry?.coordinates)[0];
             const nodeId = node.properties.node_id;
@@ -230,9 +246,9 @@ export function CampusMap({
         </Svg>
       </View>
       <View style={styles.legend}>
-        <AppText variant="caption">Buildings and site features: imagery-estimated</AppText>
+        <AppText variant="caption">Buildings and site features: hand-digitised, estimated</AppText>
         <AppText variant="caption">
-          Dashed connectors: demonstration only · not verified walking paths
+          Green/blue lines: hand-drawn walking network · not field-verified
         </AppText>
       </View>
     </View>

@@ -440,6 +440,12 @@ def main() -> None:
         "aliases": make_aliases(args.source_dir),
         "network": graph,
         "checkpoints": checkpoints,
+        "networkGeoJson": json.loads(
+            (ROOT / "campus-network.geojson").read_text()
+        ),
+        "destinationsGeoJson": json.loads(
+            (ROOT / "destinations.geojson").read_text()
+        ),
     }
     bundled_module = "\n".join(
         f"export const {name}: unknown = JSON.parse({json.dumps(json.dumps(content, ensure_ascii=False))});"

@@ -7,6 +7,7 @@ export type RootStackParamList = {
     originNodeId: string;
     destinationNodeId: string;
     destinationName: string;
+    stepFree?: boolean;
   };
   QRScanner: { sessionId?: string } | undefined;
   RoutePreview: {

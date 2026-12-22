@@ -29,12 +29,12 @@ export function WelcomeScreen({ navigation }: Props) {
       </AppText>
       <View style={[styles.notice, { backgroundColor: palette.warning }]}>
         <AppText style={{ color: palette.warningText, fontWeight: "800" }}>
-          Demonstration map and routes
+          Estimated campus map
         </AppText>
         <AppText style={{ color: palette.warningText }} variant="caption">
-          Coordinates are estimated from Google My Maps imagery. Straight-line
-          connectors are not verified walking paths. Student mode is a local
-          demo only; no identity provider is configured.
+          Map data is hand-drawn and not field-verified. Routes are estimates
+          along the supplied walking network. Student mode is a local demo only;
+          no identity provider is configured.
         </AppText>
       </View>
       <AppText variant="caption">

@@ -5,9 +5,21 @@ import {
   entrancesGeoJson,
   legendItems,
   network,
+  networkGeoJson,
+  destinationsGeoJson,
   rooms,
   siteFeaturesGeoJson,
 } from "../generated-data";
+import {
+  buildRoutingGraph,
+  dijkstra,
+  snapPointToGraph,
+  type GeoFeatureCollection,
+  type LonLat,
+  type RouteResult,
+} from "./routing";
+
+export * from "./routing";
 
 export type Position2D = readonly [longitude: number, latitude: number];
 export type Geometry = {
@@ -70,6 +82,18 @@ export type DemoRoute = {
   distanceM: number;
 };
 
+export type NavigationDestination = {
+  id: string;
+  kind: "building" | "room";
+  name: string;
+  buildingId: string;
+  roomCode: string | null;
+  floor: string | null;
+  doorIds: string[];
+  search: string;
+  displayPoint: LonLat;
+};
+
 const buildings = (buildingsGeoJson as { features: CampusFeature[] }).features;
 const siteFeatures = (siteFeaturesGeoJson as { features: CampusFeature[] }).features;
 const entrances = (entrancesGeoJson as { features: CampusFeature[] }).features;
@@ -90,6 +114,34 @@ export const demoNetwork = network as {
   edges: DemoEdge[];
 };
 export const demoCheckpoints = checkpoints as DemoCheckpoint[];
+export const realNetwork = networkGeoJson as unknown as GeoFeatureCollection;
+export const destinations = destinationsGeoJson as unknown as {
+  features: Array<{
+    properties: Record<string, unknown>;
+    geometry: { type: "Point"; coordinates: LonLat };
+  }>;
+};
+
+export const navigationDestinations: NavigationDestination[] =
+  destinations.features.map((feature) => {
+    const p = feature.properties;
+    return {
+      id: String(p.id),
+      kind: p.kind === "room" ? "room" : "building",
+      name: String(p.name),
+      buildingId: String(p.building_id),
+      roomCode: typeof p.room_code === "string" ? p.room_code : null,
+      floor:
+        typeof p.floor === "string" && p.floor !== "unspecified"
+          ? p.floor
+          : null,
+      doorIds: Array.isArray(p.door_ids)
+        ? p.door_ids.filter((id): id is string => typeof id === "string")
+        : [],
+      search: typeof p.search === "string" ? p.search : String(p.name),
+      displayPoint: feature.geometry.coordinates,
+    };
+  });
 
 function value(feature: CampusFeature, key: string): string {
   const result = feature.properties[key];
@@ -173,6 +225,172 @@ export function searchCampusLocations(query: string): CampusLocation[] {
 
 export function getCampusLocation(id: string): CampusLocation | null {
   return campusLocations.find((location) => location.id === id) ?? null;
+}
+
+function levenshtein(a: string, b: string): number {
+  const previous = Array.from({ length: b.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= a.length; i += 1) {
+    const current = [i];
+    for (let j = 1; j <= b.length; j += 1) {
+      current[j] =
+        a[i - 1] === b[j - 1]
+          ? previous[j - 1]
+          : Math.min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + 1);
+    }
+    previous.splice(0, previous.length, ...current);
+  }
+  return previous[b.length];
+}
+
+export function searchNavigationDestinations(query: string): NavigationDestination[] {
+  const normalized = query.trim().toLocaleLowerCase();
+  if (!normalized) return navigationDestinations;
+  const compact = normalized.replace(/[^a-z0-9]/g, "");
+  return navigationDestinations
+    .map((destination) => {
+      const haystack = `${destination.name} ${destination.buildingId} ${destination.roomCode ?? ""} ${destination.search}`.toLocaleLowerCase();
+      const compactHaystack = haystack.replace(/[^a-z0-9]/g, "");
+      const exact = haystack.includes(normalized) || compactHaystack.includes(compact);
+      const wordScore = haystack
+        .split(/[^a-z0-9]+/)
+        .filter(Boolean)
+        .reduce((score, word) => {
+          const target = word.length >= compact.length
+            ? word.slice(0, compact.length)
+            : word;
+          return Math.min(score, levenshtein(compact, target));
+        }, 99);
+      return { destination, score: exact ? 0 : wordScore };
+    })
+    .filter(({ score }) => score <= 2)
+    .sort((a, b) => a.score - b.score)
+    .map(({ destination }) => destination);
+}
+
+export function getNavigationDestination(id: string): NavigationDestination | null {
+  return navigationDestinations.find((destination) => destination.id === id) ?? null;
+}
+
+function doorFeature(id: string) {
+  return realNetwork.features.find(
+    (feature) =>
+      feature.geometry.type === "Point" &&
+      feature.properties.kind === "door" &&
+      feature.properties.id === id,
+  );
+}
+
+export function getDoorPoint(id: string): LonLat | null {
+  const door = doorFeature(id);
+  if (!door || !Array.isArray(door.geometry.coordinates)) return null;
+  const [longitude, latitude] = door.geometry.coordinates;
+  return typeof longitude === "number" && typeof latitude === "number"
+    ? [longitude, latitude]
+    : null;
+}
+
+export function routeToNavigationDestination(
+  start: LonLat,
+  destination: NavigationDestination,
+  stepFree = false,
+): RouteResult | null {
+  const graph = buildRoutingGraph(realNetwork, stepFree);
+  const snapped = snapPointToGraph(graph, start);
+  if (!snapped) return null;
+
+  let cheapest: RouteResult | null = null;
+  for (const doorId of destination.doorIds) {
+    const doorFeature = realNetwork.features.find(
+      (feature) =>
+        feature.properties.kind === "door" &&
+        feature.properties.id === doorId,
+    );
+    if (doorFeature?.properties.network === "not connected") continue;
+    if (stepFree && doorId === "D031") continue;
+    const doorPoint = getDoorPoint(doorId);
+    if (!doorPoint) continue;
+    const doorSnap = snapPointToGraph(graph, doorPoint);
+    if (!doorSnap) continue;
+    const route = dijkstra(graph, snapped.nodeId, doorSnap.nodeId);
+    if (route && (!cheapest || route.distanceM < cheapest.distanceM)) {
+      cheapest = route;
+    }
+  }
+  return cheapest;
+}
+
+export function routingValidationReport(): {
+  islands: string[];
+  unreachableDoors: string[];
+  doorsFarFromNetwork: string[];
+  destinationsWithoutRoute: string[];
+  routableNetworkLengthM: number;
+} {
+  const islandIds = realNetwork.features
+    .filter(
+      (feature) =>
+        feature.properties.island === true &&
+        typeof feature.properties.id === "string",
+    )
+    .map((feature) => String(feature.properties.id));
+  const graph = buildRoutingGraph(realNetwork, false);
+  const doors = realNetwork.features.filter(
+    (feature) =>
+      feature.geometry.type === "Point" && feature.properties.kind === "door",
+  );
+  const unreachableDoors: string[] = [];
+  const doorsFarFromNetwork: string[] = [];
+  for (const door of doors) {
+    if (door.properties.network === "not connected") {
+      unreachableDoors.push(String(door.properties.id));
+    }
+    const point = door.geometry.coordinates as unknown;
+    if (!Array.isArray(point) || typeof point[0] !== "number" || typeof point[1] !== "number") continue;
+    const snap = snapPointToGraph(graph, [point[0], point[1]], 7);
+    if (!snap) doorsFarFromNetwork.push(String(door.properties.id));
+  }
+
+  for (const gate of realNetwork.features.filter(
+    (feature) => feature.properties.kind === "gate",
+  )) {
+    const point = gate.geometry.coordinates as unknown;
+    if (!Array.isArray(point) || typeof point[0] !== "number" || typeof point[1] !== "number") continue;
+    const gateSnap = snapPointToGraph(graph, [point[0], point[1]]);
+    if (!gateSnap) continue;
+    for (const door of doors) {
+      const doorPoint = door.geometry.coordinates as unknown;
+      if (!Array.isArray(doorPoint) || typeof doorPoint[0] !== "number" || typeof doorPoint[1] !== "number") continue;
+      const doorSnap = snapPointToGraph(graph, [doorPoint[0], doorPoint[1]]);
+      if (!doorSnap) continue;
+      if (!dijkstra(graph, gateSnap.nodeId, doorSnap.nodeId)) {
+        unreachableDoors.push(String(door.properties.id));
+      }
+    }
+  }
+
+  const reachableDoorIds = new Set(
+    realNetwork.features
+      .filter((feature) => feature.properties.kind === "door")
+      .map((feature) => String(feature.properties.id))
+      .filter((id) => !unreachableDoors.includes(id)),
+  );
+  const destinationsWithoutRoute = navigationDestinations
+    .filter((destination) =>
+      !destination.doorIds.some((doorId) => reachableDoorIds.has(doorId)),
+    )
+    .map((destination) => destination.id);
+
+  const routableNetworkLengthM = graph.edges.reduce(
+    (total, edge) => total + edge.lengthM,
+    0,
+  );
+  return {
+    islands: islandIds,
+    unreachableDoors: [...new Set(unreachableDoors)].sort(),
+    doorsFarFromNetwork: [...new Set(doorsFarFromNetwork)].sort(),
+    destinationsWithoutRoute,
+    routableNetworkLengthM,
+  };
 }
 
 export function findDemoRoute(originNodeId: string, destinationNodeId: string): DemoRoute {

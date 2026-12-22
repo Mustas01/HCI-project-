@@ -61,8 +61,8 @@ export function SearchScreen({ navigation }: Props) {
   return (
     <Screen title="Search campus locations">
       <AppText>
-        Suggestions use real-data buildings and site features. Rooms and legend
-        entries are searchable text only and are not mapped.
+        Search buildings and rooms. Typo-tolerant suggestions route to a
+        mapped building door, never a display point.
       </AppText>
       <TextInput
         accessibilityLabel="Search campus locations"
@@ -88,7 +88,7 @@ export function SearchScreen({ navigation }: Props) {
           key={location.id}
           accessibilityRole="button"
           accessibilityLabel={`${location.name}, ${location.category}. ${
-            location.routable ? "Demonstration route available." : "Not mapped yet."
+            location.routable ? "Estimated route available." : "No mapped route."
           }`}
           onPress={() =>
             navigation.navigate("LocationDetails", { locationId: location.id })
@@ -101,8 +101,8 @@ export function SearchScreen({ navigation }: Props) {
           </AppText>
           <AppText variant="caption">
             {location.routable
-              ? "Demonstration route available · not a verified walking path"
-              : "Not mapped yet"}
+              ? "Estimated route to a mapped door"
+              : "No reachable mapped door"}
           </AppText>
         </Pressable>
       ))}

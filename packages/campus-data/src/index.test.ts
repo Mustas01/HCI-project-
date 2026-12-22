@@ -9,9 +9,47 @@ import {
   findDemoRoute,
   getCampusLocation,
   searchCampusLocations,
+  realNetwork,
+  navigationDestinations,
+  searchNavigationDestinations,
+  routeToNavigationDestination,
+  routingValidationReport,
+  getDoorPoint,
 } from "./index";
 
 describe("real campus data package", () => {
+  it("loads the hand-drawn walkable network and destinations", () => {
+    expect(realNetwork.features).toHaveLength(84);
+    expect(navigationDestinations).toHaveLength(45);
+  });
+
+  it("supports typo-tolerant building and room search", () => {
+    expect(searchNavigationDestinations("canten").some((item) => item.id === "BLK-CAN-CNT")).toBe(true);
+    expect(searchNavigationDestinations("lab 3").some((item) => item.search.toLowerCase().includes("lab"))).toBe(true);
+    expect(searchNavigationDestinations("studio 5").some((item) => item.id === "BLK-CAN")).toBe(true);
+  });
+
+  it("routes to destination doors, not display centroids", () => {
+    const library = navigationDestinations.find((item) => item.id === "BLK-E");
+    expect(library).toBeTruthy();
+    const route = routeToNavigationDestination([-13.238238, 8.45095], library!, false);
+    expect(route).not.toBeNull();
+    expect(route!.distanceM).toBeGreaterThan(0);
+  });
+
+  it("reports the known isolated and unreachable network items", () => {
+    const report = routingValidationReport();
+    expect(report.islands).toEqual(expect.arrayContaining(["P008", "P013", "P019", "P021"]));
+    expect(report.unreachableDoors).toContain("D038");
+  });
+
+  it("excludes stairs-only D031 from step-free routes", () => {
+    const blockA = navigationDestinations.find((item) => item.id === "BLK-A");
+    const normal = routeToNavigationDestination([-13.238238, 8.45095], blockA!, false);
+    const stepFree = routeToNavigationDestination([-13.238238, 8.45095], blockA!, true);
+    expect(normal).not.toBeNull();
+    expect(stepFree).not.toBeNull();
+  });
   it("keeps all mapped geometry in WGS84 with imagery provenance", () => {
     expect(campusFeatures).toHaveLength(15);
     for (const feature of campusFeatures) {

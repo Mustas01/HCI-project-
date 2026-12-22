@@ -11,6 +11,9 @@ import {
   demoCheckpoints,
   demoNetwork,
   type CampusFeature as SharedFeature,
+  realNetwork,
+  navigationDestinations,
+  searchNavigationDestinations,
 } from "@lku/campus-data";
 
 import type {
@@ -64,45 +67,66 @@ function createManifest(): MapManifest {
   const entrances = campusFeatures
     .filter((feature) => feature.properties.type === "entrance")
     .map(toApiFeature);
-  const networkNodes: CampusFeature[] = demoNetwork.nodes.map((node) => ({
-    type: "Feature",
-    properties: {
-      node_id: node.node_id,
-      feature_id: node.feature_id,
-      label: node.label,
-      node_type: node.node_type,
-      anchor_type: node.anchor_type,
-      local_x: node.easting_m,
-      local_y: node.northing_m,
-      verification_status: "unverified",
-      geometry_source: "derived_from_real_feature_geometry",
-    },
-    geometry: {
-      type: "Point",
-      coordinates: [node.longitude, node.latitude],
-    },
-  }));
-  const networkEdges: CampusFeature[] = demoNetwork.edges.map((edge) => ({
-    type: "Feature",
-    properties: {
-      edge_id: edge.edge_id,
-      from_node: edge.from_node,
-      to_node: edge.to_node,
-      length_m_approx: edge.length_m,
-      route_type: "demo_connector",
-      directed: "no",
-      access_restriction: "none_known",
-      step_free: "unknown",
-      connection_status: edge.connection_status,
-      verification_status: edge.verification_status,
-      geometry_source: "derived_demo_connector",
-      metric_coordinates: edge.metric_coordinates,
-    },
-    geometry: {
-      type: "LineString",
-      coordinates: edge.coordinates,
-    },
-  }));
+  const networkNodes: CampusFeature[] = realNetwork.features
+    .filter(
+      (feature) =>
+        feature.geometry.type === "Point" &&
+        (feature.properties.kind === "door" ||
+          feature.properties.kind === "gate"),
+    )
+    .map((feature) => ({
+      type: "Feature",
+      properties: {
+        node_id: String(feature.properties.id),
+        feature_id: String(feature.properties.building_id ?? feature.properties.id),
+        label:
+          feature.properties.kind === "gate"
+            ? String(feature.properties.id)
+            : `${String(feature.properties.building_id)} door ${String(feature.properties.id)}`,
+        node_type: feature.properties.kind,
+        anchor_type: "source_point",
+        verification_status: "unverified",
+        geometry_source: "hand_drawn_estimated",
+      },
+      geometry: {
+        type: "Point",
+        coordinates: feature.geometry.coordinates,
+      },
+    }));
+  const networkEdges: CampusFeature[] = realNetwork.features
+    .filter(
+      (feature) =>
+        feature.geometry.type === "LineString" &&
+        feature.properties.island !== true,
+    )
+    .map((feature) => ({
+      type: "Feature",
+      properties: {
+        edge_id: String(feature.properties.id),
+        length_m_approx:
+          typeof feature.properties.length_m === "number"
+            ? feature.properties.length_m
+            : 0,
+        route_type:
+          typeof feature.properties.type === "string"
+            ? feature.properties.type
+            : "footpath",
+        directed: "no",
+        access_restriction:
+          feature.properties.accessible === false ? "stairs" : "none",
+        step_free:
+          feature.properties.accessible === false ? "no" : "yes",
+        accessible: feature.properties.accessible,
+        under_roof_building: feature.properties.under_roof_building,
+        connector: feature.properties.type === "connector",
+        verification_status: "unverified",
+        geometry_source: "hand_drawn_estimated",
+      },
+      geometry: {
+        type: "LineString",
+        coordinates: feature.geometry.coordinates,
+      },
+    }));
   const checkpoints: CampusFeature[] = demoCheckpoints.map((checkpoint) => {
     const node = demoNetwork.nodes.find(
       (item) => item.node_id === checkpoint.node_id,
@@ -146,16 +170,16 @@ function createManifest(): MapManifest {
     campus_id: "limkokwing-regent-road",
     campus_code: "LKU-SL",
     map_version_id: "real-imagery-estimated-v1",
-    map_version: "real-data-draft-v1",
+    map_version: "routable-estimated-v1",
     map_status: "draft",
     coordinate_space: "EPSG:4326",
     srid: 4326,
-    georeferenced: true,
+    georeferenced: false,
     gps_available: false,
     gps_status: "Unavailable until field verification is completed.",
     dev_unverified_data_enabled: true,
     contains_unverified_data: true,
-    banner: "Imagery-estimated map data · demo routing only",
+    banner: "Estimated map data · not field-verified",
     buildings,
     facilities: siteFeatures.filter((feature) => {
       const type = feature.properties.type;
@@ -183,18 +207,13 @@ export function getDemoCheckpoint(code: string): CampusFeature | null {
 }
 
 export function getDemoNode(nodeId: string) {
-  return demoNetwork.nodes.find((node) => node.node_id === nodeId) ?? null;
+  return localManifest.network_nodes.find(
+    (node) => node.properties.node_id === nodeId,
+  ) ?? null;
 }
 
 export function getDefaultDemoOriginNodeId(): string {
-  const entrance = demoNetwork.nodes.find(
-    (node) => node.node_type === "entrance",
-  );
-  const firstNode = demoNetwork.nodes[0];
-  if (!entrance && !firstNode) {
-    throw new Error("The bundled demo network contains no route anchors.");
-  }
-  return (entrance ?? firstNode!).node_id;
+  return "ENT-1";
 }
 
 function nodeFeatures(manifest: MapManifest): NodeFeature[] {
@@ -329,30 +348,25 @@ export function createCampusLocator(manifest: MapManifest): CampusLocator {
 }
 
 function locationResult(
-  location: (typeof campusLocations)[number],
+  location: (typeof navigationDestinations)[number],
 ): LocationResult {
   return {
     id: location.id,
     name: location.name,
-    category: location.category,
-    source_layer: location.feature ? "real_data" : "drawing_reference",
-    mapped: location.mapped,
-    routable: Boolean(location.nodeId),
-    route_status: location.nodeId ? "demo_only" : "not_mapped_yet",
-    geometry_source:
-      typeof location.feature?.properties.geometry_source === "string"
-        ? location.feature.properties.geometry_source
-        : null,
-    verification_status: location.mapped
-      ? "estimated_from_imagery"
-      : "not_mapped",
+    category: location.kind === "room" ? "Room" : "Building",
+    source_layer: "campus_network_destinations",
+    mapped: location.doorIds.length > 0,
+    routable: location.doorIds.length > 0,
+    route_status: "estimated",
+    geometry_source: "hand_drawn_estimated",
+    verification_status: "unverified",
     confidence: null,
-    used_unverified_data: location.mapped,
+    used_unverified_data: true,
   };
 }
 
 export async function loadCampusSnapshot(): Promise<CampusSnapshot> {
-  const locations = campusLocations.map(locationResult);
+  const locations = navigationDestinations.map(locationResult);
   return {
     campus: {
       id: localManifest.campus_id,
@@ -373,14 +387,7 @@ export async function searchCachedLocations(
   _campusId: string,
   query: string,
 ): Promise<LocationResult[]> {
-  const normalized = query.trim().toLocaleLowerCase();
-  return campusLocations
-    .filter((location) =>
-      `${location.name} ${location.category} ${location.description}`
-        .toLocaleLowerCase()
-        .includes(normalized),
-    )
-    .map(locationResult);
+  return searchNavigationDestinations(query).map(locationResult);
 }
 
 export async function searchCampusLocations(
