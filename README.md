@@ -82,11 +82,23 @@ markers, invent paths or buildings, or assign geographic coordinates.
 
 ## Mobile app
 
+The Expo app now uses the real EPSG:4326 data package for the
+CampusWay map, search, destination details and demonstration routes.
+Routing is not a verified pedestrian network. The app is named CampusWay
+and keeps `@lku/campus-data` as a shared data dependency.
+
 ```sh
 cp apps/mobile/.env.example apps/mobile/.env
 # Set EXPO_PUBLIC_API_URL to the reachable API URL for your device.
 npm --workspace @lku/mobile run typecheck
 npm --workspace @lku/mobile run start
+```
+
+For a web smoke test:
+
+```sh
+npm --workspace @lku/mobile run web -- --port 8082
+# Open http://localhost:8082
 ```
 
 For native camera and step-sensor support, create/use an Expo development

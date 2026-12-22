@@ -1,0 +1,144 @@
+{
+  "type": "FeatureCollection",
+  "name": "site_features",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "CAMPUS",
+      "properties": {
+        "feature_id": "CAMPUS",
+        "name": "Entire campus boundary",
+        "type": "boundary",
+        "source": "estimated from Google satellite imagery (hand-digitised)",
+        "geometry_source": "google_my_maps",
+        "verification_status": "estimated_from_imagery",
+        "source_geometry_note": "estimated from Google satellite imagery (hand-digitised)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -13.2397218,
+              8.4517591
+            ],
+            [
+              -13.2380797,
+              8.450811100000001
+            ],
+            [
+              -13.2377614,
+              8.4513997
+            ],
+            [
+              -13.2379945,
+              8.451559300000001
+            ],
+            [
+              -13.238176,
+              8.4516558
+            ],
+            [
+              -13.2385051,
+              8.451724399999998
+            ],
+            [
+              -13.239549200000003,
+              8.4519758
+            ],
+            [
+              -13.2397218,
+              8.4517591
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PARKING",
+      "properties": {
+        "feature_id": "PARKING",
+        "name": "Parking lot",
+        "type": "parking",
+        "source": "estimated from Google satellite imagery (hand-digitised)",
+        "geometry_source": "google_my_maps",
+        "verification_status": "estimated_from_imagery",
+        "source_geometry_note": "estimated from Google satellite imagery (hand-digitised)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -13.2396526,
+              8.4517057
+            ],
+            [
+              -13.239170500000002,
+              8.451410900000003
+            ],
+            [
+              -13.2390651,
+              8.4516328
+            ],
+            [
+              -13.239472900000003,
+              8.4518646
+            ],
+            [
+              -13.2396526,
+              8.4517057
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TOILET-1",
+      "properties": {
+        "feature_id": "TOILET-1",
+        "name": "Toilet (unnamed on map)",
+        "type": "toilet",
+        "source": "estimated from Google satellite imagery (hand-digitised)",
+        "geometry_source": "google_my_maps",
+        "verification_status": "estimated_from_imagery",
+        "source_geometry_note": "estimated from Google satellite imagery (hand-digitised)"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -13.2386495,
+              8.451663800000002
+            ],
+            [
+              -13.2386363,
+              8.4517234
+            ],
+            [
+              -13.2387009,
+              8.451750299999999
+            ],
+            [
+              -13.2387207,
+              8.451706499999997
+            ],
+            [
+              -13.2386495,
+              8.451663800000002
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

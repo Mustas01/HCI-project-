@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "name": "entrances",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "EPSG:4326"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ENT-1",
+      "properties": {
+        "feature_id": "ENT-1",
+        "name": "First Entrance",
+        "type": "entrance",
+        "source": "estimated from Google satellite imagery (hand-digitised)",
+        "geometry_source": "google_my_maps",
+        "verification_status": "estimated_from_imagery",
+        "source_geometry_note": "estimated from Google satellite imagery (hand-digitised)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.238238199999996,
+          8.450949800000002
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ENT-2",
+      "properties": {
+        "feature_id": "ENT-2",
+        "name": "Second Entrance",
+        "type": "entrance",
+        "source": "estimated from Google satellite imagery (hand-digitised)",
+        "geometry_source": "google_my_maps",
+        "verification_status": "estimated_from_imagery",
+        "source_geometry_note": "estimated from Google satellite imagery (hand-digitised)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.238749900000002,
+          8.451251766666669
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ENT-3",
+      "properties": {
+        "feature_id": "ENT-3",
+        "name": "Third Entrance",
+        "type": "entrance",
+        "source": "estimated from Google satellite imagery (hand-digitised)",
+        "geometry_source": "google_my_maps",
+        "verification_status": "estimated_from_imagery",
+        "source_geometry_note": "estimated from Google satellite imagery (hand-digitised)"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -13.2396419,
+          8.45183306666667
+        ]
+      }
+    }
+  ]
+}

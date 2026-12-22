@@ -1,0 +1,173 @@
+[
+  {
+    "legacy_id": "BLD-A",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The real feature is multipart and the local polygon is one segment of a larger roof mass.",
+    "candidate_real_data_ids": [
+      "BLK-A"
+    ]
+  },
+  {
+    "legacy_id": "BLD-B",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The labels agree, but side ratios show the local and real outlines have different proportions.",
+    "candidate_real_data_ids": [
+      "BLK-B"
+    ]
+  },
+  {
+    "legacy_id": "BLD-C-S",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The real dataset has one Block C; the duplicate local structures are unresolved.",
+    "candidate_real_data_ids": [
+      "BLK-C"
+    ]
+  },
+  {
+    "legacy_id": "BLD-C-N",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The real dataset has one Block C; the duplicate local structures are unresolved.",
+    "candidate_real_data_ids": [
+      "BLK-C"
+    ]
+  },
+  {
+    "legacy_id": "BLD-D",
+    "real_data_id": "BLK-D",
+    "match_status": "provisional",
+    "reason": "Unique matching name and compatible rectangular shape; imagery-derived outlines remain unverified."
+  },
+  {
+    "legacy_id": "BLD-E-NE",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The real dataset has one Block E; the duplicate local structures are unresolved.",
+    "candidate_real_data_ids": [
+      "BLK-E"
+    ]
+  },
+  {
+    "legacy_id": "BLD-E-W",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Shape is a candidate but position/scale disagree, and the duplicate local structures are unresolved.",
+    "candidate_real_data_ids": [
+      "BLK-E"
+    ]
+  },
+  {
+    "legacy_id": "BLD-U01",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "BLD-U02",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "BLD-U03",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "BLD-U04",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "BLD-U05",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "BLD-U06",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "BLD-U07",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No unambiguous corresponding real-data geometry is available."
+  },
+  {
+    "legacy_id": "FAC-002",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Name is a candidate, but the local point does not establish a match to the real building footprint.",
+    "candidate_real_data_ids": [
+      "BLK-CAN-PRT"
+    ]
+  },
+  {
+    "legacy_id": "FAC-003",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The toilet labels are similar, but identity and location have not been verified.",
+    "candidate_real_data_ids": [
+      "TOILET-1"
+    ]
+  },
+  {
+    "legacy_id": "FAC-006",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "The local numeral is on an open field; the real parking polygon is not the same point.",
+    "candidate_real_data_ids": [
+      "PARKING"
+    ]
+  },
+  {
+    "legacy_id": "FAC-007",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "No volleyball-court feature exists in the real dataset."
+  },
+  {
+    "legacy_id": "LKU-CP-0001",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Legacy QR placement references drawing-only network nodes; no real-data checkpoint position is established."
+  },
+  {
+    "legacy_id": "LKU-CP-0002",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Legacy QR placement references drawing-only network nodes; no real-data checkpoint position is established."
+  },
+  {
+    "legacy_id": "LKU-CP-0003",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Legacy QR placement references drawing-only network nodes; no real-data checkpoint position is established."
+  },
+  {
+    "legacy_id": "LKU-CP-0004",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Legacy QR placement references drawing-only network nodes; no real-data checkpoint position is established."
+  },
+  {
+    "legacy_id": "LKU-CP-0005",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Legacy QR placement references drawing-only network nodes; no real-data checkpoint position is established."
+  },
+  {
+    "legacy_id": "LKU-CP-0006",
+    "real_data_id": null,
+    "match_status": "needs_review",
+    "reason": "Legacy QR placement references drawing-only network nodes; no real-data checkpoint position is established."
+  }
+]

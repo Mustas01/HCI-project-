@@ -1,0 +1,212 @@
+[
+  {
+    "id": "LEG-001",
+    "name": "RECEPTION / REDISTRY",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-002",
+    "name": "BURSARY / FINANCE",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-003",
+    "name": "STAFF ROOM 1",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-004",
+    "name": "MEETING ROOM",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-005",
+    "name": "STUDIO 1",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-006",
+    "name": "STUDIO 2",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-007",
+    "name": "STUDIO 3",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-008",
+    "name": "STUDIO 4",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-009",
+    "name": "LECTURE ROOM 1",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-010",
+    "name": "LECTURE ROOM 2",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-011",
+    "name": "LECTURE ROOM 3",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-012",
+    "name": "LECTURE ROOM 4",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-013",
+    "name": "LECTURE ROOM 6",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-014",
+    "name": "LECTURE ROOM 7",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-015",
+    "name": "LECTURE ROOM 8",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-016",
+    "name": "LECTURE ROOM 9",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-017",
+    "name": "LECTURE ROOM 10",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-018",
+    "name": "LECTURE ROOM 11",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-019",
+    "name": "LIBRARY",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-020",
+    "name": "B-LIBRARY",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-021",
+    "name": "STAFF ROOM 2",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-022",
+    "name": "STUDENT SERVICES",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-023",
+    "name": "AMPHITHEATRE 1",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-024",
+    "name": "STUDIO 5",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-025",
+    "name": "STUDIO 6",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-026",
+    "name": "STUDIO 7",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-027",
+    "name": "STUDIO 8",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-028",
+    "name": "MULTIMEDIA LAB 1",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-029",
+    "name": "MULTIMEDIA LAB 2",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-030",
+    "name": "MULTIMEDIA LAB 3",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-031",
+    "name": "MULTIMEDIA LAB 4",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-032",
+    "name": "MULTIMEDIA LAB 5",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-033",
+    "name": "AMPHITHEATRE 2",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-034",
+    "name": "REGISTRY",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-035",
+    "name": "1 - STAFF TOILET",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-036",
+    "name": "2 - PRINTING SHOP",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-037",
+    "name": "3 - STUDENTS TOILET",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-038",
+    "name": "4 - STUDIOS",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-039",
+    "name": "5 - GENERATOR HOUSE",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-040",
+    "name": "6 - PARKING AREA",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-041",
+    "name": "7 - VOLLEYBALL COURT",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  },
+  {
+    "id": "LEG-042",
+    "name": "8 - GUARD HOUSE",
+    "description": "Listed in the legend only; map position and containing block unknown."
+  }
+]

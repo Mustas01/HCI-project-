@@ -1,21 +1,18 @@
 # Remaining field-survey and map-verification tasks
 
-## Blocking the CampusWay merge
+## Required before production use
 
-- [ ] Survey at least 8-12 well-spread control points using a documented
-  device/method and horizontal accuracy. Pair each point to the exact same
-  physical location in the drawing; prefer sharp ground corners, not roof
-  corners or centroids.
-- [ ] Review the current fit failure before attempting to georeference:
-  scale 1.232676 (+23.3%), rotation -44.613 degrees, RMSE 5.862 m, and
-  maximum residual 9.484 m. Reconcile the map scale/orientation or correct
-  the drawing geometry; do not accept this transform.
-- [ ] Record the roof-edge to ground-corner offset for each building. Existing
-  GIS outlines follow roof edges and cannot be treated as surveyed footprints.
-- [ ] Once a new control set is approved, rerun the documented
-  `gis/scripts/georeference_vectors.py` similarity fit and inspect every
-  residual before writing derived layers. Keep GPS unavailable unless the
-  transform and control points meet the project verification rules.
+- [ ] Do not georeference the local drawing. Its positions are not metrically
+  reliable and are excluded from app geometry. Use field-surveyed real-world
+  positions directly; configure GPS only after a separately reviewed
+  transformation/positioning strategy exists.
+- [ ] Record roof-edge versus ground-footprint offsets during on-site survey.
+  Existing real-data polygons trace imagery-visible outlines and remain
+  `estimated_from_imagery`.
+- [ ] Walk and survey every accessible outdoor route. The demo graph is
+  derived from real-data anchors and straight-line proposed connectors; it is
+  not the seven-node/six-edge drawing prototype or a verified pedestrian
+  network.
 
 ## Feature identity and site data
 
@@ -36,9 +33,9 @@
   court; the front sidewalk's connection beyond N04/N05; the uncertain
   garden-link/plaza paths PATH-005/PATH-006; and the unclear tan paving south
   of BLD-U06.
-- [ ] Only after location and walking verification, calculate any
-  entrance-to-network connector distance. Demo connectors must stay proposed
-  and unverified; production routing must exclude them.
+- [ ] Survey safe pedestrian connections from the three supplied entrance
+  points to real paths and buildings. Do not treat demo connector distances
+  as walking distances. Production routing must exclude every proposed edge.
 - [ ] Check the campus boundary and both parking areas against the ground.
   Resolve the distinction between the south-west paved parking lot and the
   numeral-6 west field without changing the source legend by assumption.
@@ -54,8 +51,9 @@
 - [ ] Survey path surface, width, slope, steps, ramps, kerbs, restrictions,
   lighting, and step-free status. Unknown values must remain unknown.
 - [ ] Select and install QR checkpoints on site, link each to a verified
-  network node, and record installation/verification evidence. Existing GIS
-  checkpoints remain proposed and not installed.
+  network node, and record installation/verification evidence. Demo QR IDs
+  are proposed and not installed; legacy checkpoint IDs remain unlinked until
+  their actual positions are surveyed.
 - [ ] Resolve the source-map discrepancies without guessing: missing Lecture
   Room 5, Reprography not found, the seven unlabelled buildings, and the
   ambiguous library/registry legend labels.

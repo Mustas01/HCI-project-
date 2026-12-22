@@ -1,11 +1,48 @@
 # Real-data match and georeferencing report
 
-**Status:** blocked at the Phase 1 georeferencing gate; no accepted transform or Phase 2 app integration.
+**Status:** real-data-only app integration in progress; the local drawing is not being georeferenced.
 **Branch:** `merge/real-data`
 **Sources:** `actual real data/campus.gpkg` (primary), the two accompanying
 GeoJSON files (cross-check), `rooms.csv`, and the existing `gis/` starter.
 
+## Superseding decision: use supplied real-data geometry directly
+
+The previous georeferencing gate applied to a proposed drawing-to-real-data
+transform. It is superseded: the drawing will not be transformed or used for
+positions. The real GeoPackage is the source of app geometry and is converted
+from its declared EPSG:32628 to EPSG:4326; its GeoJSON counterparts are checked
+for matching IDs and geometry, and `rooms.csv` remains text-only. Every
+imported feature keeps its original attributes and receives
+`geometry_source = "google_my_maps"` and
+`verification_status = "estimated_from_imagery"`. Roof outlines remain
+imagery-derived and must not be interpreted as surveyed ground footprints.
+
+The Expo app consumes the same generated shared package as CampusWay. It
+renders the real building, site-feature, and entrance geometries directly.
+The drawing contributes only inventory names and legend labels. Legacy IDs
+are kept in the alias table; only `BLD-D -> BLK-D` is provisional, while
+uncertain identities remain unlinked with `needs_review`. The duplicate
+Block C/E structures, old drawing-based QR nodes, and facilities without
+clear matches are not silently joined.
+
+Routing is demo-only: 13 anchors come from the 9 real-data buildings, one
+toilet polygon, and 3 source entrance points. A set of straight-line edges
+joins nearby anchors and is explicitly `proposed` / `unverified`; it is not
+an inferred walking network or a safe route. Demo checkpoints are proposed
+and uninstalled. Production routing and GPS remain disabled until on-site
+survey adds verified paths, entrances, and checkpoints. Rooms and legend
+entries have no geometry and show “Not mapped yet”.
+
+This decision makes no claim that the earlier drawing fit is valid. The
+diagnostic results below are retained as history and must not be used by the
+app.
+
 ## Stop condition
+
+**Historical drawing-fit stop condition (not a blocker for direct real-data
+geometry):** independent side lengths and center separations did not support
+one campus-wide similarity scale. Do not run
+`gis/scripts/georeference_vectors.py` on the drawing again.
 
 Independent side lengths and center separations do not support one campus-wide
 similarity scale. A four-feature candidate fit returned scale **1.11413**,
@@ -26,10 +63,7 @@ proposed entrance connectors, routes to real buildings, GPS capability, or
 real-data-derived Expo map have been enabled.
 
 The local drawing was made from an oblique site-layout image and is explicitly
-not field verified. The poor fit indicates that matching names alone cannot
-make it spatially consistent with the supplied real-coordinate data. Surveyed
-control points and/or correction of the drawing geometry are needed before
-this merge can safely proceed.
+not field verified. Its positions are excluded from this implementation.
 
 ## Independent geometry diagnosis and multifeature refits
 
@@ -359,7 +393,19 @@ not establish floor geometry or indoor connectivity.
   17.0% off the independent center-distance scale and has only two candidate
   features. Every output remained in disposable temporary directories and
   was rejected.
-- The project Python environment and dependency manifests were not changed.
-- No derived GeoJSON/GeoPackage, shared campus package, Expo/UI change, or
-  app test/build was produced. Those are intentionally blocked, not claimed
-  complete.
+- The reproducible exporter and shared `@lku/campus-data` package now contain
+  GeoJSON, aliases, rooms, legend labels, demo graph/checkpoints, and a
+  Metro-compatible generated module. Existing generated counts are 9
+  buildings, 3 site polygons, 3 entrances, 36 rooms, 42 legend entries, 13
+  demo nodes, and 24 proposed edges. Re-running the Python exporter requires
+  GeoPandas, Pyogrio, and PyProj.
+- The Expo UI work is in progress: a real-data SVG map, local search and
+  destination details, demo directions/voice, accessibility preferences,
+  local demo QR resolution, and opt-in pedometer display have been added.
+- Validation is not yet complete. At last check the workspace install was not
+  linked, mobile typecheck could not resolve `@lku/campus-data`, and Vitest
+  treated `.geojson` as source code. The package now exposes generated data
+  through TypeScript to address that bundler issue, but tests and mobile
+  typecheck must be rerun after install. Expo startup, browser/device
+  walkthrough, camera scanning, voice playback, and physical step sensing have
+  not been verified. No commit, push, or merge to `main` has been made.

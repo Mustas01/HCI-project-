@@ -40,3 +40,26 @@
   conflicts, scale variation, absent volleyball geometry, and unsupported
   parking/large-building corner matches are documented in
   `DATA_MATCH_REPORT.md`; Phase 2 remains blocked.
+
+## 2026-12-11 - Real-data-only app integration (in progress)
+
+- **Decision:** stop using the local drawing for positions and do not run the
+  drawing georeference script again. The supplied GeoPackage (EPSG:32628),
+  cross-checked against GeoJSON, is converted directly to EPSG:4326 with
+  imagery-estimated provenance. Drawing inventory data is used for labels and
+  legend text only.
+- **Shared data:** added the reproducible `@lku/campus-data` package with
+  generated GeoJSON, preserved source attributes, alias table, text-only
+  rooms and legend entries, and a Metro-compatible bundle consumed by the
+  Expo app. CampusWay will use this same package rather than a separate
+  location list.
+- **Routing:** replaced the drawing graph with 13 anchors derived from real
+  building/site/entrance geometry and 24 straight-line proposed connectors.
+  Every connector is unverified and demo-only; production routing and GPS
+  remain disabled. Demo checkpoints are proposed and uninstalled.
+- **Expo:** started porting CampusWay’s green tokens, local map/search/details,
+  demonstration directions and voice repeat, persisted accessibility settings,
+  guest/student-demo entry, QR demo resolution, and opt-in pedometer display.
+- **Not yet verified:** install/linking, TypeScript, unit tests, lint, Expo
+  startup, browser/device walkthrough, camera scanning, voice playback, and
+  physical step sensing. These are not claimed complete.

@@ -1,0 +1,93 @@
+[
+  {
+    "code": "LKU-CP-0007",
+    "node_id": "NODE-BLK-A",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0008",
+    "node_id": "NODE-BLK-B",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0009",
+    "node_id": "NODE-BLK-C",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0010",
+    "node_id": "NODE-BLK-D",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0011",
+    "node_id": "NODE-BLK-E",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0012",
+    "node_id": "NODE-BLK-F",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0013",
+    "node_id": "NODE-BLK-CAN",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0014",
+    "node_id": "NODE-BLK-CAN-PRT",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0015",
+    "node_id": "NODE-BLK-CAN-CNT",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0016",
+    "node_id": "NODE-TOILET-1",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0017",
+    "node_id": "NODE-ENT-1",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0018",
+    "node_id": "NODE-ENT-2",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  },
+  {
+    "code": "LKU-CP-0019",
+    "node_id": "NODE-ENT-3",
+    "verification_status": "proposed",
+    "installation_status": "not_installed",
+    "demo_only": true
+  }
+]

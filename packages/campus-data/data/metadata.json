@@ -1,0 +1,22 @@
+{
+  "coordinate_space": "EPSG:4326",
+  "geometry_source": "google_my_maps",
+  "verification_status": "estimated_from_imagery",
+  "source_gpkg": "actual real data/campus.gpkg",
+  "source_geojson_cross_checks": [
+    "actual real data/campus_buildings.geojson",
+    "actual real data/campus_site_features.geojson"
+  ],
+  "counts": {
+    "buildings": 9,
+    "site_features": 3,
+    "entrances": 3,
+    "rooms_without_geometry": 36,
+    "legend_items_without_geometry": 42,
+    "demo_nodes": 13,
+    "proposed_demo_edges": 24,
+    "demo_checkpoints": 13
+  },
+  "network_mode": "demo_only",
+  "production_routing_enabled": false
+}

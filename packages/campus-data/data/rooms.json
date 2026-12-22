@@ -1,0 +1,218 @@
+[
+  {
+    "room_id": "R001",
+    "building_id": "BLK-A",
+    "room_name": "Innovation Hub",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R002",
+    "building_id": "BLK-A",
+    "room_name": "Multipurpose Studio",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R003",
+    "building_id": "BLK-A",
+    "room_name": "Bank",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R004",
+    "building_id": "BLK-A",
+    "room_name": "Gallery",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R005",
+    "building_id": "BLK-A",
+    "room_name": "Finance Department",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R006",
+    "building_id": "BLK-A",
+    "room_name": "Admin Office",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R007",
+    "building_id": "BLK-A",
+    "room_name": "Studio 1",
+    "floor": "top"
+  },
+  {
+    "room_id": "R008",
+    "building_id": "BLK-A",
+    "room_name": "Studio 2",
+    "floor": "top"
+  },
+  {
+    "room_id": "R009",
+    "building_id": "BLK-B",
+    "room_name": "Staff Room 1",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R010",
+    "building_id": "BLK-B",
+    "room_name": "Hardware Lab",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R011",
+    "building_id": "BLK-B",
+    "room_name": "Amphitheatre 1",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R012",
+    "building_id": "BLK-B",
+    "room_name": "Studio 3",
+    "floor": "top"
+  },
+  {
+    "room_id": "R013",
+    "building_id": "BLK-B",
+    "room_name": "Studio 4",
+    "floor": "top"
+  },
+  {
+    "room_id": "R014",
+    "building_id": "BLK-C",
+    "room_name": "Computer Lab 1",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R015",
+    "building_id": "BLK-C",
+    "room_name": "Computer Lab 2",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R016",
+    "building_id": "BLK-C",
+    "room_name": "Amphitheatre 2",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R017",
+    "building_id": "BLK-C",
+    "room_name": "Computer Lab 3",
+    "floor": "top"
+  },
+  {
+    "room_id": "R018",
+    "building_id": "BLK-C",
+    "room_name": "Computer Lab 4",
+    "floor": "top"
+  },
+  {
+    "room_id": "R019",
+    "building_id": "BLK-D",
+    "room_name": "Classroom 1",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R020",
+    "building_id": "BLK-D",
+    "room_name": "Classroom 2",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R021",
+    "building_id": "BLK-D",
+    "room_name": "Classroom 3",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R022",
+    "building_id": "BLK-D",
+    "room_name": "Classroom 4",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R023",
+    "building_id": "BLK-D",
+    "room_name": "Classroom 5",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R024",
+    "building_id": "BLK-D",
+    "room_name": "Classroom 6",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R025",
+    "building_id": "BLK-E",
+    "room_name": "Library",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R026",
+    "building_id": "BLK-E",
+    "room_name": "E-Library",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R027",
+    "building_id": "BLK-F",
+    "room_name": "Classroom 7",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R028",
+    "building_id": "BLK-F",
+    "room_name": "Classroom 8",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R029",
+    "building_id": "BLK-F",
+    "room_name": "Classroom 9",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R030",
+    "building_id": "BLK-F",
+    "room_name": "Classroom 10",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R031",
+    "building_id": "BLK-F",
+    "room_name": "Classroom 11",
+    "floor": "ground"
+  },
+  {
+    "room_id": "R032",
+    "building_id": "BLK-F",
+    "room_name": "Staff Room 2",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R033",
+    "building_id": "BLK-F",
+    "room_name": "SSD Department",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R034",
+    "building_id": "BLK-CAN",
+    "room_name": "Studio 5",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R035",
+    "building_id": "BLK-CAN-PRT",
+    "room_name": "Printing Shop",
+    "floor": "unspecified"
+  },
+  {
+    "room_id": "R036",
+    "building_id": "BLK-CAN-CNT",
+    "room_name": "Canteen",
+    "floor": "unspecified"
+  }
+]
