@@ -1,0 +1,1196 @@
+{
+ "type": "FeatureCollection",
+ "name": "destinations",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-A",
+    "kind": "building",
+    "name": "Block A",
+    "building_id": "BLK-A",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-B",
+    "kind": "building",
+    "name": "Block B",
+    "building_id": "BLK-B",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D030",
+     "D033",
+     "D034"
+    ],
+    "search": "Block B BLK-B",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238372,
+     8.4512316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-C",
+    "kind": "building",
+    "name": "Block C",
+    "building_id": "BLK-C",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D019",
+     "D027",
+     "D028",
+     "D029",
+     "D043"
+    ],
+    "search": "Block C BLK-C",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384925,
+     8.451315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-D",
+    "kind": "building",
+    "name": "Block D",
+    "building_id": "BLK-D",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-E",
+    "kind": "building",
+    "name": "Block E (Library)",
+    "building_id": "BLK-E",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D015",
+     "D017"
+    ],
+    "search": "Block E (Library) BLK-E",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2389617,
+     8.4516242
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-F",
+    "kind": "building",
+    "name": "Block F",
+    "building_id": "BLK-F",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-CAN",
+    "kind": "building",
+    "name": "Canteen block (Studio 5)",
+    "building_id": "BLK-CAN",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D037",
+     "D039"
+    ],
+    "search": "Canteen block (Studio 5) BLK-CAN",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2381549,
+     8.4515609
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-CAN-PRT",
+    "kind": "building",
+    "name": "Printing shop",
+    "building_id": "BLK-CAN-PRT",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D036",
+     "D038"
+    ],
+    "search": "Printing shop BLK-CAN-PRT",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2383075,
+     8.451617
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "BLK-CAN-CNT",
+    "kind": "building",
+    "name": "Canteen",
+    "building_id": "BLK-CAN-CNT",
+    "room_code": null,
+    "floor": null,
+    "door_ids": [
+     "D040",
+     "D041",
+     "D042"
+    ],
+    "search": "Canteen BLK-CAN-CNT",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2380086,
+     8.451405
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R001",
+    "kind": "room",
+    "name": "Innovation Hub",
+    "building_id": "BLK-A",
+    "room_code": "Innovation Hub",
+    "floor": "ground",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Innovation Hub Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R002",
+    "kind": "room",
+    "name": "Multipurpose Studio",
+    "building_id": "BLK-A",
+    "room_code": "Multipurpose Studio",
+    "floor": "ground",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Multipurpose Studio Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R003",
+    "kind": "room",
+    "name": "Bank",
+    "building_id": "BLK-A",
+    "room_code": "Bank",
+    "floor": "ground",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Bank Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R004",
+    "kind": "room",
+    "name": "Gallery",
+    "building_id": "BLK-A",
+    "room_code": "Gallery",
+    "floor": "unspecified",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Gallery Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R005",
+    "kind": "room",
+    "name": "Finance Department",
+    "building_id": "BLK-A",
+    "room_code": "Finance Department",
+    "floor": "unspecified",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Finance Department Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R006",
+    "kind": "room",
+    "name": "Admin Office",
+    "building_id": "BLK-A",
+    "room_code": "Admin Office",
+    "floor": "unspecified",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Admin Office Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R007",
+    "kind": "room",
+    "name": "Studio 1",
+    "building_id": "BLK-A",
+    "room_code": "Studio 1",
+    "floor": "top",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Studio 1 Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R008",
+    "kind": "room",
+    "name": "Studio 2",
+    "building_id": "BLK-A",
+    "room_code": "Studio 2",
+    "floor": "top",
+    "door_ids": [
+     "D031",
+     "D032",
+     "D035"
+    ],
+    "search": "Studio 2 Block A BLK-A",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238177,
+     8.4510932
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R009",
+    "kind": "room",
+    "name": "Staff Room 1",
+    "building_id": "BLK-B",
+    "room_code": "Staff Room 1",
+    "floor": "ground",
+    "door_ids": [
+     "D030",
+     "D033",
+     "D034"
+    ],
+    "search": "Staff Room 1 Block B BLK-B",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238372,
+     8.4512316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R010",
+    "kind": "room",
+    "name": "Hardware Lab",
+    "building_id": "BLK-B",
+    "room_code": "Hardware Lab",
+    "floor": "ground",
+    "door_ids": [
+     "D030",
+     "D033",
+     "D034"
+    ],
+    "search": "Hardware Lab Block B BLK-B",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238372,
+     8.4512316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R011",
+    "kind": "room",
+    "name": "Amphitheatre 1",
+    "building_id": "BLK-B",
+    "room_code": "Amphitheatre 1",
+    "floor": "ground",
+    "door_ids": [
+     "D030",
+     "D033",
+     "D034"
+    ],
+    "search": "Amphitheatre 1 Block B BLK-B",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238372,
+     8.4512316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R012",
+    "kind": "room",
+    "name": "Studio 3",
+    "building_id": "BLK-B",
+    "room_code": "Studio 3",
+    "floor": "top",
+    "door_ids": [
+     "D030",
+     "D033",
+     "D034"
+    ],
+    "search": "Studio 3 Block B BLK-B",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238372,
+     8.4512316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R013",
+    "kind": "room",
+    "name": "Studio 4",
+    "building_id": "BLK-B",
+    "room_code": "Studio 4",
+    "floor": "top",
+    "door_ids": [
+     "D030",
+     "D033",
+     "D034"
+    ],
+    "search": "Studio 4 Block B BLK-B",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238372,
+     8.4512316
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R014",
+    "kind": "room",
+    "name": "Computer Lab 1",
+    "building_id": "BLK-C",
+    "room_code": "Computer Lab 1",
+    "floor": "ground",
+    "door_ids": [
+     "D019",
+     "D027",
+     "D028",
+     "D029",
+     "D043"
+    ],
+    "search": "Computer Lab 1 Block C BLK-C",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384925,
+     8.451315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R015",
+    "kind": "room",
+    "name": "Computer Lab 2",
+    "building_id": "BLK-C",
+    "room_code": "Computer Lab 2",
+    "floor": "ground",
+    "door_ids": [
+     "D019",
+     "D027",
+     "D028",
+     "D029",
+     "D043"
+    ],
+    "search": "Computer Lab 2 Block C BLK-C",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384925,
+     8.451315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R016",
+    "kind": "room",
+    "name": "Amphitheatre 2",
+    "building_id": "BLK-C",
+    "room_code": "Amphitheatre 2",
+    "floor": "ground",
+    "door_ids": [
+     "D019",
+     "D027",
+     "D028",
+     "D029",
+     "D043"
+    ],
+    "search": "Amphitheatre 2 Block C BLK-C",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384925,
+     8.451315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R017",
+    "kind": "room",
+    "name": "Computer Lab 3",
+    "building_id": "BLK-C",
+    "room_code": "Computer Lab 3",
+    "floor": "top",
+    "door_ids": [
+     "D019",
+     "D027",
+     "D028",
+     "D029",
+     "D043"
+    ],
+    "search": "Computer Lab 3 Block C BLK-C",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384925,
+     8.451315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R018",
+    "kind": "room",
+    "name": "Computer Lab 4",
+    "building_id": "BLK-C",
+    "room_code": "Computer Lab 4",
+    "floor": "top",
+    "door_ids": [
+     "D019",
+     "D027",
+     "D028",
+     "D029",
+     "D043"
+    ],
+    "search": "Computer Lab 4 Block C BLK-C",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384925,
+     8.451315
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R019",
+    "kind": "room",
+    "name": "Classroom 1",
+    "building_id": "BLK-D",
+    "room_code": "Classroom 1",
+    "floor": "ground",
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Classroom 1 Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R020",
+    "kind": "room",
+    "name": "Classroom 2",
+    "building_id": "BLK-D",
+    "room_code": "Classroom 2",
+    "floor": "ground",
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Classroom 2 Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R021",
+    "kind": "room",
+    "name": "Classroom 3",
+    "building_id": "BLK-D",
+    "room_code": "Classroom 3",
+    "floor": "ground",
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Classroom 3 Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R022",
+    "kind": "room",
+    "name": "Classroom 4",
+    "building_id": "BLK-D",
+    "room_code": "Classroom 4",
+    "floor": "ground",
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Classroom 4 Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R023",
+    "kind": "room",
+    "name": "Classroom 5",
+    "building_id": "BLK-D",
+    "room_code": "Classroom 5",
+    "floor": "ground",
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Classroom 5 Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R024",
+    "kind": "room",
+    "name": "Classroom 6",
+    "building_id": "BLK-D",
+    "room_code": "Classroom 6",
+    "floor": "ground",
+    "door_ids": [
+     "D001",
+     "D002",
+     "D003",
+     "D004",
+     "D005",
+     "D006",
+     "D007"
+    ],
+    "search": "Classroom 6 Block D BLK-D",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387926,
+     8.4514193
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R025",
+    "kind": "room",
+    "name": "Library",
+    "building_id": "BLK-E",
+    "room_code": "Library",
+    "floor": "unspecified",
+    "door_ids": [
+     "D015",
+     "D017"
+    ],
+    "search": "Library Block E (Library) BLK-E",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2389617,
+     8.4516242
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R026",
+    "kind": "room",
+    "name": "E-Library",
+    "building_id": "BLK-E",
+    "room_code": "E-Library",
+    "floor": "unspecified",
+    "door_ids": [
+     "D015",
+     "D017"
+    ],
+    "search": "E-Library Block E (Library) BLK-E",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2389617,
+     8.4516242
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R027",
+    "kind": "room",
+    "name": "Classroom 7",
+    "building_id": "BLK-F",
+    "room_code": "Classroom 7",
+    "floor": "ground",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Classroom 7 Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R028",
+    "kind": "room",
+    "name": "Classroom 8",
+    "building_id": "BLK-F",
+    "room_code": "Classroom 8",
+    "floor": "ground",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Classroom 8 Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R029",
+    "kind": "room",
+    "name": "Classroom 9",
+    "building_id": "BLK-F",
+    "room_code": "Classroom 9",
+    "floor": "ground",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Classroom 9 Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R030",
+    "kind": "room",
+    "name": "Classroom 10",
+    "building_id": "BLK-F",
+    "room_code": "Classroom 10",
+    "floor": "ground",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Classroom 10 Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R031",
+    "kind": "room",
+    "name": "Classroom 11",
+    "building_id": "BLK-F",
+    "room_code": "Classroom 11",
+    "floor": "ground",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Classroom 11 Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R032",
+    "kind": "room",
+    "name": "Staff Room 2",
+    "building_id": "BLK-F",
+    "room_code": "Staff Room 2",
+    "floor": "unspecified",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "Staff Room 2 Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R033",
+    "kind": "room",
+    "name": "SSD Department",
+    "building_id": "BLK-F",
+    "room_code": "SSD Department",
+    "floor": "unspecified",
+    "door_ids": [
+     "D008",
+     "D009",
+     "D010",
+     "D011",
+     "D012",
+     "D013",
+     "D014"
+    ],
+    "search": "SSD Department Block F BLK-F",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238696,
+     8.4515832
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R034",
+    "kind": "room",
+    "name": "Studio 5",
+    "building_id": "BLK-CAN",
+    "room_code": "Studio 5",
+    "floor": "unspecified",
+    "door_ids": [
+     "D037",
+     "D039"
+    ],
+    "search": "Studio 5 Canteen block (Studio 5) BLK-CAN",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2381549,
+     8.4515609
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R035",
+    "kind": "room",
+    "name": "Printing Shop",
+    "building_id": "BLK-CAN-PRT",
+    "room_code": "Printing Shop",
+    "floor": "unspecified",
+    "door_ids": [
+     "D036",
+     "D038"
+    ],
+    "search": "Printing Shop Printing shop BLK-CAN-PRT",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2383075,
+     8.451617
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "R036",
+    "kind": "room",
+    "name": "Canteen",
+    "building_id": "BLK-CAN-CNT",
+    "room_code": "Canteen",
+    "floor": "unspecified",
+    "door_ids": [
+     "D040",
+     "D041",
+     "D042"
+    ],
+    "search": "Canteen Canteen BLK-CAN-CNT",
+    "display_point_only": true
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2380086,
+     8.451405
+    ]
+   }
+  }
+ ]
+}

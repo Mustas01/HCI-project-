@@ -1,0 +1,2915 @@
+{
+ "type": "FeatureCollection",
+ "name": "campus-network",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P001",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 185.0,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2396083,
+      8.4518193
+     ],
+     [
+      -13.2395782,
+      8.451812
+     ],
+     [
+      -13.2395414,
+      8.4517961
+     ],
+     [
+      -13.2395136,
+      8.4517769
+     ],
+     [
+      -13.2394849,
+      8.4517495
+     ],
+     [
+      -13.2394322,
+      8.4517226
+     ],
+     [
+      -13.2393641,
+      8.4516816
+     ],
+     [
+      -13.23931,
+      8.451659
+     ],
+     [
+      -13.2392651,
+      8.4516429
+     ],
+     [
+      -13.2392136,
+      8.4516197
+     ],
+     [
+      -13.2391694,
+      8.4515984
+     ],
+     [
+      -13.2391393,
+      8.4515733
+     ],
+     [
+      -13.2391286,
+      8.4515282
+     ],
+     [
+      -13.2391138,
+      8.4514934
+     ],
+     [
+      -13.2390867,
+      8.4514817
+     ],
+     [
+      -13.2390575,
+      8.4514601
+     ],
+     [
+      -13.2390163,
+      8.4514431
+     ],
+     [
+      -13.2389922,
+      8.4514398
+     ],
+     [
+      -13.2389714,
+      8.4514297
+     ],
+     [
+      -13.2389461,
+      8.4514129
+     ],
+     [
+      -13.2389243,
+      8.4514003
+     ],
+     [
+      -13.2388907,
+      8.4513785
+     ],
+     [
+      -13.2388456,
+      8.4513545
+     ],
+     [
+      -13.2387929,
+      8.4513261
+     ],
+     [
+      -13.2387493,
+      8.4513036
+     ],
+     [
+      -13.2387158,
+      8.4512869
+     ],
+     [
+      -13.2386937,
+      8.4512726
+     ],
+     [
+      -13.2386739,
+      8.4512591
+     ],
+     [
+      -13.238686,
+      8.4512378
+     ],
+     [
+      -13.2386969,
+      8.4512206
+     ],
+     [
+      -13.2387154,
+      8.4512281
+     ],
+     [
+      -13.2387315,
+      8.4512364
+     ],
+     [
+      -13.23875,
+      8.451252
+     ],
+     [
+      -13.2387036,
+      8.4512053
+     ],
+     [
+      -13.2386739,
+      8.4512591
+     ],
+     [
+      -13.2386532,
+      8.4512768
+     ],
+     [
+      -13.2386382,
+      8.4512927
+     ],
+     [
+      -13.2386212,
+      8.4513071
+     ],
+     [
+      -13.2386106,
+      8.4513228
+     ],
+     [
+      -13.2386001,
+      8.4513395
+     ],
+     [
+      -13.2385976,
+      8.4513483
+     ],
+     [
+      -13.2385929,
+      8.451356
+     ],
+     [
+      -13.2385909,
+      8.4513694
+     ],
+     [
+      -13.2385884,
+      8.4513784
+     ],
+     [
+      -13.2385861,
+      8.4513874
+     ],
+     [
+      -13.238594,
+      8.4513962
+     ],
+     [
+      -13.2386041,
+      8.4514047
+     ],
+     [
+      -13.2386132,
+      8.4514148
+     ],
+     [
+      -13.2386242,
+      8.4514209
+     ],
+     [
+      -13.2386397,
+      8.4514346
+     ],
+     [
+      -13.2386545,
+      8.4514421
+     ],
+     [
+      -13.2386654,
+      8.4514495
+     ],
+     [
+      -13.238687,
+      8.4514588
+     ],
+     [
+      -13.2387024,
+      8.4514684
+     ],
+     [
+      -13.2387124,
+      8.4514727
+     ],
+     [
+      -13.2387205,
+      8.4514748
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P002",
+    "type": "ramp",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 20.8,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387439,
+      8.4514819
+     ],
+     [
+      -13.2387329,
+      8.4514778
+     ],
+     [
+      -13.2387554,
+      8.4514901
+     ],
+     [
+      -13.2387329,
+      8.4514778
+     ],
+     [
+      -13.2387509,
+      8.4514775
+     ],
+     [
+      -13.2387534,
+      8.4514844
+     ],
+     [
+      -13.2387554,
+      8.4514901
+     ],
+     [
+      -13.2387425,
+      8.4514715
+     ],
+     [
+      -13.2387646,
+      8.45148
+     ],
+     [
+      -13.2387554,
+      8.4514901
+     ],
+     [
+      -13.2387425,
+      8.4514715
+     ],
+     [
+      -13.2387329,
+      8.4514778
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P003",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 24.1,
+    "under_roof_building": "BLK-D",
+    "inside_building_m": 14.8,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387329,
+      8.4514778
+     ],
+     [
+      -13.2387205,
+      8.4514748
+     ],
+     [
+      -13.2387509,
+      8.4514775
+     ],
+     [
+      -13.2387563,
+      8.4514697
+     ],
+     [
+      -13.2387464,
+      8.4514636
+     ],
+     [
+      -13.2387395,
+      8.4514586
+     ],
+     [
+      -13.2387386,
+      8.4514579
+     ],
+     [
+      -13.2387265,
+      8.4514535
+     ],
+     [
+      -13.2387142,
+      8.4514455
+     ],
+     [
+      -13.2387039,
+      8.4514404
+     ],
+     [
+      -13.2386918,
+      8.4514319
+     ],
+     [
+      -13.2386844,
+      8.4514291
+     ],
+     [
+      -13.2386749,
+      8.4514256
+     ],
+     [
+      -13.2386666,
+      8.451419
+     ],
+     [
+      -13.238657,
+      8.4514138
+     ],
+     [
+      -13.238646,
+      8.4514077
+     ],
+     [
+      -13.2386362,
+      8.4514022
+     ],
+     [
+      -13.2386271,
+      8.4513982
+     ],
+     [
+      -13.23862,
+      8.4513937
+     ],
+     [
+      -13.2386123,
+      8.4513886
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P004",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 20.7,
+    "under_roof_building": "BLK-D",
+    "inside_building_m": 20.5,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387648,
+      8.4514708
+     ],
+     [
+      -13.2387563,
+      8.4514697
+     ],
+     [
+      -13.238778,
+      8.451478
+     ],
+     [
+      -13.2387898,
+      8.4514823
+     ],
+     [
+      -13.2387992,
+      8.4514922
+     ],
+     [
+      -13.2388044,
+      8.4514948
+     ],
+     [
+      -13.2388127,
+      8.4514989
+     ],
+     [
+      -13.2388221,
+      8.451503
+     ],
+     [
+      -13.2388247,
+      8.4515041
+     ],
+     [
+      -13.2388362,
+      8.451509
+     ],
+     [
+      -13.2388478,
+      8.4515146
+     ],
+     [
+      -13.2388533,
+      8.4515193
+     ],
+     [
+      -13.2388576,
+      8.4515229
+     ],
+     [
+      -13.2388692,
+      8.4515288
+     ],
+     [
+      -13.2388819,
+      8.4515332
+     ],
+     [
+      -13.2388906,
+      8.4515388
+     ],
+     [
+      -13.2388923,
+      8.4515398
+     ],
+     [
+      -13.2388991,
+      8.4515437
+     ],
+     [
+      -13.2389065,
+      8.4515488
+     ],
+     [
+      -13.2389114,
+      8.4515551
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P005",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 49.5,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387651,
+      8.4514883
+     ],
+     [
+      -13.2387534,
+      8.4514844
+     ],
+     [
+      -13.2387509,
+      8.4514775
+     ],
+     [
+      -13.238771,
+      8.4514931
+     ],
+     [
+      -13.2387793,
+      8.4515049
+     ],
+     [
+      -13.2387897,
+      8.4515139
+     ],
+     [
+      -13.2388016,
+      8.4515257
+     ],
+     [
+      -13.2388143,
+      8.4515377
+     ],
+     [
+      -13.2388262,
+      8.4515426
+     ],
+     [
+      -13.2388563,
+      8.4515588
+     ],
+     [
+      -13.2388852,
+      8.451575
+     ],
+     [
+      -13.2389041,
+      8.4515878
+     ],
+     [
+      -13.2389113,
+      8.4515903
+     ],
+     [
+      -13.2387124,
+      8.4514727
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P006",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 21.7,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388622,
+      8.4515951
+     ],
+     [
+      -13.2388739,
+      8.4516029
+     ],
+     [
+      -13.2388847,
+      8.4516015
+     ],
+     [
+      -13.2388939,
+      8.4515957
+     ],
+     [
+      -13.2389041,
+      8.4515878
+     ],
+     [
+      -13.2388988,
+      8.4515957
+     ],
+     [
+      -13.2388832,
+      8.4516189
+     ],
+     [
+      -13.2388738,
+      8.4516357
+     ],
+     [
+      -13.2388603,
+      8.4516554
+     ],
+     [
+      -13.2388515,
+      8.4516813
+     ],
+     [
+      -13.2388462,
+      8.4516892
+     ],
+     [
+      -13.2388356,
+      8.4517049
+     ],
+     [
+      -13.2388313,
+      8.4517154
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P007",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 36.6,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.238854,
+      8.4515893
+     ],
+     [
+      -13.2388622,
+      8.4515951
+     ],
+     [
+      -13.2388409,
+      8.4515801
+     ],
+     [
+      -13.238835,
+      8.4515765
+     ],
+     [
+      -13.2387995,
+      8.4515548
+     ],
+     [
+      -13.2387798,
+      8.4515427
+     ],
+     [
+      -13.2387644,
+      8.4515332
+     ],
+     [
+      -13.2387332,
+      8.4515141
+     ],
+     [
+      -13.2387007,
+      8.4514941
+     ],
+     [
+      -13.2386949,
+      8.4514908
+     ],
+     [
+      -13.238648,
+      8.4514639
+     ],
+     [
+      -13.2386142,
+      8.4514445
+     ],
+     [
+      -13.2386071,
+      8.4514402
+     ],
+     [
+      -13.2385873,
+      8.4514282
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P008",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 37.0,
+    "under_roof_building": "BLK-F",
+    "inside_building_m": 21.6,
+    "island": true,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388651,
+      8.4516146
+     ],
+     [
+      -13.2385778,
+      8.4514416
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P009",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 9.8,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385873,
+      8.4514282
+     ],
+     [
+      -13.2385751,
+      8.4514223
+     ],
+     [
+      -13.2385684,
+      8.451415
+     ],
+     [
+      -13.2385558,
+      8.4514139
+     ],
+     [
+      -13.2385419,
+      8.4514129
+     ],
+     [
+      -13.238544,
+      8.4514022
+     ],
+     [
+      -13.238554,
+      8.4513941
+     ],
+     [
+      -13.2385579,
+      8.4513875
+     ],
+     [
+      -13.2385574,
+      8.4513806
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P010",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 7.8,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385574,
+      8.4513725
+     ],
+     [
+      -13.2385574,
+      8.4513806
+     ],
+     [
+      -13.238555,
+      8.4513643
+     ],
+     [
+      -13.2385507,
+      8.4513566
+     ],
+     [
+      -13.2385516,
+      8.4513588
+     ],
+     [
+      -13.2385574,
+      8.4513725
+     ],
+     [
+      -13.2385476,
+      8.4513787
+     ],
+     [
+      -13.2385399,
+      8.4513828
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P011",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 78.3,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2386502,
+      8.4512388
+     ],
+     [
+      -13.2386739,
+      8.4512591
+     ],
+     [
+      -13.2386101,
+      8.4512249
+     ],
+     [
+      -13.238605,
+      8.4512233
+     ],
+     [
+      -13.2385674,
+      8.4512114
+     ],
+     [
+      -13.2385343,
+      8.4511946
+     ],
+     [
+      -13.2385079,
+      8.451177
+     ],
+     [
+      -13.2384722,
+      8.4511577
+     ],
+     [
+      -13.2384454,
+      8.4511391
+     ],
+     [
+      -13.2384119,
+      8.4511168
+     ],
+     [
+      -13.2383837,
+      8.4510964
+     ],
+     [
+      -13.2383717,
+      8.4510783
+     ],
+     [
+      -13.2383424,
+      8.4510568
+     ],
+     [
+      -13.2383081,
+      8.4510396
+     ],
+     [
+      -13.2382731,
+      8.451019
+     ],
+     [
+      -13.2382508,
+      8.4509916
+     ],
+     [
+      -13.238238,
+      8.45095
+     ],
+     [
+      -13.2382136,
+      8.4509687
+     ],
+     [
+      -13.2381938,
+      8.450947
+     ],
+     [
+      -13.2381832,
+      8.4509344
+     ],
+     [
+      -13.2381596,
+      8.4509177
+     ],
+     [
+      -13.2381432,
+      8.4509015
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P012",
+    "type": "stairs",
+    "highway": "steps",
+    "accessible": false,
+    "length_m": 3.3,
+    "under_roof_building": "BLK-C",
+    "inside_building_m": 3.3,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385776,
+      8.4512699
+     ],
+     [
+      -13.2385537,
+      8.4512516
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P013",
+    "type": "ramp",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.7,
+    "under_roof_building": "BLK-C",
+    "inside_building_m": 1.7,
+    "island": true,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2384572,
+      8.451389
+     ],
+     [
+      -13.2384629,
+      8.4513752
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P014",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 96.3,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 57.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385405,
+      8.4513431
+     ],
+     [
+      -13.2385507,
+      8.4513566
+     ],
+     [
+      -13.2384352,
+      8.4512628
+     ],
+     [
+      -13.2383162,
+      8.451188
+     ],
+     [
+      -13.2382707,
+      8.4511569
+     ],
+     [
+      -13.2382374,
+      8.4511341
+     ],
+     [
+      -13.2382172,
+      8.4511203
+     ],
+     [
+      -13.2380611,
+      8.4509865
+     ],
+     [
+      -13.2381352,
+      8.4510537
+     ],
+     [
+      -13.2382172,
+      8.4511203
+     ],
+     [
+      -13.2382207,
+      8.4510995
+     ],
+     [
+      -13.2382292,
+      8.4510875
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P015",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 15.9,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 13.4,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2382292,
+      8.4510875
+     ],
+     [
+      -13.2382445,
+      8.4510748
+     ],
+     [
+      -13.2382586,
+      8.4510529
+     ],
+     [
+      -13.2382699,
+      8.4510344
+     ],
+     [
+      -13.2382574,
+      8.4510201
+     ],
+     [
+      -13.2382313,
+      8.4509953
+     ],
+     [
+      -13.2382192,
+      8.4509772
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P016",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 26.9,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 26.2,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2382172,
+      8.4511203
+     ],
+     [
+      -13.2381978,
+      8.4511206
+     ],
+     [
+      -13.2381735,
+      8.4511279
+     ],
+     [
+      -13.2381597,
+      8.4511422
+     ],
+     [
+      -13.2381461,
+      8.451167
+     ],
+     [
+      -13.2381296,
+      8.4511524
+     ],
+     [
+      -13.238109,
+      8.4511317
+     ],
+     [
+      -13.2380863,
+      8.4511061
+     ],
+     [
+      -13.2380669,
+      8.4510963
+     ],
+     [
+      -13.2380454,
+      8.4510916
+     ],
+     [
+      -13.2380289,
+      8.4510779
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P017",
+    "type": "ramp",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 3.5,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 3.5,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2381976,
+      8.4511661
+     ],
+     [
+      -13.2381803,
+      8.4511926
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P018",
+    "type": "stairs",
+    "highway": "steps",
+    "accessible": false,
+    "length_m": 4.8,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 3.7,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2383211,
+      8.4510779
+     ],
+     [
+      -13.238349,
+      8.4510745
+     ],
+     [
+      -13.2383445,
+      8.4510894
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P019",
+    "type": "ramp",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 4.5,
+    "under_roof_building": "BLK-B",
+    "inside_building_m": 4.5,
+    "island": true,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2383498,
+      8.4512805
+     ],
+     [
+      -13.2383384,
+      8.4512964
+     ],
+     [
+      -13.2383237,
+      8.4513116
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P020",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 14.1,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 13.6,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2382172,
+      8.4511203
+     ],
+     [
+      -13.2382374,
+      8.4511341
+     ],
+     [
+      -13.2382182,
+      8.4511453
+     ],
+     [
+      -13.2381976,
+      8.4511661
+     ],
+     [
+      -13.2381803,
+      8.4511926
+     ],
+     [
+      -13.2381692,
+      8.4512099
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P021",
+    "type": "stairs",
+    "highway": "steps",
+    "accessible": false,
+    "length_m": 2.0,
+    "under_roof_building": "BLK-B",
+    "inside_building_m": 2.0,
+    "island": true,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2384467,
+      8.4511683
+     ],
+     [
+      -13.2384616,
+      8.4511783
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P022",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 105.8,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385076,
+      8.4514452
+     ],
+     [
+      -13.2385419,
+      8.4514129
+     ],
+     [
+      -13.2384942,
+      8.4514864
+     ],
+     [
+      -13.2384601,
+      8.4515298
+     ],
+     [
+      -13.2384383,
+      8.4515709
+     ],
+     [
+      -13.2383706,
+      8.4515629
+     ],
+     [
+      -13.2383334,
+      8.4515778
+     ],
+     [
+      -13.2383121,
+      8.4515483
+     ],
+     [
+      -13.2382476,
+      8.4515398
+     ],
+     [
+      -13.2382072,
+      8.4514812
+     ],
+     [
+      -13.2381586,
+      8.4514334
+     ],
+     [
+      -13.2381582,
+      8.4514732
+     ],
+     [
+      -13.2381154,
+      8.4514162
+     ],
+     [
+      -13.2381028,
+      8.4513675
+     ],
+     [
+      -13.2380834,
+      8.4514035
+     ],
+     [
+      -13.238056,
+      8.4514426
+     ],
+     [
+      -13.2380361,
+      8.4514812
+     ],
+     [
+      -13.2379657,
+      8.4514451
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P023",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 23.6,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2384601,
+      8.4515298
+     ],
+     [
+      -13.2384977,
+      8.4515804
+     ],
+     [
+      -13.2385533,
+      8.4516082
+     ],
+     [
+      -13.2385971,
+      8.4516333
+     ],
+     [
+      -13.2386084,
+      8.4516695
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P024",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 9.1,
+    "under_roof_building": "BLK-C",
+    "inside_building_m": 9.1,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385776,
+      8.4512699
+     ],
+     [
+      -13.2385668,
+      8.4512912
+     ],
+     [
+      -13.2385405,
+      8.4513431
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P025",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 12.7,
+    "under_roof_building": "BLK-B",
+    "inside_building_m": 11.0,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2384062,
+      8.4511168
+     ],
+     [
+      -13.2383656,
+      8.4511526
+     ],
+     [
+      -13.2383162,
+      8.451188
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "P026",
+    "type": "footpath",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 34.0,
+    "under_roof_building": "BLK-A",
+    "inside_building_m": 32.4,
+    "island": false,
+    "verified": false,
+    "source": "hand-drawn"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2383211,
+      8.4510779
+     ],
+     [
+      -13.2382707,
+      8.4511569
+     ],
+     [
+      -13.2381872,
+      8.4510172
+     ],
+     [
+      -13.2382192,
+      8.4509772
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C001",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.6,
+    "under_roof_building": null,
+    "inside_building_m": 0.1,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D001, 0.6 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2386433,
+      8.4514122
+     ],
+     [
+      -13.238646,
+      8.4514077
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C002",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.6,
+    "under_roof_building": null,
+    "inside_building_m": 0.1,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D002, 0.6 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2386826,
+      8.4514339
+     ],
+     [
+      -13.2386844,
+      8.4514291
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C003",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.7,
+    "under_roof_building": null,
+    "inside_building_m": 0.2,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D003, 0.7 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.238736,
+      8.4514633
+     ],
+     [
+      -13.2387395,
+      8.4514586
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C004",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.6,
+    "under_roof_building": null,
+    "inside_building_m": 0.1,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D004, 0.6 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388019,
+      8.4514997
+     ],
+     [
+      -13.2388044,
+      8.4514948
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C005",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.9,
+    "under_roof_building": null,
+    "inside_building_m": 0.4,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D005, 0.9 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388483,
+      8.4515252
+     ],
+     [
+      -13.2388533,
+      8.4515193
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C006",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.9,
+    "under_roof_building": null,
+    "inside_building_m": 0.5,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D006, 0.9 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.238888,
+      8.4515471
+     ],
+     [
+      -13.2388923,
+      8.4515398
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C007",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.8,
+    "under_roof_building": null,
+    "inside_building_m": 0.3,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D007, 0.8 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388193,
+      8.4515093
+     ],
+     [
+      -13.2388221,
+      8.451503
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C008",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.4,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D008, 1.4 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388285,
+      8.4515871
+     ],
+     [
+      -13.238835,
+      8.4515765
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C009",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.4,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D009, 1.4 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387928,
+      8.4515656
+     ],
+     [
+      -13.2387995,
+      8.4515548
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C010",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.4,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D010, 1.4 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387575,
+      8.4515444
+     ],
+     [
+      -13.2387644,
+      8.4515332
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C011",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.5,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D011, 1.5 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2387261,
+      8.4515256
+     ],
+     [
+      -13.2387332,
+      8.4515141
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C012",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.5,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D012, 1.5 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.238688,
+      8.4515027
+     ],
+     [
+      -13.2386949,
+      8.4514908
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C013",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.4,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D013, 1.4 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2386417,
+      8.4514748
+     ],
+     [
+      -13.238648,
+      8.4514639
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C014",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.3,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D014, 1.3 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2386009,
+      8.4514504
+     ],
+     [
+      -13.2386071,
+      8.4514402
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C015",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 0.7,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D015, 0.7 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2389041,
+      8.4515992
+     ],
+     [
+      -13.2388988,
+      8.4515957
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C016",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.2,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D017, 1.2 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2388555,
+      8.4516954
+     ],
+     [
+      -13.2388462,
+      8.4516892
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C017",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 1.2,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D019, 1.2 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385309,
+      8.451389
+     ],
+     [
+      -13.2385399,
+      8.4513828
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C018",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 2.9,
+    "under_roof_building": "BLK-C",
+    "inside_building_m": 2.4,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D028, 2.9 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385901,
+      8.4513029
+     ],
+     [
+      -13.2385668,
+      8.4512912
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C019",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 2.5,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D029, 2.5 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2385981,
+      8.4512448
+     ],
+     [
+      -13.238605,
+      8.4512233
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C020",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 3.9,
+    "under_roof_building": "BLK-C",
+    "inside_building_m": 0.5,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from D043, 3.9 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2384728,
+      8.4514525
+     ],
+     [
+      -13.2385076,
+      8.4514452
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "C021",
+    "type": "connector",
+    "highway": "footway",
+    "accessible": true,
+    "length_m": 4.0,
+    "under_roof_building": null,
+    "inside_building_m": 0.0,
+    "island": false,
+    "verified": false,
+    "source": "auto connector from ENT-3, 4.0 m, verify on site"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -13.2396419,
+      8.4518331
+     ],
+     [
+      -13.2396083,
+      8.4518193
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D001",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.6 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2386433,
+     8.4514122
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D002",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.6 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2386826,
+     8.4514339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D003",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.7 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238736,
+     8.4514633
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D004",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.6 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2388019,
+     8.4514997
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D005",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.9 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2388483,
+     8.4515252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D006",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.9 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238888,
+     8.4515471
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D007",
+    "kind": "door",
+    "building_id": "BLK-D",
+    "merged_duplicates": [],
+    "network": "connector 0.8 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2388193,
+     8.4515093
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D008",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.4 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2388285,
+     8.4515871
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D009",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.4 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387928,
+     8.4515656
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D010",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.4 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387575,
+     8.4515444
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D011",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.5 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2387261,
+     8.4515256
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D012",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.5 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238688,
+     8.4515027
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D013",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.4 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2386417,
+     8.4514748
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D014",
+    "kind": "door",
+    "building_id": "BLK-F",
+    "merged_duplicates": [],
+    "network": "connector 1.3 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2386009,
+     8.4514504
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D015",
+    "kind": "door",
+    "building_id": "BLK-E",
+    "merged_duplicates": [
+     "D016"
+    ],
+    "network": "connector 0.7 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2389041,
+     8.4515992
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D017",
+    "kind": "door",
+    "building_id": "BLK-E",
+    "merged_duplicates": [
+     "D018"
+    ],
+    "network": "connector 1.2 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2388555,
+     8.4516954
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D019",
+    "kind": "door",
+    "building_id": "BLK-C",
+    "merged_duplicates": [
+     "D020",
+     "D021",
+     "D022",
+     "D023",
+     "D024",
+     "D025",
+     "D026"
+    ],
+    "network": "connector 1.2 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2385309,
+     8.451389
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D027",
+    "kind": "door",
+    "building_id": "BLK-C",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2385516,
+     8.4513588
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D028",
+    "kind": "door",
+    "building_id": "BLK-C",
+    "merged_duplicates": [],
+    "network": "connector 2.9 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2385901,
+     8.4513029
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D029",
+    "kind": "door",
+    "building_id": "BLK-C",
+    "merged_duplicates": [],
+    "network": "connector 2.5 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2385981,
+     8.4512448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D030",
+    "kind": "door",
+    "building_id": "BLK-B",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384062,
+     8.4511168
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D031",
+    "kind": "door",
+    "building_id": "BLK-A",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238349,
+     8.4510745
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D032",
+    "kind": "door",
+    "building_id": "BLK-A",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2382192,
+     8.4509772
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D033",
+    "kind": "door",
+    "building_id": "BLK-B",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384352,
+     8.4512628
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D034",
+    "kind": "door",
+    "building_id": "BLK-B",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2383162,
+     8.451188
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D035",
+    "kind": "door",
+    "building_id": "BLK-A",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2382172,
+     8.4511203
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D036",
+    "kind": "door",
+    "building_id": "BLK-CAN-PRT",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2383334,
+     8.4515778
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D037",
+    "kind": "door",
+    "building_id": "BLK-CAN",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2382476,
+     8.4515398
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D038",
+    "kind": "door",
+    "building_id": "BLK-CAN-PRT",
+    "merged_duplicates": [],
+    "network": "not connected",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2383448,
+     8.4516339
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D039",
+    "kind": "door",
+    "building_id": "BLK-CAN",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2381582,
+     8.4514732
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D040",
+    "kind": "door",
+    "building_id": "BLK-CAN-CNT",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238056,
+     8.4514426
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D041",
+    "kind": "door",
+    "building_id": "BLK-CAN-CNT",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2380834,
+     8.4514035
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D042",
+    "kind": "door",
+    "building_id": "BLK-CAN-CNT",
+    "merged_duplicates": [],
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2379657,
+     8.4514451
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "D043",
+    "kind": "door",
+    "building_id": "BLK-C",
+    "merged_duplicates": [],
+    "network": "connector 3.9 m",
+    "verified": false,
+    "source": "hand-drawn, desk-traced"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2384728,
+     8.4514525
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ENT-1",
+    "kind": "gate",
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn in Google My Maps"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.238238,
+     8.45095
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ENT-2",
+    "kind": "gate",
+    "network": "on network",
+    "verified": false,
+    "source": "hand-drawn in Google My Maps"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.23875,
+     8.451252
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "ENT-3",
+    "kind": "gate",
+    "network": "connector 4.0 m",
+    "verified": false,
+    "source": "hand-drawn in Google My Maps"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -13.2396419,
+     8.4518331
+    ]
+   }
+  }
+ ]
+}
