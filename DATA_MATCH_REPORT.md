@@ -399,13 +399,14 @@ not establish floor geometry or indoor connectivity.
   buildings, 3 site polygons, 3 entrances, 36 rooms, 42 legend entries, 13
   demo nodes, and 24 proposed edges. Re-running the Python exporter requires
   GeoPandas, Pyogrio, and PyProj.
-- The Expo UI work is in progress: a real-data SVG map, local search and
+- The Expo UI is implemented as a real-data SVG map, local search and
   destination details, demo directions/voice, accessibility preferences,
   local demo QR resolution, and opt-in pedometer display have been added.
-- Validation is not yet complete. At last check the workspace install was not
-  linked, mobile typecheck could not resolve `@lku/campus-data`, and Vitest
-  treated `.geojson` as source code. The package now exposes generated data
-  through TypeScript to address that bundler issue, but tests and mobile
-  typecheck must be rerun after install. Expo startup, browser/device
-  walkthrough, camera scanning, voice playback, and physical step sensing have
-  not been verified. No commit, push, or merge to `main` has been made.
+- Validation passed locally for workspace linking, mobile TypeScript and five
+  campus-data tests. Expo web started and the browser walkthrough passed guest
+  entry, map display, search, Block D details, the 84.2 m demonstration route,
+  demo directions, high contrast, and manual `LKU-CP-0007` resolution.
+  Native camera/QR scanning, voice playback, and physical pedometer behavior
+  have not been verified on a device. The branch is pushed, and `main` is
+  not merged until the complete native checklist passes or the user accepts
+  a web-only demo state.

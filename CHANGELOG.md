@@ -41,7 +41,7 @@
   parking/large-building corner matches are documented in
   `DATA_MATCH_REPORT.md`; Phase 2 remains blocked.
 
-## 2026-12-11 - Real-data-only app integration (in progress)
+## 2026-12-22 - Real-data-only app integration
 
 - **Decision:** stop using the local drawing for positions and do not run the
   drawing georeference script again. The supplied GeoPackage (EPSG:32628),
@@ -60,6 +60,13 @@
 - **Expo:** started porting CampusWay’s green tokens, local map/search/details,
   demonstration directions and voice repeat, persisted accessibility settings,
   guest/student-demo entry, QR demo resolution, and opt-in pedometer display.
-- **Not yet verified:** install/linking, TypeScript, unit tests, lint, Expo
+- **Verified locally:** package linking, mobile TypeScript, campus-data unit
+  tests, Expo web startup, guest entry, real-data map, search, destination
+  details, demo route/directions, high contrast, manual demo QR resolution,
+  and demo step-state separation.
+- **Not yet verified on a physical device:** native camera QR scanning,
+  iOS/Android pedometer permission and updates, and audible Expo Speech
+  playback. Install/linking, lint availability, and other native/device checks
+  remain limited until a physical run is performed.
   startup, browser/device walkthrough, camera scanning, voice playback, and
   physical step sensing. These are not claimed complete.
