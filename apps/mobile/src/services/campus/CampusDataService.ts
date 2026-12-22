@@ -1,17 +1,18 @@
 import {
   CampusLocator,
-  type BuildingObstacle,
   type CheckpointFeature,
   type EdgeFeature,
   type LocatorConfig,
   type NodeFeature,
 } from "@lku/locating-engine";
-
-import { campusApi } from "../api/CampusApi";
 import {
-  readCachedRecord,
-  saveCachedRecord,
-} from "../offline/database";
+  campusFeatures,
+  campusLocations,
+  demoCheckpoints,
+  demoNetwork,
+  type CampusFeature as SharedFeature,
+} from "@lku/campus-data";
+
 import type {
   CampusFeature,
   CampusSummary,
@@ -41,55 +42,181 @@ const locatorConfig: LocatorConfig = {
   allowUnverifiedData: true,
 };
 
-function properties(feature: CampusFeature): Record<string, unknown> {
-  return feature.properties;
+function toApiFeature(feature: SharedFeature): CampusFeature {
+  return {
+    type: feature.type,
+    properties: feature.properties,
+    geometry: feature.geometry,
+  };
 }
 
-function stringProperty(
-  feature: CampusFeature,
-  key: string,
-): string | null {
-  const value = feature.properties[key];
-  return typeof value === "string" && value.length ? value : null;
-}
-
-function numberProperty(feature: CampusFeature, key: string): number | null {
-  const value = feature.properties[key];
-  return typeof value === "number" && Number.isFinite(value) ? value : null;
-}
-
-function coordinatePairs(value: unknown): Array<readonly [number, number]> {
-  if (!Array.isArray(value)) {
-    return [];
-  }
-  return value.flatMap((pair): Array<readonly [number, number]> => {
-    if (
-      Array.isArray(pair) &&
-      pair.length >= 2 &&
-      typeof pair[0] === "number" &&
-      typeof pair[1] === "number"
-    ) {
-      return [[pair[0], pair[1]]];
+function createManifest(): MapManifest {
+  const buildings = campusFeatures
+    .filter((feature) => typeof feature.properties.building_id === "string")
+    .map(toApiFeature);
+  const siteFeatures = campusFeatures
+    .filter(
+      (feature) =>
+        typeof feature.properties.feature_id === "string" &&
+        feature.properties.type !== "entrance",
+    )
+    .map(toApiFeature);
+  const entrances = campusFeatures
+    .filter((feature) => feature.properties.type === "entrance")
+    .map(toApiFeature);
+  const networkNodes: CampusFeature[] = demoNetwork.nodes.map((node) => ({
+    type: "Feature",
+    properties: {
+      node_id: node.node_id,
+      feature_id: node.feature_id,
+      label: node.label,
+      node_type: node.node_type,
+      anchor_type: node.anchor_type,
+      local_x: node.easting_m,
+      local_y: node.northing_m,
+      verification_status: "unverified",
+      geometry_source: "derived_from_real_feature_geometry",
+    },
+    geometry: {
+      type: "Point",
+      coordinates: [node.longitude, node.latitude],
+    },
+  }));
+  const networkEdges: CampusFeature[] = demoNetwork.edges.map((edge) => ({
+    type: "Feature",
+    properties: {
+      edge_id: edge.edge_id,
+      from_node: edge.from_node,
+      to_node: edge.to_node,
+      length_m_approx: edge.length_m,
+      route_type: "demo_connector",
+      directed: "no",
+      access_restriction: "none_known",
+      step_free: "unknown",
+      connection_status: edge.connection_status,
+      verification_status: edge.verification_status,
+      geometry_source: "derived_demo_connector",
+      metric_coordinates: edge.metric_coordinates,
+    },
+    geometry: {
+      type: "LineString",
+      coordinates: edge.coordinates,
+    },
+  }));
+  const checkpoints: CampusFeature[] = demoCheckpoints.map((checkpoint) => {
+    const node = demoNetwork.nodes.find(
+      (item) => item.node_id === checkpoint.node_id,
+    );
+    if (!node) {
+      throw new Error(
+        `Demo checkpoint ${checkpoint.code} has no real-data anchor node.`,
+      );
     }
-    return [];
+    return {
+      type: "Feature",
+      properties: {
+        qr_payload: checkpoint.code,
+        linked_node_id: checkpoint.node_id,
+        verification_status: checkpoint.verification_status,
+        installation_status: checkpoint.installation_status,
+        demo_only: true,
+        geometry_source: "derived_from_real_feature_geometry",
+      },
+      geometry: {
+        type: "Point",
+        coordinates: [node.longitude, node.latitude],
+      },
+    };
   });
+  const legendItems: CampusFeature[] = campusLocations
+    .filter((location) => location.category === "Legend entry")
+    .map((location) => ({
+      type: "Feature",
+      properties: {
+        legend_item_id: location.id,
+        label_as_read: location.name,
+        notes: location.description,
+        verification_status: "unverified",
+        geometry_source: null,
+      },
+      geometry: null,
+    }));
+
+  return {
+    campus_id: "limkokwing-regent-road",
+    campus_code: "LKU-SL",
+    map_version_id: "real-imagery-estimated-v1",
+    map_version: "real-data-draft-v1",
+    map_status: "draft",
+    coordinate_space: "EPSG:4326",
+    srid: 4326,
+    georeferenced: true,
+    gps_available: false,
+    gps_status: "Unavailable until field verification is completed.",
+    dev_unverified_data_enabled: true,
+    contains_unverified_data: true,
+    banner: "Imagery-estimated map data · demo routing only",
+    buildings,
+    facilities: siteFeatures.filter((feature) => {
+      const type = feature.properties.type;
+      return type === "toilet" || type === "parking";
+    }),
+    entrances,
+    legend_items: legendItems,
+    checkpoints,
+    network_nodes: networkNodes,
+    network_edges: networkEdges,
+    campus_boundary: siteFeatures.filter(
+      (feature) => feature.properties.type === "boundary",
+    ),
+  };
+}
+
+const localManifest = createManifest();
+
+export function getDemoCheckpoint(code: string): CampusFeature | null {
+  return (
+    localManifest.checkpoints.find(
+      (feature) => feature.properties.qr_payload === code,
+    ) ?? null
+  );
+}
+
+export function getDemoNode(nodeId: string) {
+  return demoNetwork.nodes.find((node) => node.node_id === nodeId) ?? null;
+}
+
+export function getDefaultDemoOriginNodeId(): string {
+  const entrance = demoNetwork.nodes.find(
+    (node) => node.node_type === "entrance",
+  );
+  const firstNode = demoNetwork.nodes[0];
+  if (!entrance && !firstNode) {
+    throw new Error("The bundled demo network contains no route anchors.");
+  }
+  return (entrance ?? firstNode!).node_id;
 }
 
 function nodeFeatures(manifest: MapManifest): NodeFeature[] {
   return manifest.network_nodes.flatMap((feature) => {
-    const nodeId = stringProperty(feature, "node_id");
-    const localX = numberProperty(feature, "local_x");
-    const localY = numberProperty(feature, "local_y");
-    if (!nodeId || localX === null || localY === null) {
+    const { node_id, local_x, local_y, verification_status } =
+      feature.properties;
+    if (
+      typeof node_id !== "string" ||
+      typeof local_x !== "number" ||
+      typeof local_y !== "number"
+    ) {
       return [];
     }
     return [
       {
-        node_id: nodeId,
-        local_x: localX,
-        local_y: localY,
+        node_id,
+        local_x,
+        local_y,
         verification_status:
-          stringProperty(feature, "verification_status") ?? "unverified",
+          typeof verification_status === "string"
+            ? verification_status
+            : "unverified",
       },
     ];
   });
@@ -97,28 +224,61 @@ function nodeFeatures(manifest: MapManifest): NodeFeature[] {
 
 function edgeFeatures(manifest: MapManifest): EdgeFeature[] {
   return manifest.network_edges.flatMap((feature) => {
-    const edgeId = stringProperty(feature, "edge_id");
-    const fromNode = stringProperty(feature, "from_node");
-    const toNode = stringProperty(feature, "to_node");
-    const length = numberProperty(feature, "length_m_approx");
-    const coordinates = coordinatePairs(feature.geometry?.coordinates);
-    if (!edgeId || !fromNode || !toNode || length === null || coordinates.length < 2) {
+    const {
+      edge_id,
+      from_node,
+      to_node,
+      length_m_approx,
+      metric_coordinates,
+      route_type,
+      directed,
+      access_restriction,
+      step_free,
+      verification_status,
+      confidence,
+    } = feature.properties;
+    if (
+      typeof edge_id !== "string" ||
+      typeof from_node !== "string" ||
+      typeof to_node !== "string" ||
+      typeof length_m_approx !== "number" ||
+      !Array.isArray(metric_coordinates)
+    ) {
+      return [];
+    }
+    const coordinates = metric_coordinates.flatMap(
+      (point): Array<readonly [number, number]> => {
+        if (
+          Array.isArray(point) &&
+          typeof point[0] === "number" &&
+          typeof point[1] === "number"
+        ) {
+          return [[point[0], point[1]]];
+        }
+        return [];
+      },
+    );
+    if (coordinates.length < 2) {
       return [];
     }
     return [
       {
-        edge_id: edgeId,
-        from_node: fromNode,
-        to_node: toNode,
-        route_type: stringProperty(feature, "route_type") ?? "pedestrian",
-        length_m_approx: length,
-        directed: stringProperty(feature, "directed") ?? "no",
+        edge_id,
+        from_node,
+        to_node,
+        route_type: typeof route_type === "string" ? route_type : "demo_connector",
+        length_m_approx,
+        directed: typeof directed === "string" ? directed : "no",
         access_restriction:
-          stringProperty(feature, "access_restriction") ?? "none_known",
-        step_free: stringProperty(feature, "step_free") ?? "unknown",
+          typeof access_restriction === "string"
+            ? access_restriction
+            : "none_known",
+        step_free: typeof step_free === "string" ? step_free : "unknown",
         verification_status:
-          stringProperty(feature, "verification_status") ?? "unverified",
-        confidence: stringProperty(feature, "confidence"),
+          typeof verification_status === "string"
+            ? verification_status
+            : "unverified",
+        confidence: typeof confidence === "string" ? confidence : null,
         coordinates,
       },
     ];
@@ -127,51 +287,31 @@ function edgeFeatures(manifest: MapManifest): EdgeFeature[] {
 
 function checkpointFeatures(manifest: MapManifest): CheckpointFeature[] {
   return manifest.checkpoints.flatMap((feature) => {
-    const code = stringProperty(feature, "qr_payload");
-    const nodeId = stringProperty(feature, "linked_node_id");
-    const verificationStatus = stringProperty(feature, "verification_status");
-    const installationStatus = stringProperty(feature, "installation_status");
+    const {
+      qr_payload,
+      linked_node_id,
+      verification_status,
+      installation_status,
+    } = feature.properties;
     if (
-      !code ||
-      !nodeId ||
-      !verificationStatus ||
-      !installationStatus ||
-      !["verified", "proposed", "unverified"].includes(verificationStatus) ||
-      !["installed", "not_installed"].includes(installationStatus)
+      typeof qr_payload !== "string" ||
+      typeof linked_node_id !== "string" ||
+      (verification_status !== "verified" &&
+        verification_status !== "proposed" &&
+        verification_status !== "unverified") ||
+      (installation_status !== "installed" &&
+        installation_status !== "not_installed")
     ) {
       return [];
     }
     return [
       {
-        code,
-        node_id: nodeId,
-        verification_status: verificationStatus as CheckpointFeature["verification_status"],
-        installation_status:
-          installationStatus as CheckpointFeature["installation_status"],
+        code: qr_payload,
+        node_id: linked_node_id,
+        verification_status,
+        installation_status,
       },
     ];
-  });
-}
-
-function buildingObstacles(manifest: MapManifest): BuildingObstacle[] {
-  return manifest.buildings.flatMap((feature) => {
-    const buildingId = stringProperty(feature, "building_id");
-    const geometry = feature.geometry;
-    if (!buildingId || !geometry) {
-      return [];
-    }
-    const polygonCoordinates =
-      geometry.type === "Polygon"
-        ? [geometry.coordinates]
-        : geometry.type === "MultiPolygon" && Array.isArray(geometry.coordinates)
-          ? geometry.coordinates
-          : [];
-    const rings = polygonCoordinates.flatMap((polygon) =>
-      Array.isArray(polygon)
-        ? polygon.map((ring) => coordinatePairs(ring))
-        : [],
-    );
-    return [{ building_id: buildingId, rings }];
   });
 }
 
@@ -180,7 +320,7 @@ export function createCampusLocator(manifest: MapManifest): CampusLocator {
     nodeFeatures(manifest),
     edgeFeatures(manifest),
     checkpointFeatures(manifest),
-    buildingObstacles(manifest),
+    [],
     {
       ...locatorConfig,
       allowUnverifiedData: manifest.dev_unverified_data_enabled,
@@ -188,94 +328,67 @@ export function createCampusLocator(manifest: MapManifest): CampusLocator {
   );
 }
 
+function locationResult(
+  location: (typeof campusLocations)[number],
+): LocationResult {
+  return {
+    id: location.id,
+    name: location.name,
+    category: location.category,
+    source_layer: location.feature ? "real_data" : "drawing_reference",
+    mapped: location.mapped,
+    routable: Boolean(location.nodeId),
+    route_status: location.nodeId ? "demo_only" : "not_mapped_yet",
+    geometry_source:
+      typeof location.feature?.properties.geometry_source === "string"
+        ? location.feature.properties.geometry_source
+        : null,
+    verification_status: location.mapped
+      ? "estimated_from_imagery"
+      : "not_mapped",
+    confidence: null,
+    used_unverified_data: location.mapped,
+  };
+}
+
 export async function loadCampusSnapshot(): Promise<CampusSnapshot> {
-  try {
-    const campuses = await campusApi.listCampuses();
-    const campus = campuses[0];
-    if (!campus) {
-      throw new Error("The campus API returned no campuses.");
-    }
-    const [manifest, locations] = await Promise.all([
-      campusApi.getMapManifest(campus.id),
-      campusApi.searchLocations(campus.id, ""),
-    ]);
-    await Promise.all([
-      saveCachedRecord("campus", campus, manifest.map_version),
-      saveCachedRecord(`manifest:${campus.id}`, manifest, manifest.map_version),
-      saveCachedRecord(
-        `manifest:${campus.id}:${manifest.map_version}`,
-        manifest,
-        manifest.map_version,
-      ),
-      saveCachedRecord(`locations:${campus.id}`, locations, manifest.map_version),
-    ]);
-    return {
-      campus,
-      manifest,
-      locations,
-      offline: false,
-      stale: manifest.map_status !== "published",
-      error: null,
-    };
-  } catch (error) {
-    const campus = await readCachedRecord<CampusSummary>("campus");
-    const manifest = campus
-      ? await readCachedRecord<MapManifest>(`manifest:${campus.id}`)
-      : null;
-    if (!campus || !manifest) {
-      throw error;
-    }
-    const locations =
-      (await readCachedRecord<LocationResult[]>(`locations:${campus.id}`)) ?? [];
-    return {
-      campus,
-      manifest,
-      locations,
-      offline: true,
-      stale: manifest.map_status !== "published",
-      error: error instanceof Error ? error.message : "Campus API is unavailable.",
-    };
-  }
+  const locations = campusLocations.map(locationResult);
+  return {
+    campus: {
+      id: localManifest.campus_id,
+      code: localManifest.campus_code,
+      name: "CampusWay · Limkokwing University Sierra Leone",
+      status: "draft",
+      coordinate_space: "EPSG:4326",
+    },
+    manifest: localManifest,
+    locations,
+    offline: false,
+    stale: false,
+    error: null,
+  };
 }
 
 export async function searchCachedLocations(
-  campusId: string,
+  _campusId: string,
   query: string,
 ): Promise<LocationResult[]> {
-  const locations =
-    (await readCachedRecord<LocationResult[]>(`locations:${campusId}`)) ?? [];
   const normalized = query.trim().toLocaleLowerCase();
-  return locations.filter((location) =>
-    `${location.name} ${location.category}`.toLocaleLowerCase().includes(normalized),
-  );
+  return campusLocations
+    .filter((location) =>
+      `${location.name} ${location.category} ${location.description}`
+        .toLocaleLowerCase()
+        .includes(normalized),
+    )
+    .map(locationResult);
 }
 
 export async function searchCampusLocations(
   campusId: string,
   query: string,
-  online: boolean,
+  _online: boolean,
 ): Promise<LocationResult[]> {
-  if (!online) {
-    return searchCachedLocations(campusId, query);
-  }
-  try {
-    const results = await campusApi.searchLocations(campusId, query);
-    if (!query.trim()) {
-      await saveCachedRecord(
-        `locations:${campusId}`,
-        results,
-        (await readCachedRecord<MapManifest>(`manifest:${campusId}`))
-          ?.map_version ?? null,
-      );
-    }
-    return results;
-  } catch (error) {
-    const cached = await searchCachedLocations(campusId, query);
-    if (cached.length) {
-      return cached;
-    }
-    throw error;
-  }
+  return searchCachedLocations(campusId, query);
 }
 
 export function getWaypointNodes(manifest: MapManifest): Array<{
@@ -284,16 +397,18 @@ export function getWaypointNodes(manifest: MapManifest): Array<{
   verificationStatus: string;
 }> {
   return manifest.network_nodes.flatMap((feature) => {
-    const nodeId = properties(feature).node_id;
-    if (typeof nodeId !== "string") {
+    const { node_id, label, verification_status } = feature.properties;
+    if (typeof node_id !== "string") {
       return [];
     }
     return [
       {
-        id: nodeId,
-        label: `Mapped network waypoint ${nodeId}`,
+        id: node_id,
+        label: typeof label === "string" ? label : node_id,
         verificationStatus:
-          stringProperty(feature, "verification_status") ?? "unverified",
+          typeof verification_status === "string"
+            ? verification_status
+            : "unverified",
       },
     ];
   });

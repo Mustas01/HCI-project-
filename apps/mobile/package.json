@@ -4,6 +4,7 @@
   "main": "index.ts",
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
+    "@lku/campus-data": "*",
     "@lku/locating-engine": "*",
     "@react-native-community/netinfo": "12.0.1",
     "@react-navigation/native": "^7.5.3",

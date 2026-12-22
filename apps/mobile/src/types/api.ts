@@ -3,7 +3,7 @@ export type CampusSummary = {
   code: string;
   name: string;
   status: string;
-  coordinate_space: "LOCAL_DRAWING_METRES";
+  coordinate_space: "EPSG:4326";
 };
 
 export type GeoJsonGeometry = {
@@ -23,8 +23,8 @@ export type MapManifest = {
   map_version_id: string;
   map_version: string;
   map_status: string;
-  coordinate_space: "LOCAL_DRAWING_METRES";
-  srid: 0;
+  coordinate_space: "EPSG:4326";
+  srid: 4326;
   georeferenced: boolean;
   gps_available: boolean;
   gps_status: string;
@@ -33,6 +33,7 @@ export type MapManifest = {
   banner: string;
   buildings: CampusFeature[];
   facilities: CampusFeature[];
+  entrances: CampusFeature[];
   legend_items: CampusFeature[];
   checkpoints: CampusFeature[];
   network_nodes: CampusFeature[];

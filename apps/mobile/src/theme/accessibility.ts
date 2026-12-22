@@ -9,6 +9,7 @@ export type AccessibilityPreferences = {
   colorFilter: ColorFilter;
   reducedMotion: boolean;
   keyboardFocus: boolean;
+  speechRate: number;
 };
 
 export type AppPalette = {
@@ -33,6 +34,7 @@ export const defaultAccessibilityPreferences: AccessibilityPreferences = {
   colorFilter: "normal",
   reducedMotion: false,
   keyboardFocus: true,
+  speechRate: 1,
 };
 
 export function paletteFor(
@@ -81,15 +83,15 @@ export function paletteFor(
     };
   }
   return {
-    background: "#F5F7FA",
+    background: "#F5F8F6",
     surface: "#FFFFFF",
-    text: "#17212B",
-    mutedText: "#52616F",
-    primary: "#125C72",
+    text: "#172B24",
+    mutedText: "#53635B",
+    primary: "#087A52",
     onPrimary: "#FFFFFF",
-    border: "#CBD5DF",
+    border: "#E2EAE5",
     warning: "#FFF2C6",
     warningText: "#513B00",
-    success: "#D8F1E2",
+    success: "#DCEFE5",
   };
 }

@@ -1,4 +1,5 @@
 import * as SQLite from "expo-sqlite";
+import { Platform } from "react-native";
 
 let databasePromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
@@ -35,6 +36,15 @@ export async function getOrCreateValue(
   key: string,
   create: () => string,
 ): Promise<string> {
+  if (Platform.OS === "web") {
+    const existing = globalThis.localStorage?.getItem(`app_state:${key}`);
+    if (existing !== null) {
+      return existing;
+    }
+    const value = create();
+    globalThis.localStorage?.setItem(`app_state:${key}`, value);
+    return value;
+  }
   const database = await getDatabase();
   const existing = await database.getFirstAsync<{ value: string }>(
     "SELECT value FROM app_state WHERE key = ?",
@@ -64,6 +74,13 @@ export async function saveCachedRecord(
   payload: unknown,
   mapVersion: string | null,
 ): Promise<void> {
+  if (Platform.OS === "web") {
+    globalThis.localStorage?.setItem(
+      `cached_record:${key}`,
+      JSON.stringify(payload),
+    );
+    return;
+  }
   const database = await getDatabase();
   await database.runAsync(
     `INSERT INTO cached_records (key, payload_json, map_version, cached_at)
@@ -80,6 +97,10 @@ export async function saveCachedRecord(
 }
 
 export async function readCachedRecord<T>(key: string): Promise<T | null> {
+  if (Platform.OS === "web") {
+    const value = globalThis.localStorage?.getItem(`cached_record:${key}`);
+    return value ? (JSON.parse(value) as T) : null;
+  }
   const database = await getDatabase();
   const row = await database.getFirstAsync<{ payload_json: string }>(
     "SELECT payload_json FROM cached_records WHERE key = ?",
@@ -89,6 +110,10 @@ export async function readCachedRecord<T>(key: string): Promise<T | null> {
 }
 
 export async function saveAppState(key: string, value: string): Promise<void> {
+  if (Platform.OS === "web") {
+    globalThis.localStorage?.setItem(`app_state:${key}`, value);
+    return;
+  }
   const database = await getDatabase();
   await database.runAsync(
     `INSERT INTO app_state (key, value) VALUES (?, ?)
@@ -99,6 +124,9 @@ export async function saveAppState(key: string, value: string): Promise<void> {
 }
 
 export async function readAppState(key: string): Promise<string | null> {
+  if (Platform.OS === "web") {
+    return globalThis.localStorage?.getItem(`app_state:${key}`) ?? null;
+  }
   const database = await getDatabase();
   const row = await database.getFirstAsync<{ value: string }>(
     "SELECT value FROM app_state WHERE key = ?",

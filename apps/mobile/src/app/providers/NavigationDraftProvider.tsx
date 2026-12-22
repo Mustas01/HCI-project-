@@ -15,9 +15,11 @@ import {
 
 type NavigationDraftContextValue = {
   originCheckpointCode: string | null;
+  originNodeId: string | null;
   originEvidence: "pending" | "server_verified" | "dev_unverified" | null;
   originScanEventId: string | null;
   setOriginCheckpointCode(code: string | null): Promise<void>;
+  setOriginNodeId(nodeId: string | null): Promise<void>;
   setOriginEvidence(
     evidence: "pending" | "server_verified" | "dev_unverified" | null,
   ): Promise<void>;
@@ -29,6 +31,7 @@ const NavigationDraftContext =
 
 export function NavigationDraftProvider({ children }: PropsWithChildren) {
   const [originCheckpointCode, setOrigin] = useState<string | null>(null);
+  const [originNodeId, setOriginNodeIdState] = useState<string | null>(null);
   const [originEvidence, setOriginEvidenceState] = useState<
     "pending" | "server_verified" | "dev_unverified" | null
   >(null);
@@ -47,6 +50,7 @@ export function NavigationDraftProvider({ children }: PropsWithChildren) {
       .then(async () => {
         const evidence = await readAppState("navigation_origin_evidence");
         const eventId = await readAppState("navigation_origin_event_id");
+        const nodeId = await readAppState("navigation_origin_node_id");
         if (
           active &&
           (evidence === "pending" ||
@@ -57,6 +61,7 @@ export function NavigationDraftProvider({ children }: PropsWithChildren) {
         }
         if (active) {
           setOriginScanEventIdState(eventId || null);
+          setOriginNodeIdState(nodeId || null);
         }
       })
       .catch((error: unknown) => {
@@ -69,6 +74,10 @@ export function NavigationDraftProvider({ children }: PropsWithChildren) {
     return () => {
       active = false;
     };
+  }, []);
+  const setOriginNodeId = useCallback(async (nodeId: string | null) => {
+    setOriginNodeIdState(nodeId);
+    await saveAppState("navigation_origin_node_id", nodeId ?? "");
   }, []);
 
   const setOriginCheckpointCode = useCallback(async (code: string | null) => {
@@ -95,17 +104,21 @@ export function NavigationDraftProvider({ children }: PropsWithChildren) {
   const value = useMemo(
     () => ({
       originCheckpointCode,
+      originNodeId,
       originEvidence,
       originScanEventId,
       setOriginCheckpointCode,
+      setOriginNodeId,
       setOriginEvidence,
       setOriginScanEventId,
     }),
     [
       originCheckpointCode,
+      originNodeId,
       originEvidence,
       originScanEventId,
       setOriginCheckpointCode,
+      setOriginNodeId,
       setOriginEvidence,
       setOriginScanEventId,
     ],

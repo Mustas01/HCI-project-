@@ -6,9 +6,7 @@ import { AppButton } from "../../components/AppButton";
 import { AppText } from "../../components/AppText";
 import { Screen } from "../../components/Screen";
 import { useAccessibility } from "../../app/providers/AccessibilityProvider";
-import { useCampus } from "../../app/providers/CampusProvider";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
-import { campusApi } from "../../services/api/CampusApi";
 import { readAppState, saveAppState } from "../../services/offline/database";
 import {
   stepSensorService,
@@ -19,7 +17,6 @@ type Props = NativeStackScreenProps<RootStackParamList, "Settings">;
 
 export function SettingsScreen(_props: Props) {
   const { preferences, updatePreferences, palette } = useAccessibility();
-  const { snapshot, online } = useCampus();
   const [stepEnabled, setStepEnabled] = useState(false);
   const [permission, setPermission] = useState<StepPermissionStatus | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -51,44 +48,36 @@ export function SettingsScreen(_props: Props) {
     };
   }, []);
 
-  async function enableStepTracking() {
-    if (!snapshot) {
-      return;
-    }
+  async function toggleStepTracking() {
     setSaving(true);
     setMessage(null);
     try {
-      if (!online) {
-        throw new Error(
-          "Connect to the network to save step-count consent before requesting sensor permission.",
-        );
+      if (stepEnabled) {
+        await saveAppState("navigation_steps_consent", "false");
+        await saveAppState("navigation_steps_enabled", "false");
+        setStepEnabled(false);
+        setMessage("Step counting is off. No step stream will be started.");
+        return;
       }
-      await campusApi.recordConsent(
-        snapshot.campus.id,
-        "navigation_steps",
-        true,
-      );
+
+      await saveAppState("navigation_steps_consent", "true");
       const status = await stepSensorService.requestPermission();
       setPermission(status);
       if (!status.available || !status.granted) {
-        await campusApi.recordConsent(
-          snapshot.campus.id,
-          "navigation_steps",
-          false,
-        );
+        await saveAppState("navigation_steps_consent", "false");
         await saveAppState("navigation_steps_enabled", "false");
         setStepEnabled(false);
         setMessage(
           status.available
-            ? "Step permission was denied. Navigation remains available without step tracking."
-            : "No step sensor is available. Navigation remains available without step tracking.",
+            ? "Step permission was not granted. Step counting remains off."
+            : "No step sensor is available. Step counting remains off.",
         );
         return;
       }
       await saveAppState("navigation_steps_enabled", "true");
       setStepEnabled(true);
       setMessage(
-        "Step tracking is enabled for navigation sessions. You can turn it off here.",
+        "Step counting is enabled by your choice. It estimates movement only and never proves a route.",
       );
     } catch (error) {
       setMessage(
@@ -101,38 +90,12 @@ export function SettingsScreen(_props: Props) {
     }
   }
 
-  async function disableStepTracking() {
-    if (!snapshot || !online) {
-      setMessage("Connect to the network to revoke server-side step consent.");
-      return;
-    }
-    setSaving(true);
-    try {
-      await campusApi.recordConsent(
-        snapshot.campus.id,
-        "navigation_steps",
-        false,
-      );
-      await saveAppState("navigation_steps_enabled", "false");
-      setStepEnabled(false);
-      setMessage("Step tracking is off and consent has been revoked.");
-    } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Step consent could not be revoked.",
-      );
-    } finally {
-      setSaving(false);
-    }
-  }
-
   async function setPreference(
-    key: keyof typeof preferences,
-    value: boolean | number | "normal" | "grayscale" | "sepia",
+    updates: Parameters<typeof updatePreferences>[0],
   ) {
     try {
-      await updatePreferences({ [key]: value });
+      await updatePreferences(updates);
+      setMessage(null);
     } catch (error) {
       setMessage(
         error instanceof Error
@@ -156,7 +119,7 @@ export function SettingsScreen(_props: Props) {
   );
 
   return (
-    <Screen title="Settings & privacy">
+    <Screen title="Settings & accessibility">
       <AppText variant="title">Accessibility</AppText>
       <AppText>Text size: {Math.round(preferences.fontScale * 100)}%</AppText>
       <View style={styles.row}>
@@ -165,10 +128,12 @@ export function SettingsScreen(_props: Props) {
           tone="secondary"
           disabled={preferences.fontScale <= 0.9}
           onPress={() =>
-            void setPreference(
-              "fontScale",
-              Math.max(0.9, Number((preferences.fontScale - 0.1).toFixed(1))),
-            )
+            void setPreference({
+              fontScale: Math.max(
+                0.9,
+                Number((preferences.fontScale - 0.1).toFixed(1)),
+              ),
+            })
           }
         />
         <AppButton
@@ -176,30 +141,50 @@ export function SettingsScreen(_props: Props) {
           tone="secondary"
           disabled={preferences.fontScale >= 1.5}
           onPress={() =>
-            void setPreference(
-              "fontScale",
-              Math.min(1.5, Number((preferences.fontScale + 0.1).toFixed(1))),
-            )
+            void setPreference({
+              fontScale: Math.min(
+                1.5,
+                Number((preferences.fontScale + 0.1).toFixed(1)),
+              ),
+            })
           }
         />
       </View>
       {settingButton("High contrast", preferences.highContrast, () =>
-        void setPreference("highContrast", !preferences.highContrast),
+        void setPreference({ highContrast: !preferences.highContrast }),
       )}
       {settingButton("Voice assistance", preferences.voiceAssistance, () =>
-        void setPreference("voiceAssistance", !preferences.voiceAssistance),
+        void setPreference({ voiceAssistance: !preferences.voiceAssistance }),
       )}
-      {settingButton("Dyslexia-friendly reading spacing", preferences.dyslexiaFriendly, () =>
-        void setPreference("dyslexiaFriendly", !preferences.dyslexiaFriendly),
+      <AppText>
+        Voice speed: {preferences.speechRate.toFixed(1)}×
+      </AppText>
+      <View style={styles.row}>
+        {[0.7, 1, 1.3, 1.6].map((rate) => (
+          <AppButton
+            key={rate}
+            label={`${rate.toFixed(1)}×`}
+            tone={preferences.speechRate === rate ? "primary" : "secondary"}
+            onPress={() => void setPreference({ speechRate: rate })}
+          />
+        ))}
+      </View>
+      {settingButton(
+        "Dyslexia-friendly reading spacing",
+        preferences.dyslexiaFriendly,
+        () =>
+          void setPreference({
+            dyslexiaFriendly: !preferences.dyslexiaFriendly,
+          }),
       )}
       {settingButton("Reading guide", preferences.readingGuide, () =>
-        void setPreference("readingGuide", !preferences.readingGuide),
+        void setPreference({ readingGuide: !preferences.readingGuide }),
       )}
       {settingButton("Reduced motion", preferences.reducedMotion, () =>
-        void setPreference("reducedMotion", !preferences.reducedMotion),
+        void setPreference({ reducedMotion: !preferences.reducedMotion }),
       )}
       {settingButton("Enhanced keyboard focus", preferences.keyboardFocus, () =>
-        void setPreference("keyboardFocus", !preferences.keyboardFocus),
+        void setPreference({ keyboardFocus: !preferences.keyboardFocus }),
       )}
       <AppText>Colour filter: {preferences.colorFilter}</AppText>
       <View style={styles.row}>
@@ -208,38 +193,32 @@ export function SettingsScreen(_props: Props) {
             key={filter}
             label={filter}
             tone={preferences.colorFilter === filter ? "primary" : "secondary"}
-            onPress={() => void setPreference("colorFilter", filter)}
+            onPress={() => void setPreference({ colorFilter: filter })}
           />
         ))}
       </View>
       <AppButton
         label="Reset accessibility settings"
         tone="quiet"
-        onPress={() => {
-          void updatePreferences({
+        onPress={() =>
+          void setPreference({
             fontScale: 1,
             highContrast: false,
             voiceAssistance: false,
+            speechRate: 1,
             dyslexiaFriendly: false,
             readingGuide: false,
             colorFilter: "normal",
             reducedMotion: false,
             keyboardFocus: true,
-          }).catch((error: unknown) =>
-            setMessage(
-              error instanceof Error
-                ? error.message
-                : "Accessibility settings could not be reset.",
-            ),
-          );
-        }}
+          })
+        }
       />
 
-      <AppText variant="title">Step measurement consent</AppText>
+      <AppText variant="title">Optional step counting</AppText>
       <AppText>
-        If enabled, the app reads step-counter updates during navigation and
-        stores step deltas. Counts estimate movement only; they do not prove a
-        route. Step permission is separate from precise location permission.
+        Step measurement is separate from route location and progress. Step
+        counts estimate movement only; they do not prove a walked route.
       </AppText>
       <AppText variant="caption">
         Sensor status:{" "}
@@ -254,25 +233,19 @@ export function SettingsScreen(_props: Props) {
       <AppButton
         label={
           saving
-            ? "Saving consent…"
+            ? "Saving…"
             : stepEnabled
-              ? "Turn off navigation step tracking"
-              : "I agree; save consent and request step permission"
+              ? "Turn off step counting"
+              : "Opt in and request step permission"
         }
-        disabled={saving || !snapshot || (stepEnabled && !online)}
-        onPress={() =>
-          void (stepEnabled ? disableStepTracking() : enableStepTracking())
-        }
+        disabled={saving}
+        onPress={() => void toggleStepTracking()}
       />
       <AppText variant="title">Precise location</AppText>
       <AppText>
-        GPS is unavailable until campus control points are surveyed and the
-        local-to-WGS84 transform is configured. No GPS permission is requested
-        in this build.
+        GPS is unavailable until field verification supports production
+        positioning. No GPS permission is requested in this build.
       </AppText>
-      {snapshot?.manifest.gps_status ? (
-        <AppText>{snapshot.manifest.gps_status}</AppText>
-      ) : null}
       {message ? (
         <AppText
           accessibilityLiveRegion="assertive"

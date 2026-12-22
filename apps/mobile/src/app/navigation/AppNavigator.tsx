@@ -7,6 +7,8 @@ import { ActivityScreen } from "../../features/activity-mode/ActivityScreen";
 import { HistoryScreen } from "../../features/history/HistoryScreen";
 import { HomeScreen } from "../../features/campus-map/HomeScreen";
 import { SearchScreen } from "../../features/destination-search/SearchScreen";
+import { LocationDetailsScreen } from "../../features/destination-search/LocationDetailsScreen";
+import { DemoNavigationScreen } from "../../features/navigation-sessions/DemoNavigationScreen";
 import { NavigationScreen } from "../../features/navigation-sessions/NavigationScreen";
 import { RoutePreviewScreen } from "../../features/navigation-sessions/RoutePreviewScreen";
 import { SessionSummaryScreen } from "../../features/navigation-sessions/SessionSummaryScreen";
@@ -45,6 +47,16 @@ export function AppNavigator() {
             name="Search"
             component={SearchScreen}
             options={{ title: "Find a place" }}
+          />
+          <Stack.Screen
+            name="LocationDetails"
+            component={LocationDetailsScreen}
+            options={{ title: "Location details" }}
+          />
+          <Stack.Screen
+            name="DemoNavigation"
+            component={DemoNavigationScreen}
+            options={{ title: "Demo directions" }}
           />
           <Stack.Screen
             name="QRScanner"

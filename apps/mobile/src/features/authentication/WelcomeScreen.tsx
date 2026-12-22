@@ -4,61 +4,61 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AppButton } from "../../components/AppButton";
 import { AppText } from "../../components/AppText";
 import { Screen } from "../../components/Screen";
-import { useCampus } from "../../app/providers/CampusProvider";
-import { useAccessibility } from "../../app/providers/AccessibilityProvider";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
+import { saveAppState } from "../../services/offline/database";
+import { useAccessibility } from "../../app/providers/AccessibilityProvider";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Welcome">;
 
 export function WelcomeScreen({ navigation }: Props) {
-  const { snapshot, error } = useCampus();
   const { palette } = useAccessibility();
+
+  async function enter(accountType: "guest" | "student") {
+    await saveAppState("campusway_account_type", accountType);
+    navigation.replace("Home");
+  }
+
   return (
-    <Screen title="Limkokwing Smart Campus" style={styles.content}>
-      <AppText>
-        Find mapped campus paths and locations. This pilot uses local drawing
-        metres; it is not GPS-enabled or field-verified.
+    <Screen title="CampusWay" style={styles.content}>
+      <AppText variant="title" style={styles.subtitle}>
+        Find your way around campus.
       </AppText>
-      <View style={styles.notice}>
-        <AppText variant="caption">
-          Before you begin: navigation works without step or location
-          permissions. Step counting and precise location are separate opt-ins.
-          Offline checkpoint scans remain pending until the server validates
-          them.
+      <AppText>
+        Explore real-data building and site locations for Limkokwing University
+        Sierra Leone.
+      </AppText>
+      <View style={[styles.notice, { backgroundColor: palette.warning }]}>
+        <AppText style={{ color: palette.warningText, fontWeight: "800" }}>
+          Demonstration map and routes
+        </AppText>
+        <AppText style={{ color: palette.warningText }} variant="caption">
+          Coordinates are estimated from Google My Maps imagery. Straight-line
+          connectors are not verified walking paths. Student mode is a local
+          demo only; no identity provider is configured.
         </AppText>
       </View>
-      {snapshot?.manifest.contains_unverified_data ? (
-        <View style={[styles.warning, { backgroundColor: palette.warning }]}>
-          <AppText style={{ color: palette.warningText }}>
-            Unverified map data
-          </AppText>
-        </View>
-      ) : null}
-      {error ? <AppText accessibilityLiveRegion="polite">{error}</AppText> : null}
+      <AppText variant="caption">
+        Step tracking is optional and separate from location. Camera and motion
+        permissions are requested only when you choose those features.
+      </AppText>
       <AppButton
         label="Continue as guest"
-        onPress={() => navigation.replace("Home")}
+        onPress={() => void enter("guest")}
       />
       <AppButton
-        label="Sign in (identity provider not configured)"
+        label="Student access (demo only)"
         tone="secondary"
-        disabled
+        onPress={() => void enter("student")}
       />
+      <AppText style={{ color: palette.mutedText }} variant="caption">
+        Student demo mode is not an authenticated university account.
+      </AppText>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
   content: { justifyContent: "center" },
-  notice: {
-    borderWidth: 1,
-    borderColor: "#B68725",
-    borderRadius: 12,
-    padding: 14,
-  },
-  warning: {
-    backgroundColor: "#FFF2C6",
-    padding: 12,
-    borderRadius: 10,
-  },
+  subtitle: { color: "#087A52", fontWeight: "800" },
+  notice: { borderRadius: 12, padding: 14, gap: 5 },
 });

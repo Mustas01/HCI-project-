@@ -2,6 +2,12 @@ export type RootStackParamList = {
   Welcome: undefined;
   Home: undefined;
   Search: undefined;
+  LocationDetails: { locationId: string };
+  DemoNavigation: {
+    originNodeId: string;
+    destinationNodeId: string;
+    destinationName: string;
+  };
   QRScanner: { sessionId?: string } | undefined;
   RoutePreview: {
     originCheckpointCode: string;

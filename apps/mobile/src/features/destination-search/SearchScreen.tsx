@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { StyleSheet, TextInput, View } from "react-native";
+import { Pressable, StyleSheet, TextInput } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { AppText } from "../../components/AppText";
@@ -14,7 +14,7 @@ import type { LocationResult } from "../../types/api";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Search">;
 
-export function SearchScreen(_props: Props) {
+export function SearchScreen({ navigation }: Props) {
   const { snapshot, online } = useCampus();
   const { palette } = useAccessibility();
   const [query, setQuery] = useState("");
@@ -61,8 +61,8 @@ export function SearchScreen(_props: Props) {
   return (
     <Screen title="Search campus locations">
       <AppText>
-        Search the supplied building, facility and legend data. Locations
-        without a surveyed entrance or graph link cannot be routed to yet.
+        Suggestions use real-data buildings and site features. Rooms and legend
+        entries are searchable text only and are not mapped.
       </AppText>
       <TextInput
         accessibilityLabel="Search campus locations"
@@ -84,8 +84,15 @@ export function SearchScreen(_props: Props) {
       {loading ? <AppText>Searching…</AppText> : null}
       {error ? <AppText accessibilityLiveRegion="polite">{error}</AppText> : null}
       {results.map((location) => (
-        <View
+        <Pressable
           key={location.id}
+          accessibilityRole="button"
+          accessibilityLabel={`${location.name}, ${location.category}. ${
+            location.routable ? "Demonstration route available." : "Not mapped yet."
+          }`}
+          onPress={() =>
+            navigation.navigate("LocationDetails", { locationId: location.id })
+          }
           style={[styles.result, { borderColor: palette.border as string }]}
         >
           <AppText style={styles.name}>{location.name || location.id}</AppText>
@@ -94,12 +101,10 @@ export function SearchScreen(_props: Props) {
           </AppText>
           <AppText variant="caption">
             {location.routable
-              ? "Route available"
-              : location.route_status === "not_mapped_yet"
-                ? "Not mapped yet"
-                : "No verified entrance or graph link; route unavailable"}
+              ? "Demonstration route available · not a verified walking path"
+              : "Not mapped yet"}
           </AppText>
-        </View>
+        </Pressable>
       ))}
       {!loading && !error && !results.length ? (
         <AppText>No matching source locations were found.</AppText>

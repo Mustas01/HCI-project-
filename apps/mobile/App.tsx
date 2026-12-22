@@ -1,4 +1,5 @@
 import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { AccessibilityProvider } from "./src/app/providers/AccessibilityProvider";
 import { CampusProvider } from "./src/app/providers/CampusProvider";
@@ -20,12 +21,14 @@ function Application() {
 
 export default function App() {
   return (
-    <AccessibilityProvider>
-      <CampusProvider>
-        <NavigationDraftProvider>
-          <Application />
-        </NavigationDraftProvider>
-      </CampusProvider>
-    </AccessibilityProvider>
+    <SafeAreaProvider>
+      <AccessibilityProvider>
+        <CampusProvider>
+          <NavigationDraftProvider>
+            <Application />
+          </NavigationDraftProvider>
+        </CampusProvider>
+      </AccessibilityProvider>
+    </SafeAreaProvider>
   );
 }
