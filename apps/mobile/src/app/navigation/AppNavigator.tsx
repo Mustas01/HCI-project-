@@ -14,6 +14,7 @@ import { RoutePreviewScreen } from "../../features/navigation-sessions/RoutePrev
 import { SessionSummaryScreen } from "../../features/navigation-sessions/SessionSummaryScreen";
 import { QrScannerScreen } from "../../features/qr-checkpoints/QrScannerScreen";
 import { SettingsScreen } from "../../features/settings/SettingsScreen";
+import { ComponentPreviewScreen } from "../../features/settings/ComponentPreviewScreen";
 import { WelcomeScreen } from "../../features/authentication/WelcomeScreen";
 import type { RootStackParamList } from "./RootStackParamList";
 
@@ -92,6 +93,11 @@ export function AppNavigator() {
             name="Settings"
             component={SettingsScreen}
             options={{ title: "Settings & privacy" }}
+          />
+          <Stack.Screen
+            name="ComponentPreview"
+            component={ComponentPreviewScreen}
+            options={{ title: "Component preview" }}
           />
         </Stack.Navigator>
       </NavigationContainer>

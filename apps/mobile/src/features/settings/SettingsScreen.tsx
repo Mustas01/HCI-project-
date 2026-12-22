@@ -15,7 +15,7 @@ import {
 
 type Props = NativeStackScreenProps<RootStackParamList, "Settings">;
 
-export function SettingsScreen(_props: Props) {
+export function SettingsScreen({ navigation }: Props) {
   const { preferences, updatePreferences, palette } = useAccessibility();
   const [stepEnabled, setStepEnabled] = useState(false);
   const [permission, setPermission] = useState<StepPermissionStatus | null>(null);
@@ -214,6 +214,13 @@ export function SettingsScreen(_props: Props) {
           })
         }
       />
+      {__DEV__ ? (
+        <AppButton
+          label="Open component preview"
+          tone="quiet"
+          onPress={() => navigation.navigate("ComponentPreview")}
+        />
+      ) : null}
 
       <AppText variant="title">Optional step counting</AppText>
       <AppText>

@@ -20,4 +20,5 @@ export type RootStackParamList = {
   Activity: undefined;
   History: undefined;
   Settings: undefined;
+  ComponentPreview: undefined;
 };
