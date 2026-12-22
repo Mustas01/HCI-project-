@@ -15,6 +15,16 @@ export function WelcomeScreen({ navigation }: Props) {
 
   async function enter(accountType: "guest" | "student") {
     await saveAppState("campusway_account_type", accountType);
+    if (
+      typeof navigator !== "undefined" &&
+      navigator.geolocation
+    ) {
+      navigator.geolocation.getCurrentPosition(
+        () => undefined,
+        () => undefined,
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 5000 },
+      );
+    }
     navigation.replace("Home");
   }
 

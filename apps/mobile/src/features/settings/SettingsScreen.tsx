@@ -243,8 +243,15 @@ export function SettingsScreen(_props: Props) {
       />
       <AppText variant="title">Precise location</AppText>
       <AppText>
-        GPS is unavailable until field verification supports production
-        positioning. No GPS permission is requested in this build.
+        Live GPS is requested only after you start navigation. The campus
+        network remains estimated and is not field-verified; GPS snapping is
+        used only for an estimated route.
+      </AppText>
+      <AppText variant="title">About the map</AppText>
+      <AppText>
+        Map data is estimated and not yet field-verified. The walking network
+        and doors are hand-drawn; routes are estimates and indoor directions
+        are not available.
       </AppText>
       {message ? (
         <AppText

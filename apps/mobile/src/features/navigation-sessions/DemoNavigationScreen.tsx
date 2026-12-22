@@ -22,18 +22,50 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
   const { preferences, palette } = useAccessibility();
   const destination = getNavigationDestination(route.params.destinationNodeId);
   const [voiceEnabled, setVoiceEnabled] = useState(preferences.voiceAssistance);
+  const [gpsPoint, setGpsPoint] = useState<readonly [number, number] | null>(null);
+  const [gpsAccuracy, setGpsAccuracy] = useState<number | null>(null);
+  const [gpsMessage, setGpsMessage] = useState(
+    "Location permission has not been requested.",
+  );
+  const [startPoint, setStartPoint] = useState<readonly [number, number]>([
+    -13.238238,
+    8.45095,
+  ]);
+  const [startGate, setStartGate] = useState("ENT-1");
 
   const plannedRoute = useMemo(
     () =>
       destination
         ? routeToNavigationDestination(
-            [-13.238238, 8.45095],
+            gpsPoint ?? startPoint,
             destination,
             route.params.stepFree ?? false,
           )
         : null,
-    [destination, route.params.stepFree],
+    [destination, gpsPoint, route.params.stepFree, startPoint],
   );
+
+  useEffect(() => {
+    if (typeof navigator === "undefined" || !navigator.geolocation) {
+      setGpsMessage("GPS is unavailable. Choose a gate to start.");
+      return;
+    }
+    setGpsMessage("Requesting GPS location…");
+    const watchId = navigator.geolocation.watchPosition(
+      (fix) => {
+        setGpsPoint([fix.coords.longitude, fix.coords.latitude]);
+        setGpsAccuracy(fix.coords.accuracy);
+        setGpsMessage(
+          fix.coords.accuracy <= 40
+            ? "GPS position available."
+            : "GPS signal weak. Navigation decisions are delayed.",
+        );
+      },
+      () => setGpsMessage("Location unavailable. Pick a gate or retry."),
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 2000 },
+    );
+    return () => navigator.geolocation.clearWatch(watchId);
+  }, []);
 
   const instruction = plannedRoute
     ? `Head straight for ${plannedRoute.distanceM.toFixed(0)} metres`
@@ -79,6 +111,33 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
         <AppText style={{ color: palette.warningText, fontWeight: "800" }}>
           Map data is estimated and not yet field-verified
         </AppText>
+      </View>
+      <View style={[styles.gpsCard, { borderColor: palette.border }]}>
+        <AppText style={{ fontWeight: "800" }}>{gpsMessage}</AppText>
+        {gpsAccuracy !== null ? (
+          <AppText variant="caption">
+            Reported accuracy: {gpsAccuracy.toFixed(0)} m
+          </AppText>
+        ) : null}
+        {(["ENT-1", "ENT-2", "ENT-3"] as const).map((gate) => (
+          <AppButton
+            key={gate}
+            label={`${startGate === gate ? "Selected · " : ""}Start at ${gate}`}
+            tone="secondary"
+            onPress={() => {
+              setStartGate(gate);
+              setGpsPoint(null);
+              setStartPoint(
+                gate === "ENT-1"
+                  ? [-13.238238, 8.45095]
+                  : gate === "ENT-2"
+                    ? [-13.23875, 8.451252]
+                    : [-13.2396419, 8.4518331],
+              );
+              setGpsMessage(`Using selected gate ${gate}.`);
+            }}
+          />
+        ))}
       </View>
       {plannedRoute ? (
         <CampusMap
@@ -137,6 +196,12 @@ const styles = StyleSheet.create({
   banner: {
     borderRadius: 12,
     padding: 12,
+  },
+  gpsCard: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    gap: 8,
   },
   actions: {
     gap: 8,

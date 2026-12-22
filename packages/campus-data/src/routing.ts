@@ -276,8 +276,8 @@ export function dijkstra(
       }
     }
   }
-  const distanceM = distances.get(destinationNodeId);
-  if (distanceM === undefined) return null;
+  const routeCostM = distances.get(destinationNodeId);
+  if (routeCostM === undefined) return null;
 
   const nodeIds = [destinationNodeId];
   const edgeIds: string[] = [];
@@ -291,6 +291,10 @@ export function dijkstra(
   }
   nodeIds.reverse();
   edgeIds.reverse();
+  const edgeDistanceM = edgeIds.reduce((total, edgeId) => {
+    const edge = graph.edges.find((item) => item.id === edgeId);
+    return total + (edge?.lengthM ?? 0);
+  }, 0);
   const coordinates: LonLat[] = [];
   for (const edgeId of edgeIds) {
     const edge = graph.edges.find((item) => item.id === edgeId);
@@ -307,7 +311,7 @@ export function dijkstra(
     nodeIds,
     edgeIds,
     coordinates,
-    distanceM,
-    estimatedMinutes: Math.round(distanceM / 1.3 / 60),
+    distanceM: edgeDistanceM,
+    estimatedMinutes: Math.round(edgeDistanceM / 1.3 / 60),
   };
 }
