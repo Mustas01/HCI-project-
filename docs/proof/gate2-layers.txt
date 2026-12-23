@@ -1,0 +1,10 @@
+CampusMap web layers
+1. background
+2. boundary-fill
+3. facility-fill
+4. building-extrusions
+5. network-lines
+6. node-points
+7. planned-route-line
+
+All GeoJSON sources are bundled local data. No external tile source or glyph source.

@@ -10,6 +10,7 @@ import { useCampus } from "../../app/providers/CampusProvider";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
 import { useNavigationDraft } from "../../app/providers/NavigationDraftProvider";
 import { readAppState } from "../../services/offline/database";
+import { campusMapPresets } from "../../components/mapPresets";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
@@ -17,6 +18,7 @@ export function HomeScreen({ navigation }: Props) {
   const { snapshot, loading, error, refresh } = useCampus();
   const { originCheckpointCode, originNodeId } = useNavigationDraft();
   const [accountType, setAccountType] = useState<"guest" | "student">("guest");
+  const [mapMode, setMapMode] = useState<"3d" | "2d">("3d");
 
   useEffect(() => {
     let active = true;
@@ -53,7 +55,19 @@ export function HomeScreen({ navigation }: Props) {
           ? "Student access · demo only (not authenticated)"
           : "Guest access"}
       </AppText>
-      <CampusMap manifest={snapshot.manifest} />
+      <CampusMap
+        manifest={snapshot.manifest}
+        pitch={mapMode === "3d" ? campusMapPresets.home.pitch : campusMapPresets.twoD.pitch}
+        bearing={mapMode === "3d" ? campusMapPresets.home.bearing : campusMapPresets.twoD.bearing}
+        zoom={campusMapPresets.home.zoom}
+      />
+      <AppButton
+        label={mapMode === "3d" ? "Switch to 2D" : "Switch to 3D"}
+        tone="secondary"
+        onPress={() =>
+          setMapMode((current) => (current === "3d" ? "2d" : "3d"))
+        }
+      />
       <AppText variant="caption">
         {snapshot.manifest.buildings.length} building footprints ·{" "}
         {snapshot.manifest.network_edges.length} mapped network sections ·{" "}

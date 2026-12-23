@@ -90,12 +90,18 @@ export function CampusMap({
   position,
   selectedFeatureId,
   routeCoordinates = [],
+  pitch: _pitch,
+  bearing: _bearing,
+  zoom: _zoom,
 }: {
   manifest: MapManifest;
   routeEdgeIds?: readonly string[];
   position?: { x: number; y: number } | null;
   selectedFeatureId?: string;
   routeCoordinates?: readonly Point[];
+  pitch?: number;
+  bearing?: number;
+  zoom?: number;
 }) {
   const { palette, preferences } = useAccessibility();
   const routeEdges = new Set(routeEdgeIds);

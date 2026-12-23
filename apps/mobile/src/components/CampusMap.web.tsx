@@ -43,12 +43,18 @@ export function CampusMap({
   position,
   selectedFeatureId,
   routeCoordinates = [],
+  pitch = 55,
+  bearing = 30,
+  zoom = 18.5,
 }: {
   manifest: MapManifest;
   routeEdgeIds?: readonly string[];
   position?: { x: number; y: number } | null;
   selectedFeatureId?: string;
   routeCoordinates?: readonly Point[];
+  pitch?: number;
+  bearing?: number;
+  zoom?: number;
 }) {
   const { palette, preferences } = useAccessibility();
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -102,9 +108,9 @@ export function CampusMap({
       container,
       style: localStyle,
       center,
-      zoom: 18.5,
-      pitch: 55,
-      bearing: 30,
+      zoom,
+      pitch,
+      bearing,
       attributionControl: false,
       maxPitch: 85,
     });
@@ -146,7 +152,7 @@ export function CampusMap({
       map.remove();
       if (mapRef.current === map) mapRef.current = null;
     };
-  }, [center]);
+  }, [center, pitch, bearing, zoom]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -182,7 +188,7 @@ export function CampusMap({
 
 const styles = StyleSheet.create({
   frame: { width: "100%", overflow: "hidden", borderWidth: 1, borderRadius: 14 },
-  mapSurface: { width: "100%", height: 520 },
+  mapSurface: { width: "100%", height: "52vh", minHeight: 360, maxHeight: 520 },
   legend: { gap: 5, padding: 10 },
   positionNotice: { paddingHorizontal: 10, paddingTop: 8 },
 });
