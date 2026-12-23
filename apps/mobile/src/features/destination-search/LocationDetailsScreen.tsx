@@ -6,7 +6,7 @@ import {
   routeToNavigationDestination,
 } from "@lku/campus-data";
 
-import { AppButton } from "../../components/AppButton";
+import { PrimaryButton, SecondaryButton, BottomSheet } from "../../components/ui/UiComponents";
 import { AppText } from "../../components/AppText";
 import { CampusMap } from "../../components/CampusMap";
 import { Screen } from "../../components/Screen";
@@ -40,15 +40,15 @@ export function LocationDetailsScreen({ navigation, route }: Props) {
 
   return (
     <Screen title={destination.name}>
-      <AppText>
-        {destination.kind === "room" ? "Room" : "Building"} · {destination.buildingId}
-      </AppText>
-      {destination.floor ? (
-        <AppText>Floor: {destination.floor}</AppText>
-      ) : null}
-      {destination.roomCode && destination.kind === "room" ? (
-        <AppText variant="caption">Room: {destination.roomCode}</AppText>
-      ) : null}
+      <BottomSheet>
+        <AppText>
+          {destination.kind === "room" ? "Room" : "Building"} · {destination.buildingId}
+        </AppText>
+        {destination.floor ? <AppText>Floor: {destination.floor}</AppText> : null}
+        {destination.roomCode && destination.kind === "room" ? (
+          <AppText variant="caption">Room: {destination.roomCode}</AppText>
+        ) : null}
+      </BottomSheet>
       <View style={[styles.estimate, { backgroundColor: palette.warning }]}>
         <AppText style={{ color: palette.warningText, fontWeight: "800" }}>
           Estimated route
@@ -66,9 +66,8 @@ export function LocationDetailsScreen({ navigation, route }: Props) {
       <AppText>
         Doors: {destination.doorIds.join(", ") || "No mapped doors"}
       </AppText>
-      <AppButton
+      <SecondaryButton
         label={stepFree ? "On · Step-free routing" : "Off · Step-free routing"}
-        tone="secondary"
         onPress={() => setStepFree((value) => !value)}
       />
       {plannedRoute ? (
@@ -79,11 +78,11 @@ export function LocationDetailsScreen({ navigation, route }: Props) {
           <AppText variant="caption">
             From the estimated main gate ENT-1 to the nearest reachable door.
           </AppText>
-          <AppButton
-            label="Directions"
+          <PrimaryButton
+            label="Route options"
             onPress={() =>
-              navigation.navigate("DemoNavigation", {
-                originNodeId: "ENT-1",
+              navigation.navigate("RoutePreview", {
+                originCheckpointCode: "ENT-1",
                 destinationNodeId: destination.id,
                 destinationName: destination.name,
                 stepFree,

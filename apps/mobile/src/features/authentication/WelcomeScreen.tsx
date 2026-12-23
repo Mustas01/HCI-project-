@@ -1,8 +1,8 @@
 import { StyleSheet, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
-import { AppButton } from "../../components/AppButton";
 import { AppText } from "../../components/AppText";
+import { PrimaryButton, SecondaryButton } from "../../components/ui/UiComponents";
 import { Screen } from "../../components/Screen";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
 import { saveAppState } from "../../services/offline/database";
@@ -29,14 +29,21 @@ export function WelcomeScreen({ navigation }: Props) {
   }
 
   return (
-    <Screen title="CampusWay" style={styles.content}>
-      <AppText variant="title" style={styles.subtitle}>
-        Find your way around campus.
-      </AppText>
-      <AppText>
-        Explore real-data building and site locations for Limkokwing University
-        Sierra Leone.
-      </AppText>
+    <Screen title="CampusWay" scroll={false} style={styles.content}>
+      <View style={styles.hero}>
+        <View style={styles.logoMark}>
+          <AppText style={styles.logoIcon}>⌂</AppText>
+        </View>
+        <AppText variant="title" style={styles.brandTitle}>
+          Limkokwing
+        </AppText>
+        <AppText variant="title" style={styles.brandSubtitle}>
+          Smart Campus
+        </AppText>
+        <AppText style={styles.tagline}>
+          Find your way. Go campus.
+        </AppText>
+      </View>
       <View style={[styles.notice, { backgroundColor: palette.warning }]}>
         <AppText style={{ color: palette.warningText, fontWeight: "800" }}>
           Estimated campus map
@@ -47,28 +54,51 @@ export function WelcomeScreen({ navigation }: Props) {
           no identity provider is configured.
         </AppText>
       </View>
-      <AppText variant="caption">
-        Step tracking is optional and separate from location. Camera and motion
-        permissions are requested only when you choose those features.
-      </AppText>
-      <AppButton
+      <PrimaryButton
         label="Continue as guest"
         onPress={() => void enter("guest")}
       />
-      <AppButton
+      <SecondaryButton
         label="Student access (demo only)"
-        tone="secondary"
         onPress={() => void enter("student")}
       />
-      <AppText style={{ color: palette.mutedText }} variant="caption">
-        Student demo mode is not an authenticated university account.
-      </AppText>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { justifyContent: "center" },
-  subtitle: { color: "#087A52", fontWeight: "800" },
+  content: {
+    flex: 1,
+    justifyContent: "center",
+    backgroundColor: "#0B1F3A",
+  },
+  hero: {
+    alignItems: "center",
+    gap: 8,
+  },
+  logoMark: {
+    width: 88,
+    height: 88,
+    borderRadius: 44,
+    backgroundColor: "#FFFFFF",
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  logoIcon: {
+    color: "#1456D6",
+    fontSize: 58,
+  },
+  brandTitle: {
+    color: "#FFFFFF",
+    fontWeight: "800",
+    fontSize: 34,
+  },
+  brandSubtitle: {
+    color: "#FFFFFF",
+    fontWeight: "800",
+  },
+  tagline: {
+    color: "#D7E2F7",
+  },
   notice: { borderRadius: 12, padding: 14, gap: 5 },
 });
