@@ -20,6 +20,7 @@ import {
 } from "./routing";
 
 export * from "./routing";
+export * from "./localProjection";
 
 export type Position2D = readonly [longitude: number, latitude: number];
 export type Geometry = {

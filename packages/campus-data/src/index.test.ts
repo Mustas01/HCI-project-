@@ -15,6 +15,7 @@ import {
   routeToNavigationDestination,
   routingValidationReport,
   getDoorPoint,
+  createLocalProjection,
 } from "./index";
 
 describe("real campus data package", () => {
@@ -42,6 +43,47 @@ describe("real campus data package", () => {
     const route = routeToNavigationDestination([-13.238238, 8.45095], library!, false);
     expect(route).not.toBeNull();
     expect(route!.distanceM).toBeGreaterThan(0);
+  });
+
+  it("projects the Library route and known doors into correctly oriented local metres", () => {
+    const projection = createLocalProjection(campusFeatures);
+    const library = navigationDestinations.find((item) => item.id === "BLK-E");
+    const entrance = demoNetwork.nodes.find((node) => node.feature_id === "ENT-1");
+    expect(library).toBeTruthy();
+    expect(entrance).toBeTruthy();
+
+    const route = routeToNavigationDestination(
+      [entrance!.longitude, entrance!.latitude],
+      library!,
+    );
+    expect(route).not.toBeNull();
+    expect(route!.distanceM).toBeGreaterThan(122 * 0.97);
+    expect(route!.distanceM).toBeLessThan(122 * 1.03);
+
+    const doorA = getDoorPoint("D001");
+    const doorB = getDoorPoint("D042");
+    expect(doorA).not.toBeNull();
+    expect(doorB).not.toBeNull();
+    const localA = projection.project(doorA!);
+    const localB = projection.project(doorB!);
+    const localDoorDistance = Math.hypot(
+      localB.x - localA.x,
+      localB.northing - localA.northing,
+    );
+    expect(localDoorDistance).toBeCloseTo(74.7099, 1);
+
+    const blockA = demoNetwork.nodes.find((node) => node.feature_id === "BLK-A");
+    const libraryNode = demoNetwork.nodes.find(
+      (node) => node.feature_id === "BLK-E",
+    );
+    expect(blockA).toBeTruthy();
+    expect(libraryNode).toBeTruthy();
+    const blockAPoint = projection.project([blockA!.longitude, blockA!.latitude]);
+    const libraryPoint = projection.project([
+      libraryNode!.longitude,
+      libraryNode!.latitude,
+    ]);
+    expect(libraryPoint.z).toBeLessThan(blockAPoint.z);
   });
 
   it("reports the known isolated and unreachable network items", () => {

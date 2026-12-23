@@ -1,5 +1,6 @@
 export type RootStackParamList = {
   Welcome: undefined;
+  Proof3D: undefined;
   Home: undefined;
   Search: undefined;
   LocationDetails: { locationId: string };
