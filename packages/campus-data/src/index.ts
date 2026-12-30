@@ -321,6 +321,23 @@ export function routeToNavigationDestination(
   return cheapest;
 }
 
+function reachableNodeIds(
+  graph: ReturnType<typeof buildRoutingGraph>,
+  startNodeId: string,
+): Set<string> {
+  const reachable = new Set([startNodeId]);
+  const pending = [startNodeId];
+  while (pending.length) {
+    const nodeId = pending.pop()!;
+    for (const { next } of graph.adjacency.get(nodeId) ?? []) {
+      if (reachable.has(next)) continue;
+      reachable.add(next);
+      pending.push(next);
+    }
+  }
+  return reachable;
+}
+
 export function routingValidationReport(): {
   islands: string[];
   unreachableDoors: string[];
@@ -352,19 +369,27 @@ export function routingValidationReport(): {
     if (!snap) doorsFarFromNetwork.push(String(door.properties.id));
   }
 
-  for (const gate of realNetwork.features.filter(
-    (feature) => feature.properties.kind === "gate",
-  )) {
-    const point = gate.geometry.coordinates as unknown;
+  const doorSnaps = new Map<string, string>();
+  for (const door of doors) {
+    const point = door.geometry.coordinates as unknown;
     if (!Array.isArray(point) || typeof point[0] !== "number" || typeof point[1] !== "number") continue;
-    const gateSnap = snapPointToGraph(graph, [point[0], point[1]]);
-    if (!gateSnap) continue;
+    const snap = snapPointToGraph(graph, [point[0], point[1]]);
+    if (snap) doorSnaps.set(String(door.properties.id), snap.nodeId);
+  }
+  const gateSnaps = realNetwork.features
+    .filter((feature) => feature.properties.kind === "gate")
+    .flatMap((gate) => {
+      const point = gate.geometry.coordinates as unknown;
+      if (!Array.isArray(point) || typeof point[0] !== "number" || typeof point[1] !== "number") return [];
+      const snap = snapPointToGraph(graph, [point[0], point[1]]);
+      return snap ? [snap.nodeId] : [];
+    });
+
+  for (const gateNodeId of gateSnaps) {
+    const reachable = reachableNodeIds(graph, gateNodeId);
     for (const door of doors) {
-      const doorPoint = door.geometry.coordinates as unknown;
-      if (!Array.isArray(doorPoint) || typeof doorPoint[0] !== "number" || typeof doorPoint[1] !== "number") continue;
-      const doorSnap = snapPointToGraph(graph, [doorPoint[0], doorPoint[1]]);
-      if (!doorSnap) continue;
-      if (!dijkstra(graph, gateSnap.nodeId, doorSnap.nodeId)) {
+      const doorNodeId = doorSnaps.get(String(door.properties.id));
+      if (doorNodeId && !reachable.has(doorNodeId)) {
         unreachableDoors.push(String(door.properties.id));
       }
     }
