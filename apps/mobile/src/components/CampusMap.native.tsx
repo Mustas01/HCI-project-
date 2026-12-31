@@ -25,6 +25,9 @@ type CampusMapProps = {
   position?: { x: number; y: number } | null;
   selectedFeatureId?: string;
   routeCoordinates?: readonly Point[];
+  pitch?: number;
+  bearing?: number;
+  zoom?: number;
 };
 
 const localStyle: StyleSpecification = {
@@ -55,6 +58,9 @@ export function CampusMap({
   position,
   selectedFeatureId,
   routeCoordinates = [],
+  pitch = 55,
+  bearing = 30,
+  zoom = 18.5,
 }: CampusMapProps) {
   const { palette, preferences } = useAccessibility();
   const [mapError, setMapError] = useState<string | null>(null);
@@ -161,9 +167,9 @@ export function CampusMap({
           <Camera
             initialViewState={{
               center,
-              zoom: 16,
-              pitch: 45,
-              bearing: 0,
+              zoom,
+              pitch,
+              bearing,
             }}
           />
           <GeoJSONSource id="campus-boundary" data={boundary}>
