@@ -1,108 +1,241 @@
-import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import { useState } from "react";
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
-import { AppButton } from "../../components/AppButton";
-import { AppText } from "../../components/AppText";
-import { CampusMap } from "../../components/CampusMap";
-import { Screen } from "../../components/Screen";
 import { useCampus } from "../../app/providers/CampusProvider";
+import { useAccessibility } from "../../app/providers/AccessibilityProvider";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
-import { useNavigationDraft } from "../../app/providers/NavigationDraftProvider";
-import { readAppState } from "../../services/offline/database";
-import { campusMapPresets } from "../../components/mapPresets";
+import { Proof3DMap } from "../../components/Proof3DMap";
+import { colors, radii, shadow, spacing, typography } from "../../theme/tokens";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 export function HomeScreen({ navigation }: Props) {
   const { snapshot, loading, error, refresh } = useCampus();
-  const { originCheckpointCode, originNodeId } = useNavigationDraft();
-  const [accountType, setAccountType] = useState<"guest" | "student">("guest");
-  const [mapMode, setMapMode] = useState<"3d" | "2d">("3d");
+  const { preferences } = useAccessibility();
+  const insets = useSafeAreaInsets();
+  const dark = preferences.darkMode;
+  const [twoD, setTwoD] = useState(false);
+  const palette = preferences.highContrast
+    ? colors.highContrast
+    : dark
+      ? colors.dark
+      : colors.light;
 
-  useEffect(() => {
-    let active = true;
-    void readAppState("campusway_account_type").then((value) => {
-      if (active && value === "student") {
-        setAccountType("student");
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  if (loading && !snapshot) {
-    return (
-      <Screen title="CampusWay">
-        <ActivityIndicator accessibilityLabel="Loading bundled campus data" />
-      </Screen>
-    );
-  }
   if (!snapshot) {
     return (
-      <Screen title="Campus data unavailable">
-        <AppText>{error ?? "The bundled real-data package could not load."}</AppText>
-        <AppButton label="Try again" onPress={() => void refresh()} />
-      </Screen>
+      <View style={[styles.loading, { backgroundColor: palette.appBackground }]}>
+        {loading ? (
+          <ActivityIndicator accessibilityLabel="Loading bundled campus data" />
+        ) : (
+          <>
+            <Text style={{ color: palette.ink, fontSize: typography.sizes.md }}>
+              {error ?? "The bundled campus map could not be loaded."}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Retry loading campus data"
+              onPress={() => void refresh()}
+              style={[styles.retryButton, { backgroundColor: palette.brandBlue }]}
+            >
+              <Text style={styles.retryText}>Try again</Text>
+            </Pressable>
+          </>
+        )}
+      </View>
     );
   }
 
   return (
-    <Screen title="CampusWay">
-      <AppText variant="caption">
-        {accountType === "student"
-          ? "Student access · demo only (not authenticated)"
-          : "Guest access"}
-      </AppText>
-      <CampusMap
+    <View style={styles.root}>
+      <Proof3DMap
         manifest={snapshot.manifest}
-        pitch={mapMode === "3d" ? campusMapPresets.home.pitch : campusMapPresets.twoD.pitch}
-        bearing={mapMode === "3d" ? campusMapPresets.home.bearing : campusMapPresets.twoD.bearing}
-        zoom={campusMapPresets.home.zoom}
+        preset="home"
+        twoD={twoD}
+        highContrast={preferences.highContrast}
+        dark={dark}
+        lite={false}
       />
-      <AppButton
-        label={mapMode === "3d" ? "Switch to 2D" : "Switch to 3D"}
-        tone="secondary"
-        onPress={() =>
-          setMapMode((current) => (current === "3d" ? "2d" : "3d"))
-        }
-      />
-      <AppText variant="caption">
-        {snapshot.manifest.buildings.length} building footprints ·{" "}
-        {snapshot.manifest.network_edges.length} mapped network sections ·{" "}
-        {snapshot.manifest.network_nodes.length} doors and gates
-      </AppText>
-      <View style={styles.actions}>
-        <AppButton
-          label="Search campus locations"
+      <View
+        pointerEvents="box-none"
+        style={[
+          styles.topControls,
+          { paddingTop: Math.max(insets.top, spacing[3]) + spacing[2] },
+        ]}
+      >
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Search campus locations"
           onPress={() => navigation.navigate("Search")}
-        />
-        <AppButton
-          label="Accessibility & step settings"
-          tone="secondary"
+          style={[
+            styles.searchPill,
+            {
+              backgroundColor: palette.surface,
+              borderColor: palette.line,
+            },
+          ]}
+        >
+          <Text style={[styles.searchGlyph, { color: palette.secondary }]} accessibilityElementsHidden>
+            ⌕
+          </Text>
+          <Text style={[styles.searchText, { color: palette.secondary }]}>
+            Search a location…
+          </Text>
+        </Pressable>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open accessibility and map settings"
           onPress={() => navigation.navigate("Settings")}
-        />
+          style={[
+            styles.roundButton,
+            { backgroundColor: palette.surface, borderColor: palette.line },
+          ]}
+        >
+          <Text style={[styles.layerGlyph, { color: palette.brandBlue }]}>☷</Text>
+        </Pressable>
       </View>
-      {originNodeId ? (
-        <AppText accessibilityLiveRegion="polite">
-          Start point: {originCheckpointCode} · {originNodeId}
-        </AppText>
-      ) : (
-        <AppText>
-          Where do you want to go? Search for a building or room.
-        </AppText>
-      )}
-      <AppText variant="title">Known limitations</AppText>
-      <AppText>
-        Map data is estimated and not field-verified. Indoor directions are
-        not available yet.
-      </AppText>
-    </Screen>
+      <View
+        style={[
+          styles.bottomArea,
+          {
+            paddingBottom: Math.max(insets.bottom, spacing[3]) + spacing[2],
+          },
+        ]}
+      >
+        <View
+          style={[
+            styles.destinationCard,
+            { backgroundColor: palette.surface, borderColor: palette.line },
+          ]}
+        >
+          <View style={styles.cardCopy}>
+            <Text style={[styles.cardTitle, { color: palette.ink }]}>
+              Where do you want to go?
+            </Text>
+            <Text style={[styles.cardSubtitle, { color: palette.secondary }]}>
+              e.g. Library, Lab 3, Studio 5
+            </Text>
+          </View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Choose a campus destination"
+            onPress={() => navigation.navigate("Search")}
+            style={[styles.goButton, { backgroundColor: palette.brandBlue }]}
+          >
+            <Text style={styles.goGlyph}>→</Text>
+          </Pressable>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={twoD ? "Switch to three-dimensional map" : "Switch to two-dimensional map"}
+          onPress={() => setTwoD((value) => !value)}
+          style={[
+            styles.mapButton,
+            { backgroundColor: palette.surface, borderColor: palette.line },
+          ]}
+        >
+          <Text style={[styles.mapButtonGlyph, { color: palette.brandBlue }]}>
+            {twoD ? "3D" : "2D"}
+          </Text>
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  banner: { borderRadius: 12, padding: 12, gap: 5 },
-  actions: { gap: 8 },
+  root: { flex: 1, overflow: "hidden", backgroundColor: colors.light.appBackground },
+  loading: {
+    flex: 1,
+    gap: spacing[4],
+    alignItems: "center",
+    justifyContent: "center",
+    padding: spacing[6],
+  },
+  retryButton: {
+    minHeight: 48,
+    justifyContent: "center",
+    paddingHorizontal: spacing[6],
+    borderRadius: radii.pill,
+  },
+  retryText: {
+    color: colors.light.surface,
+    fontSize: typography.sizes.md,
+    fontWeight: "700",
+  },
+  topControls: {
+    position: "absolute",
+    top: 0,
+    left: spacing[4],
+    right: spacing[4],
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[2],
+    zIndex: 2,
+  },
+  searchPill: {
+    flex: 1,
+    minHeight: 54,
+    borderWidth: 1,
+    borderRadius: radii.pill,
+    paddingHorizontal: spacing[4],
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[3],
+    ...shadow,
+  },
+  searchGlyph: { fontSize: 24, lineHeight: 28 },
+  searchText: { flex: 1, fontSize: typography.sizes.md },
+  roundButton: {
+    width: 52,
+    height: 52,
+    borderWidth: 1,
+    borderRadius: radii.circle,
+    alignItems: "center",
+    justifyContent: "center",
+    ...shadow,
+  },
+  layerGlyph: { fontSize: 24, fontWeight: "700" },
+  bottomArea: {
+    position: "absolute",
+    bottom: 0,
+    left: spacing[3],
+    right: spacing[3],
+    alignItems: "flex-end",
+    zIndex: 2,
+  },
+  destinationCard: {
+    alignSelf: "stretch",
+    minHeight: 100,
+    padding: spacing[4],
+    borderWidth: 1,
+    borderRadius: radii.sheet,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: spacing[3],
+    ...shadow,
+  },
+  cardCopy: { flex: 1, gap: spacing[1] },
+  cardTitle: { fontSize: typography.sizes.lg, fontWeight: "700" },
+  cardSubtitle: { fontSize: typography.sizes.sm },
+  goButton: {
+    width: 48,
+    height: 48,
+    borderRadius: radii.circle,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  goGlyph: { color: colors.light.surface, fontSize: 28, fontWeight: "700" },
+  mapButton: {
+    marginBottom: spacing[2],
+    minWidth: 48,
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: radii.circle,
+    alignItems: "center",
+    justifyContent: "center",
+    ...shadow,
+  },
+  mapButtonGlyph: { fontSize: 24, fontWeight: "700" },
 });

@@ -29,7 +29,12 @@ export function WelcomeScreen({ navigation }: Props) {
   }
 
   return (
-    <Screen title="CampusWay" scroll={false} style={styles.content}>
+    <Screen
+      title="CampusWay"
+      titleColor={palette.surface}
+      scroll={false}
+      style={styles.content}
+    >
       <View style={styles.hero}>
         <View style={styles.logoMark}>
           <AppText style={styles.logoIcon}>⌂</AppText>

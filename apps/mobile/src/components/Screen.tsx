@@ -12,6 +12,7 @@ import { useAccessibility } from "../app/providers/AccessibilityProvider";
 
 type ScreenProps = PropsWithChildren<{
   title: string;
+  titleColor?: string;
   scroll?: boolean;
   style?: ViewStyle;
 }> &
@@ -19,6 +20,7 @@ type ScreenProps = PropsWithChildren<{
 
 export function Screen({
   title,
+  titleColor,
   children,
   scroll = true,
   style,
@@ -40,7 +42,7 @@ export function Screen({
           <AppText
             accessibilityRole="header"
             variant="title"
-            style={styles.title}
+            style={[styles.title, titleColor ? { color: titleColor } : null]}
           >
             {title}
           </AppText>
@@ -51,7 +53,7 @@ export function Screen({
           <AppText
             accessibilityRole="header"
             variant="title"
-            style={styles.title}
+            style={[styles.title, titleColor ? { color: titleColor } : null]}
           >
             {title}
           </AppText>

@@ -5,6 +5,7 @@ export type ColorFilter = "normal" | "grayscale" | "sepia";
 export type AccessibilityPreferences = {
   fontScale: number;
   highContrast: boolean;
+  darkMode: boolean;
   voiceAssistance: boolean;
   dyslexiaFriendly: boolean;
   readingGuide: boolean;
@@ -30,6 +31,7 @@ export type AppPalette = {
 export const defaultAccessibilityPreferences: AccessibilityPreferences = {
   fontScale: 1,
   highContrast: false,
+  darkMode: false,
   voiceAssistance: false,
   dyslexiaFriendly: false,
   readingGuide: false,
@@ -54,6 +56,20 @@ export function paletteFor(
       warning: "#FFFF00",
       warningText: "#000000",
       success: "#7CFF8A",
+    };
+  }
+  if (preferences.darkMode) {
+    return {
+      background: colors.dark.appBackground,
+      surface: colors.dark.surface,
+      text: colors.dark.ink,
+      mutedText: colors.dark.secondary,
+      primary: colors.dark.brandBlue,
+      onPrimary: colors.dark.appBackground,
+      border: colors.dark.line,
+      warning: colors.dark.warningSurface,
+      warningText: colors.dark.warningText,
+      success: colors.dark.success,
     };
   }
   if (preferences.colorFilter === "grayscale") {
