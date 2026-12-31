@@ -57,6 +57,13 @@ def load_features(path: Path, layer: str, id_field: str) -> list[dict[str, Any]]
         if not feature_id:
             raise ValueError(f"{path} layer {layer} has a missing {id_field}.")
         properties.update(PROVENANCE)
+        if layer == "buildings":
+            properties["height_m"] = (
+                8
+                if str(feature_id) in ("BLK-A", "BLK-B", "BLK-C")
+                else 4
+            )
+            properties["height_m_source"] = "illustrative_only"
         properties["source_geometry_note"] = properties.get("source")
         geometry = mapping(row.geometry)
         features.append(

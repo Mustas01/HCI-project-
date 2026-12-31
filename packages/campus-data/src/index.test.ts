@@ -23,6 +23,13 @@ describe("real campus data package", () => {
     expect(navigationDestinations).toHaveLength(45);
   });
 
+  it("uses only illustrative building heights", () => {
+    for (const feature of campusFeatures.filter((item) => item.properties.building_id)) {
+      expect(feature.properties.height_m_source).toBe("illustrative_only");
+      expect([4, 8]).toContain(feature.properties.height_m);
+    }
+  });
+
   it("supports typo-tolerant building and room search", () => {
     expect(searchNavigationDestinations("canten").some((item) => item.id === "BLK-CAN-CNT")).toBe(true);
     expect(searchNavigationDestinations("lab 3").some((item) => item.search.toLowerCase().includes("lab"))).toBe(true);

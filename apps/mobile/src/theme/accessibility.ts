@@ -1,3 +1,5 @@
+import { colors } from "./tokens";
+
 export type ColorFilter = "normal" | "grayscale" | "sepia";
 
 export type AccessibilityPreferences = {
@@ -83,15 +85,15 @@ export function paletteFor(
     };
   }
   return {
-    background: "#F5F8F6",
-    surface: "#FFFFFF",
-    text: "#172B24",
-    mutedText: "#53635B",
-    primary: "#087A52",
-    onPrimary: "#FFFFFF",
-    border: "#E2EAE5",
-    warning: "#FFF2C6",
-    warningText: "#513B00",
+    background: colors.light.appBackground,
+    surface: colors.light.surface,
+    text: colors.light.ink,
+    mutedText: colors.light.secondary,
+    primary: colors.light.brandBlue,
+    onPrimary: colors.light.surface,
+    border: colors.light.line,
+    warning: colors.light.warningSurface,
+    warningText: colors.light.warningText,
     success: "#DCEFE5",
   };
 }
