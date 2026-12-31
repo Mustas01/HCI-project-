@@ -14,7 +14,6 @@ import { DemoNavigationScreen } from "../../features/navigation-sessions/DemoNav
 import { NavigationScreen } from "../../features/navigation-sessions/NavigationScreen";
 import { RoutePreviewScreen } from "../../features/navigation-sessions/RoutePreviewScreen";
 import { SessionSummaryScreen } from "../../features/navigation-sessions/SessionSummaryScreen";
-import { QrScannerScreen } from "../../features/qr-checkpoints/QrScannerScreen";
 import { SettingsScreen } from "../../features/settings/SettingsScreen";
 import { ComponentPreviewScreen } from "../../features/settings/ComponentPreviewScreen";
 import { WelcomeScreen } from "../../features/authentication/WelcomeScreen";
@@ -55,7 +54,7 @@ export function AppNavigator() {
           <Stack.Screen
             name="Home"
             component={HomeScreen}
-            options={{ title: "Campus home" }}
+            options={{ title: "Campus home", headerShown: false }}
           />
           <Stack.Screen
             name="Search"
@@ -70,17 +69,12 @@ export function AppNavigator() {
           <Stack.Screen
             name="DemoNavigation"
             component={DemoNavigationScreen}
-            options={{ title: "Estimated navigation" }}
-          />
-          <Stack.Screen
-            name="QRScanner"
-            component={QrScannerScreen}
-            options={{ title: "Campus checkpoint" }}
+            options={{ title: "Estimated navigation", headerShown: false }}
           />
           <Stack.Screen
             name="RoutePreview"
             component={RoutePreviewScreen}
-            options={{ title: "Route preview" }}
+            options={{ title: "Route preview", headerShown: false }}
           />
           <Stack.Screen
             name="Navigation"
@@ -90,7 +84,7 @@ export function AppNavigator() {
           <Stack.Screen
             name="Summary"
             component={SessionSummaryScreen}
-            options={{ title: "Session summary" }}
+            options={{ title: "Session summary", headerShown: false }}
           />
           <Stack.Screen
             name="Activity"
