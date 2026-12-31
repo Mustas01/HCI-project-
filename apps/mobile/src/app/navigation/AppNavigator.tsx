@@ -1,11 +1,13 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { NavigationContainer } from "@react-navigation/native";
+import { Platform } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { useAccessibility } from "../providers/AccessibilityProvider";
 import { ActivityScreen } from "../../features/activity-mode/ActivityScreen";
 import { HistoryScreen } from "../../features/history/HistoryScreen";
 import { HomeScreen } from "../../features/campus-map/HomeScreen";
+import { Proof3DScreen } from "../../features/campus-map/Proof3DScreen";
 import { SearchScreen } from "../../features/destination-search/SearchScreen";
 import { LocationDetailsScreen } from "../../features/destination-search/LocationDetailsScreen";
 import { DemoNavigationScreen } from "../../features/navigation-sessions/DemoNavigationScreen";
@@ -22,11 +24,17 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export function AppNavigator() {
   const { preferences, palette } = useAccessibility();
+  const initialRouteName =
+    Platform.OS === "web" &&
+    typeof window !== "undefined" &&
+    new URLSearchParams(window.location.search).has("proof3d")
+      ? "Proof3D"
+      : "Welcome";
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: palette.background }}>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="Welcome"
+          initialRouteName={initialRouteName}
           screenOptions={{
             headerStyle: { backgroundColor: palette.surface },
             headerTintColor: palette.text,
@@ -38,6 +46,11 @@ export function AppNavigator() {
             name="Welcome"
             component={WelcomeScreen}
             options={{ title: "Welcome", headerShown: false }}
+          />
+          <Stack.Screen
+            name="Proof3D"
+            component={Proof3DScreen}
+            options={{ title: "3D building proof", headerShown: false }}
           />
           <Stack.Screen
             name="Home"
