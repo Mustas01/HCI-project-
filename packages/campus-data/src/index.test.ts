@@ -16,6 +16,7 @@ import {
   routingValidationReport,
   getDoorPoint,
   createLocalProjection,
+  createSimulatedWalk,
 } from "./index";
 
 describe("real campus data package", () => {
@@ -170,5 +171,26 @@ describe("real campus data package", () => {
     expect(() => findDemoRoute("unknown", "NODE-BLK-A")).toThrow(
       "selected start or destination",
     );
+  });
+
+  it("creates a deterministic simulated route walk with bounded cross-track noise", () => {
+    const library = navigationDestinations.find((item) => item.id === "BLK-E");
+    const entrance = demoNetwork.nodes.find((node) => node.feature_id === "ENT-1");
+    expect(library).toBeTruthy();
+    expect(entrance).toBeTruthy();
+    const route = routeToNavigationDestination(
+      [entrance!.longitude, entrance!.latitude],
+      library!,
+    );
+    expect(route).not.toBeNull();
+
+    const firstRun = createSimulatedWalk(route!.coordinates, 10, 1234);
+    const replay = createSimulatedWalk(route!.coordinates, 10, 1234);
+    expect(firstRun).toEqual(replay);
+    expect(firstRun[0].routeProgressM).toBe(0);
+    expect(firstRun.at(-1)?.routeProgressM).toBeGreaterThan(route!.distanceM - 1);
+    expect(
+      firstRun.every((sample) => sample.noiseM >= 5 && sample.noiseM <= 10),
+    ).toBe(true);
   });
 });
