@@ -143,7 +143,7 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
 
   return (
     <View style={styles.root}>
-      {plannedRoute ? (
+      {plannedRoute && !arrived ? (
         <Proof3DMap
           key={recenterVersion}
           manifest={snapshot.manifest}
@@ -486,15 +486,14 @@ const styles = StyleSheet.create({
   actionText: { fontSize: typography.sizes.md, fontWeight: "700" },
   arrivalTint: {
     ...StyleSheet.absoluteFill,
-    zIndex: 10,
-    elevation: 10,
+    zIndex: 2,
+    elevation: 2,
     backgroundColor: colors.light.arrivalStart,
-    opacity: 0.88,
   },
   arrivalContent: {
     ...StyleSheet.absoluteFill,
-    zIndex: 20,
-    elevation: 20,
+    zIndex: 3,
+    elevation: 3,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: spacing[6],
@@ -516,8 +515,8 @@ const styles = StyleSheet.create({
   arrivalCaption: { color: colors.light.surface, fontSize: typography.sizes.sm, textAlign: "center" },
   arrivalBottom: {
     position: "absolute",
-    zIndex: 30,
-    elevation: 30,
+    zIndex: 4,
+    elevation: 4,
     left: spacing[4],
     right: spacing[4],
     bottom: 0,
