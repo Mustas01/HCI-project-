@@ -2,49 +2,61 @@ import { useEffect, useState } from "react";
 import { ActivityIndicator, StyleSheet, View } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
-import { AppButton } from "../../components/AppButton";
 import { AppText } from "../../components/AppText";
 import { CampusMap } from "../../components/CampusMap";
 import { Screen } from "../../components/Screen";
+import { PrimaryButton, SecondaryButton, BottomSheet } from "../../components/ui/UiComponents";
+import { campusMapPresets } from "../../components/mapPresets";
 import { useCampus } from "../../app/providers/CampusProvider";
 import { useAccessibility } from "../../app/providers/AccessibilityProvider";
 import { useNavigationDraft } from "../../app/providers/NavigationDraftProvider";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
-import { createCampusLocator } from "../../services/campus/CampusDataService";
+import {
+  getNavigationDestination,
+  routeToNavigationDestination,
+} from "@lku/campus-data";
+import type { RouteResult } from "@lku/campus-data";
 import { readAppState } from "../../services/offline/database";
 import { NavigationController } from "../../services/navigation/NavigationController";
-import type { Route } from "@lku/locating-engine";
 
 type Props = NativeStackScreenProps<RootStackParamList, "RoutePreview">;
 
 export function RoutePreviewScreen({ navigation, route }: Props) {
   const { snapshot } = useCampus();
   const { palette } = useAccessibility();
-  const { originEvidence, originScanEventId } = useNavigationDraft();
-  const [plannedRoute, setPlannedRoute] = useState<Route | null>(null);
+  const { originScanEventId } = useNavigationDraft();
+  const [plannedRoute, setPlannedRoute] = useState<RouteResult | null>(null);
+  const [stepFree, setStepFree] = useState(route.params.stepFree ?? false);
   const [routeError, setRouteError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
   const [stepTrackingEnabled, setStepTrackingEnabled] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!snapshot) {
+    const destination = getNavigationDestination(route.params.destinationNodeId);
+    if (!destination) {
+      setRouteError("The selected destination is not present in bundled data.");
+      setPlannedRoute(null);
       return;
     }
-    try {
-      const locator = createCampusLocator(snapshot.manifest);
-      locator.scanCheckpoint(route.params.originCheckpointCode, "pending");
-      setPlannedRoute(locator.setDestination(route.params.destinationNodeId));
-      setRouteError(null);
-    } catch (error) {
-      setRouteError(
-        error instanceof Error ? error.message : "A route is unavailable.",
-      );
-    }
+    const gateCoordinates: Record<string, readonly [number, number]> = {
+      "ENT-1": [-13.238238, 8.45095],
+      "ENT-2": [-13.23875, 8.451252],
+      "ENT-3": [-13.2396419, 8.4518331],
+    };
+    const start =
+      gateCoordinates[route.params.originCheckpointCode] ?? gateCoordinates["ENT-1"];
+    const nextRoute = routeToNavigationDestination(start, destination, stepFree);
+    setPlannedRoute(nextRoute);
+    setRouteError(
+      nextRoute
+        ? null
+        : "No estimated route was found for this destination and route mode.",
+    );
   }, [
-    snapshot,
     route.params.originCheckpointCode,
     route.params.destinationNodeId,
+    stepFree,
   ]);
 
   useEffect(() => {
@@ -112,13 +124,14 @@ export function RoutePreviewScreen({ navigation, route }: Props) {
           </AppText>
         </View>
       ) : null}
-      <AppText>
-        Origin checkpoint: {route.params.originCheckpointCode} (
-        {originEvidence ?? "pending"})
-      </AppText>
-      <AppText>
-        Destination: mapped network waypoint {route.params.destinationNodeId}
-      </AppText>
+      <BottomSheet>
+        <AppText style={{ fontWeight: "800" }}>
+          {route.params.destinationName ?? "Campus destination"}
+        </AppText>
+        <AppText variant="caption">
+          Start: {route.params.originCheckpointCode} · Estimated route
+        </AppText>
+      </BottomSheet>
       {routeError ? (
         <AppText accessibilityLiveRegion="assertive">{routeError}</AppText>
       ) : null}
@@ -127,18 +140,21 @@ export function RoutePreviewScreen({ navigation, route }: Props) {
           <CampusMap
             manifest={snapshot.manifest}
             routeEdgeIds={plannedRoute.edgeIds}
+            routeCoordinates={plannedRoute.coordinates}
+            pitch={campusMapPresets.routePreview.pitch}
+            bearing={campusMapPresets.routePreview.bearing}
+            zoom={campusMapPresets.routePreview.zoom}
           />
-          <AppText>
-            Planned graph distance: {plannedRoute.distanceM.toFixed(1)} m
-          </AppText>
-          <AppText>
-            Waypoints: {plannedRoute.nodeIds.join(" → ")}
-          </AppText>
-          <AppText variant="caption">
-            Step-free status is unknown for the source edges. This route does
-            not claim accessibility or step-free access.
-          </AppText>
-          <AppButton
+          <BottomSheet>
+            <AppText variant="title">
+              {plannedRoute.distanceM.toFixed(0)} m · {Math.max(1, Math.round(plannedRoute.distanceM / 78))} min
+            </AppText>
+            <SecondaryButton
+              label={stepFree ? "Step-free route" : "Fastest route"}
+              onPress={() => setStepFree((current) => !current)}
+            />
+          </BottomSheet>
+          <PrimaryButton
             label={
               starting
                 ? "Starting navigation…"

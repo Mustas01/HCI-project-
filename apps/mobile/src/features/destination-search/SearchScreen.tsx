@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Pressable, StyleSheet, TextInput } from "react-native";
+import { Pressable, StyleSheet } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
 import { AppText } from "../../components/AppText";
 import { Screen } from "../../components/Screen";
+import { SearchPill, BottomSheet } from "../../components/ui/UiComponents";
 import { useCampus } from "../../app/providers/CampusProvider";
 import { useAccessibility } from "../../app/providers/AccessibilityProvider";
 import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
@@ -59,68 +60,46 @@ export function SearchScreen({ navigation }: Props) {
   }, [snapshot, query, online]);
 
   return (
-    <Screen title="Search campus locations">
-      <AppText>
-        Search buildings and rooms. Typo-tolerant suggestions route to a
-        mapped building door, never a display point.
-      </AppText>
-      <TextInput
-        accessibilityLabel="Search campus locations"
-        accessibilityHint="Searches mapped names and facilities"
+    <Screen title="Choose destination" scroll={false} style={styles.content}>
+      <SearchPill
         value={query}
         onChangeText={setQuery}
         placeholder="Search a place"
-        placeholderTextColor={palette.mutedText as string}
-        returnKeyType="search"
-        style={[
-          styles.input,
-          {
-            color: palette.text as string,
-            borderColor: palette.border as string,
-            backgroundColor: palette.surface as string,
-          },
-        ]}
       />
-      {loading ? <AppText>Searching…</AppText> : null}
-      {error ? <AppText accessibilityLiveRegion="polite">{error}</AppText> : null}
-      {results.map((location) => (
-        <Pressable
-          key={location.id}
-          accessibilityRole="button"
-          accessibilityLabel={`${location.name}, ${location.category}. ${
-            location.routable ? "Estimated route available." : "No mapped route."
-          }`}
-          onPress={() =>
-            navigation.navigate("LocationDetails", { locationId: location.id })
-          }
-          style={[styles.result, { borderColor: palette.border as string }]}
-        >
-          <AppText style={styles.name}>{location.name || location.id}</AppText>
-          <AppText variant="caption">
-            {location.category} · {location.verification_status}
-          </AppText>
-          <AppText variant="caption">
-            {location.routable
-              ? "Estimated route to a mapped door"
-              : "No reachable mapped door"}
-          </AppText>
-        </Pressable>
-      ))}
-      {!loading && !error && !results.length ? (
-        <AppText>No matching source locations were found.</AppText>
-      ) : null}
+      <BottomSheet style={styles.sheet}>
+        <AppText variant="caption">
+          {loading ? "Searching…" : "Buildings and rooms"}
+        </AppText>
+        {error ? <AppText accessibilityLiveRegion="polite">{error}</AppText> : null}
+        {results.map((location) => (
+          <Pressable
+            key={location.id}
+            accessibilityRole="button"
+            accessibilityLabel={`${location.name}, ${location.category}. ${
+              location.routable ? "Estimated route available." : "No mapped route."
+            }`}
+            onPress={() =>
+              navigation.navigate("LocationDetails", { locationId: location.id })
+            }
+            style={[styles.result, { borderColor: palette.border as string }]}
+          >
+            <AppText style={styles.name}>{location.name || location.id}</AppText>
+            <AppText variant="caption">
+              {location.category} · {location.verification_status}
+            </AppText>
+          </Pressable>
+        ))}
+        {!loading && !error && !results.length ? (
+          <AppText>No match. Try a block letter or room name.</AppText>
+        ) : null}
+      </BottomSheet>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  input: {
-    minHeight: 50,
-    borderWidth: 2,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    fontSize: 17,
-  },
+  content: { gap: 12 },
+  sheet: { flex: 1 },
   result: { borderWidth: 1, borderRadius: 12, padding: 14, gap: 4 },
   name: { fontWeight: "700" },
 });

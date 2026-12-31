@@ -14,6 +14,8 @@ export type RootStackParamList = {
     originCheckpointCode: string;
     destinationNodeId: string;
     originScanEventId?: string;
+    destinationName?: string;
+    stepFree?: boolean;
   };
   Navigation: { sessionId: string };
   Summary: { sessionId: string };
