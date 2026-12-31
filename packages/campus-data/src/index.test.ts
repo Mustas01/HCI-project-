@@ -17,6 +17,8 @@ import {
   getDoorPoint,
   createLocalProjection,
   createSimulatedWalk,
+  buildTurnInstructions,
+  classifyTurn,
 } from "./index";
 
 describe("real campus data package", () => {
@@ -196,5 +198,32 @@ describe("real campus data package", () => {
     expect(
       firstRun.every((sample) => sample.noiseM >= 5 && sample.noiseM <= 10),
     ).toBe(true);
+  });
+
+  it("builds turn classes and a real D042 walk route", () => {
+    expect(classifyTurn(10)).toBe("straight");
+    expect(classifyTurn(45)).toBe("slight");
+    expect(classifyTurn(90)).toBe("turn");
+    expect(classifyTurn(150)).toBe("sharp");
+
+    const destination = navigationDestinations.find(
+      (item) => item.id === "BLK-CAN-CNT",
+    );
+    const entrance = demoNetwork.nodes.find(
+      (node) => node.feature_id === "ENT-1",
+    );
+    expect(destination).toBeTruthy();
+    expect(destination?.doorIds).toContain("D042");
+    expect(entrance).toBeTruthy();
+    const route = routeToNavigationDestination(
+      [entrance!.longitude, entrance!.latitude],
+      destination!,
+    );
+    expect(route).not.toBeNull();
+    expect(route!.distanceM).toBeGreaterThan(240);
+    expect(route!.distanceM).toBeLessThan(300);
+    const instructions = buildTurnInstructions(route!.coordinates);
+    expect(instructions.length).toBeGreaterThan(1);
+    expect(instructions.at(-1)?.arrow).toBe("up");
   });
 });

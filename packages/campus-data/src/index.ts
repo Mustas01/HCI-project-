@@ -22,6 +22,7 @@ import {
 export * from "./routing";
 export * from "./localProjection";
 export * from "./simulatedWalk";
+export * from "./navigationInstructions";
 
 export type Position2D = readonly [longitude: number, latitude: number];
 export type Geometry = {

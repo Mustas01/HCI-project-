@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import {
   createSimulatedWalk,
+  buildTurnInstructions,
   demoNetwork,
   getNavigationDestination,
   routeToNavigationDestination,
@@ -36,13 +37,16 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
   const [voiceEnabled, setVoiceEnabled] = useState(preferences.voiceAssistance);
   const [twoD, setTwoD] = useState(false);
   const [walkSampleIndex, setWalkSampleIndex] = useState(-1);
+  const [recenterVersion, setRecenterVersion] = useState(0);
+  const [reroutedRoute, setReroutedRoute] = useState<ReturnType<typeof routeToNavigationDestination>>(null);
+  const [rerouteStatus, setRerouteStatus] = useState<string | null>(null);
   const simulationEnabled =
     __DEV__ &&
     (Platform.OS !== "web" ||
       (typeof window !== "undefined" &&
         new URLSearchParams(window.location.search).get("sim") === "1"));
 
-  const plannedRoute = useMemo(
+  const baseRoute = useMemo(
     () =>
       destination && origin
         ? routeToNavigationDestination(
@@ -53,6 +57,7 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
         : null,
     [destination, origin, route.params.stepFree],
   );
+  const plannedRoute = reroutedRoute ?? baseRoute;
   const simulatedWalk = useMemo(
     () =>
       plannedRoute
@@ -66,16 +71,25 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
   const arrived = Boolean(
     currentSample && walkSampleIndex >= simulatedWalk.length - 1,
   );
+  const instructions = useMemo(
+    () => plannedRoute ? buildTurnInstructions(plannedRoute.coordinates) : [],
+    [plannedRoute],
+  );
+  const routeProgressM = currentSample?.routeProgressM ?? 0;
+  const nextInstruction = instructions.find(
+    (instruction) => instruction.distanceM - routeProgressM > 8,
+  );
   const palette = preferences.highContrast
     ? colors.highContrast
     : dark
       ? colors.dark
       : colors.light;
-  const guidance = plannedRoute
+  const guidance = nextInstruction?.text
+    ?? (plannedRoute
     ? arrived
       ? `You have arrived at ${route.params.destinationName}.`
       : `Follow the highlighted route to ${route.params.destinationName}.`
-    : "This demonstration route is unavailable.";
+    : "This demonstration route is unavailable.");
 
   const announce = useCallback(() => {
     if (!voiceEnabled) return;
@@ -93,6 +107,30 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
     };
   }, [announce]);
 
+  function pushOffRoute() {
+    if (!destination) return;
+    setRerouteStatus("Off route — recalculating");
+    const point = currentSample?.coordinate
+      ?? (origin ? [origin.longitude, origin.latitude] : null);
+    if (!point) return;
+    const latitudeScale = 111_320;
+    const longitudeScale =
+      latitudeScale * Math.cos((point[1] * Math.PI) / 180);
+    const pushed: [number, number] = [
+      point[0] + 25 / longitudeScale,
+      point[1],
+    ];
+    setTimeout(() => {
+      const replacement = routeToNavigationDestination(
+        pushed,
+        destination,
+        route.params.stepFree ?? false,
+      );
+      setReroutedRoute(replacement);
+      setRerouteStatus(replacement ? "Route recalculated" : "Reroute unavailable");
+    }, 800);
+  }
+
   if (!snapshot || !destination || !origin) {
     return (
       <View style={[styles.root, styles.centered, { backgroundColor: palette.appBackground }]}>
@@ -107,6 +145,7 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
     <View style={styles.root}>
       {plannedRoute ? (
         <Proof3DMap
+          key={recenterVersion}
           manifest={snapshot.manifest}
           preset="navigation"
           twoD={twoD}
@@ -143,6 +182,20 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
             </View>
             <Pressable
               accessibilityRole="button"
+              accessibilityLabel="Recenter map"
+              onPress={() => {
+                setRecenterVersion((value) => value + 1);
+                setReroutedRoute(null);
+                setRerouteStatus(null);
+              }}
+              style={[styles.recenterPill, { backgroundColor: palette.surface }]}
+            >
+              <Text style={[styles.recenterText, { color: palette.brandBlue }]}>
+                Recenter
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityRole="button"
               accessibilityLabel={
                 twoD ? "Switch to three-dimensional map" : "Switch to two-dimensional map"
               }
@@ -155,6 +208,17 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
             </Pressable>
           </View>
           <View style={[styles.instructionCard, { backgroundColor: palette.ink }]}>
+            {nextInstruction ? (
+              <Text style={[styles.instructionArrow, { color: palette.surface }]}>
+                {nextInstruction.arrow === "left"
+                  ? "↰"
+                  : nextInstruction.arrow === "right"
+                    ? "↱"
+                    : nextInstruction.arrow === "u"
+                      ? "↶"
+                      : "↑"}
+              </Text>
+            ) : null}
             <Text style={[styles.instructionTitle, { color: palette.surface }]}>
               {guidance}
             </Text>
@@ -215,22 +279,39 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
             <Text style={[styles.disclaimer, { color: palette.secondary }]}>
               Demonstration route, not a verified walking path
             </Text>
+            {rerouteStatus ? (
+              <Text style={[styles.disclaimer, { color: palette.warningText }]}>
+                {rerouteStatus}
+              </Text>
+            ) : null}
             {simulationEnabled ? (
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel="Advance simulated walk"
-                disabled={!simulatedWalk.length}
-                onPress={() =>
-                  setWalkSampleIndex((index) =>
-                    Math.min(index + 1, simulatedWalk.length - 1),
-                  )
-                }
-                style={[styles.simulateButton, { backgroundColor: palette.brandBlue }]}
-              >
-                <Text style={[styles.simulateText, { color: palette.surface }]}>
-                  {currentSample ? "Advance simulated walk" : "Start simulated walk"}
-                </Text>
-              </Pressable>
+              <View style={styles.simulateActions}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Advance simulated walk"
+                  disabled={!simulatedWalk.length}
+                  onPress={() =>
+                    setWalkSampleIndex((index) =>
+                      Math.min(index + 1, simulatedWalk.length - 1),
+                    )
+                  }
+                  style={[styles.simulateButton, { backgroundColor: palette.brandBlue }]}
+                >
+                  <Text style={[styles.simulateText, { color: palette.surface }]}>
+                    {currentSample ? "Advance simulated walk" : "Start simulated walk"}
+                  </Text>
+                </Pressable>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Push 25 metres off route"
+                  onPress={pushOffRoute}
+                  style={[styles.offRouteButton, { borderColor: palette.danger }]}
+                >
+                  <Text style={[styles.offRouteText, { color: palette.danger }]}>
+                    Push off route
+                  </Text>
+                </Pressable>
+              </View>
             ) : null}
             <View style={styles.actions}>
               <Pressable
@@ -316,6 +397,15 @@ const styles = StyleSheet.create({
   estimatedTag: { borderRadius: radii.pill, paddingHorizontal: spacing[3], paddingVertical: spacing[2] },
   estimatedText: { fontSize: typography.sizes.xs, fontWeight: "800" },
   layerText: { fontSize: typography.sizes.sm, fontWeight: "800" },
+  recenterPill: {
+    minHeight: 48,
+    borderRadius: radii.pill,
+    alignItems: "center",
+    justifyContent: "center",
+    paddingHorizontal: spacing[3],
+    ...shadow,
+  },
+  recenterText: { fontSize: typography.sizes.sm, fontWeight: "800" },
   instructionCard: {
     position: "absolute",
     top: 84,
@@ -328,6 +418,7 @@ const styles = StyleSheet.create({
     ...shadow,
   },
   instructionTitle: { fontSize: typography.sizes.xl, lineHeight: 30, fontWeight: "800" },
+  instructionArrow: { fontSize: typography.sizes.xxl, lineHeight: 34, fontWeight: "800" },
   instructionDistance: { fontSize: typography.sizes.lg, fontWeight: "600" },
   bottomSheet: {
     position: "absolute",
@@ -366,12 +457,23 @@ const styles = StyleSheet.create({
   },
   disclaimer: { fontSize: typography.sizes.xs },
   simulateButton: {
+    flex: 1,
     minHeight: 48,
     borderRadius: radii.pill,
     alignItems: "center",
     justifyContent: "center",
   },
   simulateText: { fontSize: typography.sizes.md, fontWeight: "700" },
+  simulateActions: { flexDirection: "row", gap: spacing[2] },
+  offRouteButton: {
+    flex: 1,
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: radii.pill,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  offRouteText: { fontSize: typography.sizes.sm, fontWeight: "800" },
   actions: { flexDirection: "row", gap: spacing[2] },
   actionButton: {
     flex: 1,
