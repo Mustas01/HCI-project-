@@ -8,7 +8,6 @@
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSCameraUsageDescription": "Scan campus checkpoint QR codes to confirm your mapped position.",
         "NSMotionUsageDescription": "Count steps during navigation only after you opt in."
       }
     },
@@ -29,16 +28,7 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
-      "@maplibre/maplibre-react-native",
       "expo-sqlite",
-      [
-        "expo-camera",
-        {
-          "cameraPermission": "Scan campus checkpoint QR codes to confirm your mapped position.",
-          "microphonePermission": null,
-          "recordAudioAndroid": false
-        }
-      ],
       [
         "expo-sensors",
         {

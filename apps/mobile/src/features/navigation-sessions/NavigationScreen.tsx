@@ -261,13 +261,6 @@ export function NavigationScreen({ navigation, route }: Props) {
       {error ? <AppText accessibilityLiveRegion="assertive">{error}</AppText> : null}
       <View style={styles.actions}>
         <AppButton
-          label="Scan checkpoint to re-anchor"
-          tone="secondary"
-          onPress={() =>
-            navigation.navigate("QRScanner", { sessionId: state.id })
-          }
-        />
-        <AppButton
           label={paused ? "Resume navigation" : "Pause navigation"}
           tone="secondary"
           onPress={() => void togglePause()}
