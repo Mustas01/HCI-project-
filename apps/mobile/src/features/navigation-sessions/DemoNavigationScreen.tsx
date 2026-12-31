@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   Pressable,
+  Platform,
   StyleSheet,
   Text,
   View,
@@ -35,6 +36,11 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
   const [voiceEnabled, setVoiceEnabled] = useState(preferences.voiceAssistance);
   const [twoD, setTwoD] = useState(false);
   const [walkSampleIndex, setWalkSampleIndex] = useState(-1);
+  const simulationEnabled =
+    __DEV__ &&
+    (Platform.OS !== "web" ||
+      (typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).get("sim") === "1"));
 
   const plannedRoute = useMemo(
     () =>
@@ -209,7 +215,7 @@ export function DemoNavigationScreen({ navigation, route }: Props) {
             <Text style={[styles.disclaimer, { color: palette.secondary }]}>
               Demonstration route, not a verified walking path
             </Text>
-            {__DEV__ ? (
+            {simulationEnabled ? (
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Advance simulated walk"

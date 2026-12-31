@@ -91,6 +91,10 @@ describe("real campus data package", () => {
     const report = routingValidationReport();
     expect(report.islands).toEqual(expect.arrayContaining(["P008", "P013", "P019", "P021"]));
     expect(report.unreachableDoors).toContain("D038");
+    // The 47 route LineStrings are not duplicate or overlapping features.
+    // The graph reports 798.9649 m after excluding island/connector geometry;
+    // older comments that use about 836 m were not based on this graph.
+    expect(report.routableNetworkLengthM).toBeCloseTo(798.9648807249836, 3);
   });
 
   it("excludes stairs-only D031 from step-free routes", () => {
