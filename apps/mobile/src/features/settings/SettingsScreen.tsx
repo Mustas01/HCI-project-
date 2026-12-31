@@ -153,6 +153,9 @@ export function SettingsScreen({ navigation }: Props) {
       {settingButton("High contrast", preferences.highContrast, () =>
         void setPreference({ highContrast: !preferences.highContrast }),
       )}
+      {settingButton("Dark mode", preferences.darkMode, () =>
+        void setPreference({ darkMode: !preferences.darkMode }),
+      )}
       {settingButton("Voice assistance", preferences.voiceAssistance, () =>
         void setPreference({ voiceAssistance: !preferences.voiceAssistance }),
       )}
@@ -204,6 +207,7 @@ export function SettingsScreen({ navigation }: Props) {
           void setPreference({
             fontScale: 1,
             highContrast: false,
+            darkMode: false,
             voiceAssistance: false,
             speechRate: 1,
             dyslexiaFriendly: false,

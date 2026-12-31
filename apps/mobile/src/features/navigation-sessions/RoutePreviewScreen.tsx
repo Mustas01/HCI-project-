@@ -1,52 +1,62 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 
-import { AppText } from "../../components/AppText";
-import { CampusMap } from "../../components/CampusMap";
-import { Screen } from "../../components/Screen";
-import { PrimaryButton, SecondaryButton, BottomSheet } from "../../components/ui/UiComponents";
-import { campusMapPresets } from "../../components/mapPresets";
-import { useCampus } from "../../app/providers/CampusProvider";
-import { useAccessibility } from "../../app/providers/AccessibilityProvider";
-import { useNavigationDraft } from "../../app/providers/NavigationDraftProvider";
-import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
 import {
+  demoNetwork,
   getNavigationDestination,
   routeToNavigationDestination,
 } from "@lku/campus-data";
 import type { RouteResult } from "@lku/campus-data";
-import { readAppState } from "../../services/offline/database";
-import { NavigationController } from "../../services/navigation/NavigationController";
+import { useCampus } from "../../app/providers/CampusProvider";
+import { useAccessibility } from "../../app/providers/AccessibilityProvider";
+import type { RootStackParamList } from "../../app/navigation/RootStackParamList";
+import { Proof3DMap } from "../../components/Proof3DMap";
+import { colors, radii, shadow, spacing, typography } from "../../theme/tokens";
 
 type Props = NativeStackScreenProps<RootStackParamList, "RoutePreview">;
 
 export function RoutePreviewScreen({ navigation, route }: Props) {
   const { snapshot } = useCampus();
-  const { palette } = useAccessibility();
-  const { originScanEventId } = useNavigationDraft();
+  const { palette, preferences } = useAccessibility();
+  const insets = useSafeAreaInsets();
+  const dark = preferences.darkMode;
   const [plannedRoute, setPlannedRoute] = useState<RouteResult | null>(null);
   const [stepFree, setStepFree] = useState(route.params.stepFree ?? false);
   const [routeError, setRouteError] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
-  const [stepTrackingEnabled, setStepTrackingEnabled] = useState(false);
   const [startError, setStartError] = useState<string | null>(null);
+  const [twoD, setTwoD] = useState(false);
 
   useEffect(() => {
     const destination = getNavigationDestination(route.params.destinationNodeId);
+    const origin = demoNetwork.nodes.find(
+      (node) => node.feature_id === route.params.originCheckpointCode,
+    );
     if (!destination) {
       setRouteError("The selected destination is not present in bundled data.");
       setPlannedRoute(null);
       return;
     }
-    const gateCoordinates: Record<string, readonly [number, number]> = {
-      "ENT-1": [-13.238238, 8.45095],
-      "ENT-2": [-13.23875, 8.451252],
-      "ENT-3": [-13.2396419, 8.4518331],
-    };
-    const start =
-      gateCoordinates[route.params.originCheckpointCode] ?? gateCoordinates["ENT-1"];
-    const nextRoute = routeToNavigationDestination(start, destination, stepFree);
+    if (!origin) {
+      setRouteError(
+        `The selected start point ${route.params.originCheckpointCode} is not in bundled campus data.`,
+      );
+      setPlannedRoute(null);
+      return;
+    }
+    const nextRoute = routeToNavigationDestination(
+      [origin.longitude, origin.latitude],
+      destination,
+      stepFree,
+    );
     setPlannedRoute(nextRoute);
     setRouteError(
       nextRoute
@@ -59,126 +69,235 @@ export function RoutePreviewScreen({ navigation, route }: Props) {
     stepFree,
   ]);
 
-  useEffect(() => {
-    let active = true;
-    void readAppState("navigation_steps_enabled").then((value) => {
-      if (active) {
-        setStepTrackingEnabled(value === "true");
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  async function startNavigation() {
-    if (!snapshot || !plannedRoute) {
+  function startNavigation() {
+    if (!plannedRoute) return;
+    const origin = demoNetwork.nodes.find(
+      (node) => node.feature_id === route.params.originCheckpointCode,
+    );
+    if (!origin) {
+      setStartError(
+        `Start point ${route.params.originCheckpointCode} is missing from bundled data.`,
+      );
       return;
     }
     setStarting(true);
     setStartError(null);
-    try {
-      const controller = await NavigationController.start({
-        campusId: snapshot.campus.id,
-        manifest: snapshot.manifest,
-        checkpointCode: route.params.originCheckpointCode,
-        originScanEventId: route.params.originScanEventId ?? originScanEventId ?? undefined,
-        destinationNodeId: route.params.destinationNodeId,
-        stepTrackingEnabled,
-      });
-      navigation.replace("Navigation", { sessionId: controller.state.id });
-    } catch (error) {
-      setStartError(
-        error instanceof Error
-          ? error.message
-          : "Navigation session could not be started.",
-      );
-    } finally {
-      setStarting(false);
-    }
+    navigation.replace("DemoNavigation", {
+      originNodeId: origin.node_id,
+      destinationNodeId: route.params.destinationNodeId,
+      destinationName: route.params.destinationName ?? "Campus destination",
+      stepFree,
+    });
   }
 
   if (!snapshot) {
     return (
-      <Screen title="Route unavailable">
-        <AppText>Campus graph data is not loaded.</AppText>
-      </Screen>
+      <View style={[styles.root, styles.centered]}>
+        <Text style={{ color: palette.text }}>Campus graph data is not loaded.</Text>
+      </View>
     );
   }
 
+  const destination = getNavigationDestination(route.params.destinationNodeId);
+  const buildingId = destination?.buildingId;
+  const mapPalette = preferences.highContrast
+    ? colors.highContrast
+    : dark
+      ? colors.dark
+      : colors.light;
+
   return (
-    <Screen title="Route preview">
-      {snapshot.manifest.contains_unverified_data ? (
-        <View style={[styles.warning, { backgroundColor: palette.warning }]}>
-          <AppText
-            style={{ color: palette.warningText, fontWeight: "800" }}
-          >
-            Unverified map data
-          </AppText>
-          <AppText
-            variant="caption"
-            style={{ color: palette.warningText }}
-          >
-            This development route uses draft graph features. It has not been
-            physically checked and must not be used as safety guidance.
-          </AppText>
+    <View style={styles.root}>
+      {plannedRoute ? (
+        <Proof3DMap
+          manifest={snapshot.manifest}
+          preset="routePreview"
+          twoD={twoD}
+          routeCoordinates={plannedRoute.coordinates}
+          selectedFeatureId={buildingId}
+          highContrast={preferences.highContrast}
+          dark={dark}
+        />
+      ) : null}
+      <View
+        pointerEvents="box-none"
+        style={[styles.topRow, { paddingTop: Math.max(insets.top, spacing[3]) + spacing[1] }]}
+      >
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Go back"
+          onPress={() => navigation.goBack()}
+          style={[styles.roundButton, { backgroundColor: mapPalette.surface }]}
+        >
+          <Text style={[styles.backGlyph, { color: mapPalette.ink }]}>‹</Text>
+        </Pressable>
+        <View style={[styles.statusPill, { backgroundColor: mapPalette.warningSurface }]}>
+          <Text style={[styles.statusText, { color: mapPalette.warningText }]}>
+            ESTIMATED
+          </Text>
+        </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={twoD ? "Switch to three-dimensional map" : "Switch to two-dimensional map"}
+          onPress={() => setTwoD((value) => !value)}
+          style={[styles.roundButton, { backgroundColor: mapPalette.surface }]}
+        >
+          <Text style={[styles.layerText, { color: mapPalette.brandBlue }]}>
+            {twoD ? "3D" : "2D"}
+          </Text>
+        </Pressable>
+      </View>
+      {routeError ? (
+        <View
+          accessibilityLiveRegion="assertive"
+          style={[styles.errorBanner, { backgroundColor: mapPalette.surface }]}
+        >
+          <Text style={{ color: mapPalette.danger }}>{routeError}</Text>
         </View>
       ) : null}
-      <BottomSheet>
-        <AppText style={{ fontWeight: "800" }}>
+      <View
+        style={[
+          styles.bottomSheet,
+          {
+            backgroundColor: mapPalette.surface,
+            borderColor: mapPalette.line,
+            paddingBottom: Math.max(insets.bottom, spacing[3]) + spacing[2],
+          },
+        ]}
+      >
+        <View style={styles.grabber} />
+        <Text style={[styles.destination, { color: mapPalette.ink }]}>
           {route.params.destinationName ?? "Campus destination"}
-        </AppText>
-        <AppText variant="caption">
-          Start: {route.params.originCheckpointCode} · Estimated route
-        </AppText>
-      </BottomSheet>
-      {routeError ? (
-        <AppText accessibilityLiveRegion="assertive">{routeError}</AppText>
-      ) : null}
-      {plannedRoute ? (
-        <>
-          <CampusMap
-            manifest={snapshot.manifest}
-            routeEdgeIds={plannedRoute.edgeIds}
-            routeCoordinates={plannedRoute.coordinates}
-            pitch={campusMapPresets.routePreview.pitch}
-            bearing={campusMapPresets.routePreview.bearing}
-            zoom={campusMapPresets.routePreview.zoom}
-          />
-          <BottomSheet>
-            <AppText variant="title">
-              {plannedRoute.distanceM.toFixed(0)} m · {Math.max(1, Math.round(plannedRoute.distanceM / 78))} min
-            </AppText>
-            <SecondaryButton
-              label={stepFree ? "Step-free route" : "Fastest route"}
-              onPress={() => setStepFree((current) => !current)}
-            />
-          </BottomSheet>
-          <PrimaryButton
-            label={
-              starting
-                ? "Starting navigation…"
-                : stepTrackingEnabled
-                  ? "Start navigation (step tracking opted in)"
-                  : "Start navigation without step tracking"
-            }
-            disabled={starting || !plannedRoute}
-            onPress={() => void startNavigation()}
-          />
-        </>
-      ) : null}
-      {starting ? <ActivityIndicator accessibilityLabel="Starting route" /> : null}
-      {startError ? (
-        <AppText accessibilityLiveRegion="assertive">{startError}</AppText>
-      ) : null}
-    </Screen>
+        </Text>
+        <Text style={[styles.routeMetric, { color: mapPalette.ink }]}>
+          {plannedRoute
+            ? `${plannedRoute.estimatedMinutes} min · ${plannedRoute.distanceM.toFixed(0)} m`
+            : "Route unavailable"}
+        </Text>
+        <Text style={[styles.disclaimer, { color: mapPalette.secondary }]}>
+          Demonstration route, not a verified walking path
+        </Text>
+        <Pressable
+          accessibilityRole="switch"
+          accessibilityLabel="Step-free route"
+          accessibilityState={{ checked: stepFree }}
+          onPress={() => setStepFree((value) => !value)}
+          style={[styles.stepFree, { borderColor: mapPalette.line }]}
+        >
+          <Text style={[styles.stepFreeLabel, { color: mapPalette.ink }]}>
+            Step-free route
+          </Text>
+          <Text style={[styles.stepFreeValue, { color: mapPalette.brandBlue }]}>
+            {stepFree ? "On" : "Off"}
+          </Text>
+        </Pressable>
+        {startError ? (
+          <Text accessibilityLiveRegion="assertive" style={{ color: mapPalette.danger }}>
+            {startError}
+          </Text>
+        ) : null}
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Start estimated navigation"
+          disabled={starting || !plannedRoute}
+          onPress={() => void startNavigation()}
+          style={[
+            styles.startButton,
+            { backgroundColor: mapPalette.brandBlue, opacity: plannedRoute ? 1 : 0.6 },
+          ]}
+        >
+          {starting ? (
+            <ActivityIndicator color={mapPalette.surface} />
+          ) : (
+            <Text style={[styles.startText, { color: mapPalette.surface }]}>
+              Start
+            </Text>
+          )}
+        </Pressable>
+      </View>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  warning: {
-    borderRadius: 12,
-    padding: 12,
-    gap: 5,
+  root: { flex: 1, overflow: "hidden", backgroundColor: colors.light.appBackground },
+  centered: { alignItems: "center", justifyContent: "center", padding: spacing[6] },
+  topRow: {
+    position: "absolute",
+    top: 0,
+    left: spacing[4],
+    right: spacing[4],
+    zIndex: 2,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
+  roundButton: {
+    width: 48,
+    height: 48,
+    borderRadius: radii.circle,
+    alignItems: "center",
+    justifyContent: "center",
+    ...shadow,
+  },
+  backGlyph: { fontSize: 34, lineHeight: 38 },
+  statusPill: {
+    borderRadius: radii.pill,
+    paddingHorizontal: spacing[3],
+    paddingVertical: spacing[2],
+  },
+  statusText: { fontSize: typography.sizes.xs, fontWeight: "800" },
+  layerText: { fontSize: typography.sizes.sm, fontWeight: "800" },
+  errorBanner: {
+    position: "absolute",
+    top: 92,
+    left: spacing[4],
+    right: spacing[4],
+    zIndex: 2,
+    borderRadius: radii.card,
+    padding: spacing[3],
+  },
+  bottomSheet: {
+    position: "absolute",
+    bottom: 0,
+    left: 0,
+    right: 0,
+    zIndex: 2,
+    paddingHorizontal: spacing[4],
+    paddingTop: spacing[2],
+    borderTopLeftRadius: radii.sheet,
+    borderTopRightRadius: radii.sheet,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    gap: spacing[2],
+    ...shadow,
+  },
+  grabber: {
+    alignSelf: "center",
+    width: 36,
+    height: 4,
+    borderRadius: radii.pill,
+    backgroundColor: colors.light.line,
+    marginBottom: spacing[1],
+  },
+  destination: { fontSize: typography.sizes.lg, fontWeight: "700" },
+  routeMetric: { fontSize: typography.sizes.xl, fontWeight: "800" },
+  disclaimer: { fontSize: typography.sizes.sm, fontWeight: "600" },
+  stepFree: {
+    minHeight: 48,
+    borderWidth: 1,
+    borderRadius: radii.card,
+    paddingHorizontal: spacing[3],
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+  },
+  stepFreeLabel: { fontSize: typography.sizes.md, fontWeight: "600" },
+  stepFreeValue: { fontSize: typography.sizes.md, fontWeight: "800" },
+  startButton: {
+    minHeight: 52,
+    borderRadius: radii.pill,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  startText: { fontSize: typography.sizes.md, fontWeight: "700" },
 });
