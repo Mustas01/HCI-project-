@@ -486,12 +486,15 @@ const styles = StyleSheet.create({
   actionText: { fontSize: typography.sizes.md, fontWeight: "700" },
   arrivalTint: {
     ...StyleSheet.absoluteFill,
+    zIndex: 1,
+    elevation: 1,
     backgroundColor: colors.light.arrivalStart,
     opacity: 0.88,
   },
   arrivalContent: {
     ...StyleSheet.absoluteFill,
     zIndex: 2,
+    elevation: 2,
     alignItems: "center",
     justifyContent: "center",
     paddingHorizontal: spacing[6],
